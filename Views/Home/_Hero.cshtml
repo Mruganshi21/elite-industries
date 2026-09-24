@@ -1,12 +1,13 @@
 @using EliteIndustries.Models
-@* Homepage hero band. A red band carrying the company name in large type and,
-   under it, four image tiles that zigzag up and down. *@
+@* Homepage hero band. A red band of four product photographs that zigzag up
+   and down. No copy: each photo is a card that opens its product page. *@
 
 @functions {
     // Src is the bare file name inside wwwroot/img/hero/. Empty = placeholder.
     // Focus is the CSS object-position: which part of the photo stays in view
     // when the tile crops it (tall and narrow on desktop, wide on phones).
-    record Tile(string Src, string Alt, string Caption, string Focus = "50% 50%");
+    // Slug is the product the card opens (Products/Detail/{slug}).
+    record Tile(string Src, string Alt, string Caption, string Slug, string Focus = "50% 50%");
 }
 
 @{
@@ -14,16 +15,16 @@
     {
         new Tile("dunnage-air-bags.jpeg",
                  "A dunnage air bag inflated between two stretch-wrapped, strapped pallets of cartons inside a shipping container",
-                 "Dunnage Air Bags", "40% 50%"),
+                 "Dunnage Air Bags", "dunnage-air-bags", "40% 50%"),
         new Tile("paper-edge-boards.jpeg",
                  "A paper edge board protecting the top corner of a black carton under a strap, with a strapping tool behind",
-                 "Paper Edge Boards", "40% 50%"),
+                 "Paper Edge Boards", "paper-edge-boards", "40% 50%"),
         new Tile("polyester-composite-strap.jpeg",
                  "Polyester composite straps with wire buckles over paper edge protectors on a carton",
-                 "Polyester Composite Strap", "60% 50%"),
+                 "Polyester Composite Strap", "polyester-composite-strap", "60% 50%"),
         new Tile("pp-corrugated-sheet.jpeg",
                  "A blue PP corrugated sheet laid between two tiers of steel drums on a pallet, with a close-up of its fluted section",
-                 "PP Corrugated Sheet", "55% 50%"),
+                 "PP Corrugated Sheet", "pp-corrugated-sheet", "55% 50%"),
     };
 }
 
@@ -35,40 +36,58 @@
             but kept for screen readers and search engines. *@
         <h1 class="ei-hero-title" id="ei-hero-title">@CompanyProfile.Name</h1>
 
-        @* The tile row. A plain list: each item is either a photograph or the
-           placeholder frame that stands in for one. *@
-        <ul class="ei-hero-tiles ei-reveal">
+        @* The tile row. Each item is a photograph card, or the placeholder
+           frame that stands in for one. --i staggers the entrance and offsets
+           each card's float so the four never move in step. *@
+        <ul class="ei-hero-tiles">
             @for (var i = 0; i < tiles.Length; i++)
             {
                 var tile = tiles[i];
-                <li class="ei-hero-tile">
+                <li class="ei-hero-tile" style="--i:@i">
                     @if (string.IsNullOrEmpty(tile.Src))
                     {
                         @*  Empty slot. aria-hidden because it carries no
                             information a visitor needs - it is a note to us,
                             not content. It disappears the moment Src is set. *@
-                        <div class="ei-hero-tile-slot" aria-hidden="true">
+                        <div class="ei-hero-card ei-hero-tile-slot" aria-hidden="true">
                             <span class="ei-hero-slot-num">0@(i + 1)</span>
                             <span class="ei-hero-slot-label">@tile.Caption</span>
                         </div>
                     }
                     else
                     {
-                        @*  All four are above the fold and the band is the
-                            page's LCP now that the copy is gone, so none of
-                            them is lazy and the first two are prioritised. *@
-                        <img class="ei-hero-tile-img"
-                             src="~/img/hero/@tile.Src"
-                             asp-append-version="true"
-                             width="640" height="860"
-                             fetchpriority="@(i < 2 ? "high" : "auto")"
-                             decoding="async"
-                             style="object-position: @tile.Focus"
-                             alt="@tile.Alt" />
-                        <span class="ei-hero-tile-caption">@tile.Caption</span>
+                        <a class="ei-hero-card" asp-controller="Products" asp-action="Detail" asp-route-slug="@tile.Slug">
+                            @*  All four are above the fold and the band is the
+                                page's LCP, so none of them is lazy and the
+                                first two are prioritised. *@
+                            <img class="ei-hero-tile-img"
+                                 src="~/img/hero/@tile.Src"
+                                 asp-append-version="true"
+                                 width="640" height="860"
+                                 fetchpriority="@(i < 2 ? "high" : "auto")"
+                                 decoding="async"
+                                 style="object-position: @tile.Focus"
+                                 alt="@tile.Alt" />
+                            <span class="ei-hero-tile-caption">
+                                <span class="ei-hero-tile-name">@tile.Caption</span>
+                                <span class="ei-hero-tile-go" aria-hidden="true">
+                                    <svg focusable="false"><use href="#i-arrow-right" /></svg>
+                                </span>
+                            </span>
+                        </a>
                     }
                 </li>
             }
         </ul>
     </div>
+
+    @* To the next band. An icon, not a label - the band carries no copy. *@
+    <a class="ei-hero-cue" href="#about" aria-label="Scroll to Who we are">
+        <svg aria-hidden="true" focusable="false"><use href="#i-arrow-down" /></svg>
+    </a>
+
+    @* The curved lower edge, in the white of the band below. *@
+    <svg class="ei-hero-curve" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path d="M0 60V30C240 0 480 0 720 22s480 38 720 8v30Z" />
+    </svg>
 </section>
