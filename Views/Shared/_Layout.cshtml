@@ -8,18 +8,6 @@
     var seoTitle = ViewData["SeoTitle"] as string ?? $"{pageTitle} | {CompanyProfile.Name}";
     var metaDescription = ViewData["Description"] as string
         ?? $"{CompanyProfile.Name} — manufacturer and wholesaler of export packaging and material handling products for container and cargo shipping. Established {CompanyProfile.FoundedYear}, {CompanyProfile.ShortAddress}.";
-
-    // --------------------------------------------------- TEMPORARY: legacy --
-    // About, Products, Contact, UsedCases, Privacy, Error and Pages/Stub have
-    // not been rebuilt onto theme.css yet and still depend on site.css and its
-    // unprefixed tokens (--orange, --navy, --cream). Those seven views set
-    // ViewData["Legacy"] = true and get the old stylesheet; nothing else does,
-    // so site.css never reaches a rebuilt page and cannot fight theme.css there.
-    //
-    // DELETE this flag, the conditional <link> below, and the ViewData line in
-    // each of those seven views as each page is rebuilt. When the last one goes,
-    // site.css goes with it. Nothing else in the build depends on this.
-    var legacy = ViewData["Legacy"] as bool? == true;
 }
 <!DOCTYPE html>
 <html lang="en">
@@ -49,11 +37,6 @@
        stylesheet loaded through the Head section is last and therefore wins. *@
     <link rel="stylesheet" href="~/css/theme.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/shell.css" asp-append-version="true" />
-    @if (legacy)
-    {
-        @* TEMPORARY - see the note in the code block above. *@
-        <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    }
     @await RenderSectionAsync("Head", required: false)
 
     <partial name="_LocalBusinessSchema" />
@@ -76,11 +59,6 @@
    and neither depends on the other, so load order between them is free. *@
 <script src="~/js/shell.js" asp-append-version="true" defer></script>
 <script src="~/js/reveal.js" asp-append-version="true" defer></script>
-@if (legacy)
-{
-    @* temporary - pairs with the site.css link above, and goes when it goes. *@
-    <script src="~/js/site.js" asp-append-version="true" defer></script>
-}
 @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
