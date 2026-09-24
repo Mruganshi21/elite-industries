@@ -15,7 +15,7 @@
 
   /* The band starts under the white masthead. The lift is inside the list's
      own padding, not here. */
-  padding-block: clamp(2.25rem, 4.5vw, 3.75rem) clamp(5.5rem, 9vw, 7.5rem);
+  padding-block: clamp(2.25rem, 4.5vw, 3.75rem) clamp(3.5rem, 6vw, 5rem);
 
   /* The brand red, kept bright: --ei-red across the top, easing to a lighter,
      warmer red towards the bottom right under the tiles. */
@@ -243,36 +243,6 @@
   transform: translateX(2px);
 }
 
-/* ---- Scroll cue ---------------------------------------------------------- */
-.ei-hero-cue {
-  position: absolute;
-  z-index: 2;
-  left: 50%;
-  bottom: clamp(1.5rem, 3.4vw, 2.6rem);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  margin-left: -22px;
-  border: 1.5px solid rgba(255, 255, 255, .65);
-  border-radius: 50%;
-  color: var(--ei-white);
-  background: rgba(255, 255, 255, .1);
-  animation: ei-hero-nudge 2.2s ease-in-out infinite;
-  transition:
-    background var(--ei-dur-ui) var(--ei-ease-ui),
-    color var(--ei-dur-ui) var(--ei-ease-ui);
-  --ei-focus: var(--ei-white);
-}
-.ei-hero-cue svg { width: 18px; height: 18px; }
-.ei-hero-cue:hover { background: var(--ei-white); color: var(--ei-red); }
-
-@keyframes ei-hero-nudge {
-  0%, 100% { translate: 0 0; }
-  50%      { translate: 0 6px; }
-}
-
 /* ---- The curved lower edge ---------------------------------------------- */
 .ei-hero-curve {
   position: absolute;
@@ -286,8 +256,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ei-hero-card,
-  .ei-hero-cue { animation: none; }
+  .ei-hero-card { animation: none; }
 }
 
 /* ---- The empty slot -----------------------------------------------------
@@ -354,7 +323,4 @@
   .ei-hero {
     padding-block: 1.5rem 3rem;
   }
-
-  /* No room under the 2x2 for the cue; the curve alone leads on. */
-  .ei-hero-cue { display: none; }
 }
