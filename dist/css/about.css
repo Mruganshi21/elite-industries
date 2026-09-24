@@ -1,15 +1,99 @@
-/* Elite Industries - homepage about-us preview band. */
+/* Elite Industries - homepage about-us preview band. Photo left on an offset
+   colour block, copy right - the layout the client supplied as a reference. */
 
 
-/* The split. 1.02fr / 1fr rather than a straight half: the copy column wants
-   a measure just past 30rem before it starts costing the reader, and the
-   figure is happy to give up the difference. */
+/* The split. The photo is portrait, so it takes the narrower column. */
 
 .ei-about-split {
   display: grid;
-  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
-  gap: clamp(2.5rem, 6vw, 5rem);
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1fr);
+  gap: clamp(2.5rem, 7vw, 6rem);
   align-items: center;
+}
+
+
+/* ==========================================================================
+   Figure
+   ========================================================================== */
+
+.ei-about-figure {
+  --ei-about-off: clamp(1rem, 2.4vw, 1.75rem);
+  position: relative;
+  margin: 0 var(--ei-about-off) var(--ei-about-off) 0;
+  max-width: 30rem;
+}
+
+/* The offset block: the brand red, sitting down and to the right of the
+   photo, same radius. It closes in a little on hover. */
+.ei-about-figure::after {
+  content: "";
+  position: absolute;
+  inset: var(--ei-about-off) calc(var(--ei-about-off) * -1) calc(var(--ei-about-off) * -1) var(--ei-about-off);
+  z-index: 0;
+  border-radius: 18px;
+  background: linear-gradient(145deg, var(--ei-red), var(--ei-ember));
+  transition: transform .5s var(--ei-ease-rise);
+}
+.ei-about-figure:hover::after { transform: translate(-5px, -5px); }
+
+.ei-about-frame {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: 18px;
+  aspect-ratio: 4 / 5;
+  background: var(--ei-line);
+  box-shadow: var(--ei-shadow-lg);
+}
+
+.ei-about-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 60%;
+  transition: transform .8s var(--ei-ease-rise);
+}
+.ei-about-figure:hover .ei-about-img { transform: scale(1.04); }
+
+/* ---- The stamp -----------------------------------------------------------
+   A white disc with a dashed red ring, across the photo's top-left corner. */
+.ei-about-stamp {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--ei-about-off) * -1);
+  left: calc(var(--ei-about-off) * -1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: clamp(84px, 9vw, 104px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--ei-white);
+  box-shadow: 0 14px 30px -12px rgba(22, 25, 29, .35);
+  color: var(--ei-graphite);
+  transform: rotate(-10deg);
+}
+.ei-about-stamp::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1.5px dashed var(--ei-red);
+  border-radius: 50%;
+}
+.ei-about-stamp-small {
+  font-family: var(--ei-mono);
+  font-size: .62rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--ei-crimson);
+}
+.ei-about-stamp-year {
+  font-family: var(--ei-display);
+  font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+  font-weight: 800;
+  line-height: 1.1;
 }
 
 
@@ -19,214 +103,34 @@
 
 .ei-about-copy { max-width: 34rem; }
 
-/* .ei-lede sets margin: 0 so a band head can control its own spacing. This
-   band has body copy under the lede, so the gap is put back here rather than
-   by loosening the shared component. */
-.ei-about-lede { margin-bottom: 1.4rem; }
+.ei-about-lede { margin-bottom: 1.2rem; }
 
-/* --ei-steel is 5.5:1 on --ei-shell. --ei-steel-soft is NOT and is captions
-   only - see the ink notes in theme.css before changing this. */
-.ei-about-body {
-  color: var(--ei-steel);
-  max-width: 33rem;
-}
+/* --ei-steel is 5.5:1 on white. --ei-steel-soft is captions only. */
+.ei-about-body { color: var(--ei-steel); }
 
-.ei-about-more { margin: 1.25rem 0 0; }
+.ei-about-more { margin: 2rem 0 0; }
 
-
-/* ---- Know more ----------------------------------------------------------
-   A pill link to the About page. The arrow sits in a gradient disc that
-   slides right on hover while the pill fills with a pale blush. */
 .ei-about-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: .75rem;
-  padding: .45rem .5rem .45rem 1.25rem;
-  border: 1.5px solid var(--ei-red);
-  border-radius: 999px;
-  background: var(--ei-white);
-  font-family: var(--ei-display);
+  min-height: 48px;
+  padding-inline: 1.6rem;
+  border-radius: 10px;
   font-size: .95rem;
-  font-weight: 700;
-  color: var(--ei-crimson);
-  transition:
-    background var(--ei-dur-ui) var(--ei-ease-ui),
-    box-shadow var(--ei-dur-ui) var(--ei-ease-ui);
 }
-.ei-about-cta:hover {
-  background: var(--ei-blush);
-  color: var(--ei-crimson);
-  box-shadow: 0 8px 20px -10px rgba(228, 24, 31, .5);
-}
-.ei-about-cta-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--ei-crimson), var(--ei-red) 55%, var(--ei-ember));
-  color: var(--ei-white);
-  transition: transform .35s var(--ei-ease-rise);
-}
-.ei-about-cta-icon svg { width: 15px; height: 15px; }
-.ei-about-cta:hover .ei-about-cta-icon { transform: translateX(4px); }
+.ei-about-cta svg { transition: transform var(--ei-dur-ui) var(--ei-ease-ui); }
+.ei-about-cta:hover svg { transform: translateX(3px); }
 
 
-/* Figure. The photograph in a 4:3 frame with rounded corners. */
-
-.ei-about-figure {
-  --ei-about-off: clamp(.9rem, 2vw, 1.4rem);
-  position: relative;
-  margin: 0;
-  padding: var(--ei-about-off);
-}
-
-/* The dot grid, fading out toward the photo. */
-.ei-about-figure::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 45%;
-  height: 55%;
-  background: radial-gradient(circle, var(--ei-orange) 2px, transparent 2.5px) 0 0 / 16px 16px;
-  -webkit-mask-image: linear-gradient(135deg, #000 30%, transparent 85%);
-  mask-image: linear-gradient(135deg, #000 30%, transparent 85%);
-  opacity: .75;
-}
-
-/* The offset outline frame, same radius as the photo. It closes in a little
-   behind the photo on hover. */
-.ei-about-figure::after {
-  content: "";
-  position: absolute;
-  top: calc(var(--ei-about-off) * 2);
-  left: calc(var(--ei-about-off) * 2);
-  right: 0;
-  bottom: 0;
-  border: 2px solid var(--ei-red);
-  border-radius: calc(var(--ei-r-card) * 3);
-  transition: transform .5s var(--ei-ease-rise);
-}
-.ei-about-figure:hover::after { transform: translate(-6px, -6px); }
-
-.ei-about-frame {
-  position: relative;
-  z-index: 1;
-  overflow: hidden;
-  border-radius: calc(var(--ei-r-card) * 3);
-  box-shadow: var(--ei-shadow-lg);
-  aspect-ratio: 4 / 3;
-  background: var(--ei-line);
-}
-
-.ei-about-img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform .8s var(--ei-ease-rise);
-}
-.ei-about-figure:hover .ei-about-img { transform: scale(1.04); }
-
-/* ---- The stamp -----------------------------------------------------------
-   A gradient disc with a dashed white ring inside it, like a rubber stamp,
-   set across the photo's top-right corner at a slight tilt. */
-.ei-about-stamp {
-  position: absolute;
-  z-index: 2;
-  top: 0;
-  right: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  width: clamp(76px, 9vw, 96px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--ei-crimson), var(--ei-red) 50%, var(--ei-ember));
-  box-shadow: 0 12px 26px -10px rgba(179, 15, 21, .55);
-  color: var(--ei-white);
-  transform: rotate(-12deg);
-}
-.ei-about-stamp::before {
-  content: "";
-  position: absolute;
-  inset: 6px;
-  border: 1.5px dashed rgba(255, 255, 255, .6);
-  border-radius: 50%;
-}
-.ei-about-stamp-small {
-  font-family: var(--ei-mono);
-  font-size: .62rem;
-  letter-spacing: .18em;
-  text-transform: uppercase;
-}
-.ei-about-stamp-year {
-  font-family: var(--ei-display);
-  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
-  font-weight: 800;
-  line-height: 1.1;
-}
-
-/* ---- The stencilled plate ------------------------------------------------
-   Mono, uppercase, widely tracked: the register theme.css reserves for
-   shipping marks and spec rows. */
-
-.ei-about-plate {
-  position: absolute;
-  z-index: 2;
-  left: clamp(-.5rem, -1vw, 0rem);
-  bottom: clamp(1.25rem, 3vw, 2rem);
-  display: flex;
-  flex-direction: column;
-  gap: .3rem;
-  padding: .9rem 1.25rem;
-  background: var(--ei-graphite);
-  border-radius: var(--ei-r);
-  box-shadow: var(--ei-shadow-lg);
-}
-
-.ei-about-plate-line {
-  font-family: var(--ei-mono);
-  font-size: .72rem;
-  font-weight: 500;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  line-height: 1.5;
-  color: var(--ei-white);
-}
-
-/* --ei-red-lift on --ei-graphite is 5.5:1 - the one place on this band the
-   accent is allowed to be text. --ei-red itself is 3.2:1 here. */
-.ei-about-plate-est { color: var(--ei-red-lift); }
-
-
-/* Narrow. 900px, not the hero's 760: this is a two-column split and it runs
-   out of measure long before the hero runs out of height. */
+/* ==========================================================================
+   Narrow - one column, photo on top
+   ========================================================================== */
 
 @media (max-width: 899.98px) {
   .ei-about-split { grid-template-columns: minmax(0, 1fr); }
 
-  .ei-about-copy,
-  .ei-about-body { max-width: 40rem; }
-
-  /* Inside the frame at this width. Hanging off the corner needs a gutter to
-     hang into, and there is none once the grid is a single column. */
-  .ei-about-plate {
-    left: clamp(1rem, 4vw, 1.75rem);
-    bottom: clamp(1rem, 4vw, 1.75rem);
-  }
+  .ei-about-figure { max-width: 26rem; margin-inline: var(--ei-about-off) auto; }
+  .ei-about-copy { max-width: 40rem; }
 }
 
 @media (max-width: 479.98px) {
-  /* At 360px the three plate lines cover a third of the illustration. Put it
-     back in flow under the frame, where it reads as the caption it is. */
-  .ei-about-plate {
-    position: static;
-    align-items: flex-start;
-    margin-top: 1rem;
-    box-shadow: var(--ei-shadow-sm);
-  }
+  .ei-about-frame { aspect-ratio: 1 / 1; }
 }

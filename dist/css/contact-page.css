@@ -426,6 +426,26 @@
 .ei-ct-submit-icon svg { width: 17px; height: 17px; }
 .ei-ct-submit:hover .ei-ct-submit-icon { transform: translateX(4px) rotate(-20deg); }
 
+/* Sending: contact-page.js sets aria-busy once a valid form is submitted.
+   The button stops responding and its arrow turns into a spinning ring. */
+.ei-ct-submit[aria-busy="true"] {
+  cursor: progress;
+  pointer-events: none;
+  opacity: .85;
+  transform: none;
+}
+.ei-ct-submit[aria-busy="true"] .ei-ct-submit-icon svg { display: none; }
+.ei-ct-submit[aria-busy="true"] .ei-ct-submit-icon::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--ei-blush-line);
+  border-top-color: var(--ei-crimson);
+  border-radius: 50%;
+  animation: ei-ct-spin .8s linear infinite;
+}
+@keyframes ei-ct-spin { to { transform: rotate(360deg); } }
+
 /* ---- Details card --------------------------------------------------------- */
 
 .ei-ct-details {
