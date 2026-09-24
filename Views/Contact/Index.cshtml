@@ -140,7 +140,7 @@
                                 <option value="">Any / general enquiry</option>
                                 @foreach (var product in ProductCatalog.All)
                                 {
-                                    <option value="@product.Name">@product.Name</option>
+                                    <option value="@product.Name" data-slug="@product.Slug">@product.Name</option>
                                 }
                             </select>
                             <svg class="ei-ct-select-caret" aria-hidden="true"><use href="#i-chevron-down" /></svg>
@@ -254,4 +254,5 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/contact-page.js" asp-append-version="true" defer></script>
 }

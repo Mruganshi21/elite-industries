@@ -1,4 +1,5 @@
 using EliteIndustries.Models;
+using EliteIndustries.Services;
 using Microsoft.AspNetCore.Mvc;
 
 namespace EliteIndustries.Controllers;
@@ -24,7 +25,10 @@ public class ContactController : Controller
     }
 
     [HttpGet]
-    public IActionResult Index() => View(new ContactMessage());
+    // ?product={slug} comes from a product page's "Request a quote" and
+    // preselects that product. An unknown slug is ignored, not an error.
+    public IActionResult Index(string? product) =>
+        View(new ContactMessage { ProductInterest = ProductCatalog.BySlug(product)?.Name });
 
     [HttpPost]
     [ValidateAntiForgeryToken]

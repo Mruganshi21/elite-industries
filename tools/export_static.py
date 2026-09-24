@@ -94,8 +94,9 @@ def discover(body, route, base):
         path = parts.path or "/"
         if Path(path).suffix.lower() in ASSET_SUFFIXES:
             continue
-        # A query string cannot survive on a static host. The only one here is
-        # the products search box, whose unfiltered page is crawled anyway.
+        # A query string cannot survive on a static host. The ones here are
+        # the products search box, whose unfiltered page is crawled anyway, and
+        # /Contact?product={slug}, which contact-page.js reads in the browser.
         found.add(path)
     return found
 

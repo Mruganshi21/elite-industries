@@ -80,7 +80,8 @@
             }
 
             <div class="ei-pd-actions">
-                <a class="ei-pd-btn ei-pd-btn--solid" asp-controller="Contact" asp-action="Index">
+                <a class="ei-pd-btn ei-pd-btn--solid" asp-controller="Contact" asp-action="Index"
+                   asp-route-product="@Model.Slug" asp-fragment="enquiry">
                     Request a quote
                     <svg aria-hidden="true"><use href="#i-arrow-right" /></svg>
                 </a>
