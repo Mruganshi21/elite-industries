@@ -1,21 +1,41 @@
 @using EliteIndustries.Models
 @* Homepage about-us preview band. The first content band after the hero, and
-   the page's first light ground. *@
+   the page's first light ground. Laid out after the client's reference
+   (photo on the left on an offset colour block, copy and one button right). *@
 
 <section class="ei-band" id="about" aria-labelledby="ei-about-title">
     <div class="ei-shell ei-about-split">
 
-        @* client copy. *@
-        <div class="ei-about-copy ei-reveal ei-reveal--left">
+        <figure class="ei-about-figure ei-reveal ei-reveal--left">
+            <div class="ei-about-frame">
+                <picture>
+                    <source srcset="~/img/about-works.webp" type="image/webp" />
+                    <img class="ei-about-img"
+                         src="~/img/about-works.jpg"
+                         asp-append-version="true"
+                         width="1000" height="1333"
+                         loading="lazy" decoding="async"
+                         alt="The @CompanyProfile.Name works at Bholav, Bharuch: a red-and-white steel shed with its loading bay open onto stacked cartons, and the Elite Industries sign by the entrance." />
+                </picture>
+            </div>
+
+            @* Decorative - the year is in the copy beside it. *@
+            <span class="ei-about-stamp" aria-hidden="true">
+                <span class="ei-about-stamp-small">Since</span>
+                <span class="ei-about-stamp-year">@CompanyProfile.FoundedYear</span>
+            </span>
+        </figure>
+
+        @* 120ms behind the photo, so the two read as one movement. *@
+        <div class="ei-about-copy ei-reveal ei-reveal--right" style="--d:120ms">
 
             <p class="ei-eyebrow">Who we are</p>
 
-            @* The client's own claim, and the one line on the page that says
-               what the company is FOR rather than what it sells. *@
+            @* The client's own claim. *@
             <h2 class="ei-about-title" id="ei-about-title">Export packaging is our key USP</h2>
 
-            @* Short on purpose: one sentence of who, one of what. Everything
-               else the client wrote is on the About page, behind "Know more". *@
+            @* The client's text, cut to its first two points. The rest is on
+               the About page, behind "Our story". *@
             <p class="ei-lede ei-about-lede">
                 Established in @CompanyProfile.FoundedYear at @CompanyProfile.ShortAddress,
                 @CompanyProfile.Name is one of the most professional, progressive and punctual
@@ -23,46 +43,17 @@
             </p>
 
             <p class="ei-about-body">
-                We manufacture and wholesale export packaging material for container and cargo —
-                built to international standards, priced for bulk.
+                As a manufacturer and wholesaler of export packaging material for container and
+                cargo, we are determined to fulfil every urgent and large-quantity requirement —
+                in packaging, material handling and insulation.
             </p>
 
-            @* Goes to the About page, whose Overview tab carries the full
-               client text this band is cut down from. *@
             <p class="ei-about-more">
-                <a class="ei-about-cta" asp-controller="About" asp-action="Index" asp-fragment="overview">
-                    Know more
-                    <span class="ei-about-cta-icon" aria-hidden="true">
-                        <svg focusable="false"><use href="#i-arrow-right" /></svg>
-                    </span>
+                <a class="ei-btn ei-btn--primary ei-about-cta" asp-controller="About" asp-action="Index" asp-fragment="overview">
+                    Our story
+                    <svg aria-hidden="true" focusable="false"><use href="#i-arrow-right" /></svg>
                 </a>
             </p>
         </div>
-
-        @* 120ms behind the copy. Far enough to read as a sequence, close
-           enough that the two are still one movement. *@
-        <figure class="ei-about-figure ei-reveal ei-reveal--right" style="--d:120ms">
-            <div class="ei-about-frame">
-                <img class="ei-about-img"
-                     src="~/img/about-facility.jpeg"
-                     asp-append-version="true"
-                     width="1600" height="1200"
-                     loading="lazy" decoding="async"
-                     alt="The @CompanyProfile.Name works: two red-and-white steel warehouse sheds with covered loading bays, the Stuffex air dunnage bag sign by the entrance." />
-            </div>
-
-            @* Decorative - the year is also on the plate below, in text. *@
-            <span class="ei-about-stamp" aria-hidden="true">
-                <span class="ei-about-stamp-small">Since</span>
-                <span class="ei-about-stamp-year">@CompanyProfile.FoundedYear</span>
-            </span>
-
-            @* The stencilled plate. *@
-            <figcaption class="ei-about-plate">
-                <span class="ei-about-plate-line">@CompanyProfile.StreetAddress</span>
-                <span class="ei-about-plate-line">@CompanyProfile.ShortAddress</span>
-                <span class="ei-about-plate-line ei-about-plate-est">Est. @CompanyProfile.FoundedYear</span>
-            </figcaption>
-        </figure>
     </div>
 </section>
