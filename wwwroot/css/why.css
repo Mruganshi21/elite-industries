@@ -1,0 +1,111 @@
+/* Elite Industries - homepage "why Elite" band. Four reason cards on the
+   off-white ground. */
+
+.ei-why-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ei-why-card {
+  --ei-why-a: var(--ei-crimson);
+  --ei-why-b: var(--ei-red);
+
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.5rem, 2.4vw, 2rem);
+  background: var(--ei-white);
+  border: 1px solid var(--ei-line);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px -20px rgba(22, 25, 29, .3);
+}
+
+.ei-why-card:nth-child(2) { --ei-why-a: var(--ei-ember);   --ei-why-b: var(--ei-orange); }
+.ei-why-card:nth-child(3) { --ei-why-a: var(--ei-ember);   --ei-why-b: var(--ei-amber); }
+.ei-why-card:nth-child(4) { --ei-why-a: var(--ei-crimson); --ei-why-b: var(--ei-ember); }
+
+/* The top edge fills with the card's colour on hover. */
+.ei-why-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(90deg, var(--ei-why-a), var(--ei-why-b));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .5s var(--ei-ease-rise);
+}
+
+/* .is-in in the selector to beat theme.css's `.ei-reveal.is-in { transform: none }`. */
+.ei-why-card.ei-reveal.is-in:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px -20px rgba(228, 24, 31, .35);
+  transition: transform .35s var(--ei-ease-rise), box-shadow .35s var(--ei-ease-rise);
+}
+.ei-why-card:hover::before { transform: scaleX(1); }
+
+/* The big outlined number, top right. Decorative. */
+.ei-why-num {
+  position: absolute;
+  top: .9rem;
+  right: 1.1rem;
+  font-family: var(--ei-display);
+  font-size: 2.6rem;
+  font-weight: 800;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--ei-line);
+}
+
+.ei-why-disc {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 1.4rem;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--ei-why-a), var(--ei-why-b));
+  box-shadow: 0 10px 20px -10px var(--ei-why-b);
+  color: var(--ei-white);
+  transition: transform .45s var(--ei-ease-rise);
+}
+.ei-why-disc svg { width: 28px; height: 28px; }
+.ei-why-card:hover .ei-why-disc { transform: rotate(-8deg) scale(1.06); }
+
+.ei-why-title {
+  margin: 0 0 .6rem;
+  font-size: clamp(1.1rem, 1.5vw, 1.25rem);
+}
+
+.ei-why-text {
+  margin: 0;
+  font-size: .95rem;
+  line-height: 1.6;
+  color: var(--ei-steel);
+}
+
+
+@media (max-width: 999.98px) {
+  .ei-why-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Phone: one column, the icon beside the heading so each card stays short. */
+@media (max-width: 599.98px) {
+  .ei-why-grid { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  .ei-why-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 1rem;
+    align-items: center;
+    padding: 1.2rem;
+  }
+  .ei-why-disc { width: 46px; height: 46px; margin: 0; border-radius: 12px; }
+  .ei-why-disc svg { width: 24px; height: 24px; }
+  .ei-why-title { margin: 0; }
+  .ei-why-text { grid-column: 1 / -1; margin-top: .8rem; }
+  .ei-why-num { display: none; }
+}
