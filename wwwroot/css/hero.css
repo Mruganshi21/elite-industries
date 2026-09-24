@@ -194,7 +194,7 @@
 }
 
 /* ---- The caption pill ---------------------------------------------------
-   White, along the foot, with an arrow disc that turns red on hover. */
+   White, along the foot: the product name and nothing else. */
 .ei-hero-tile-caption {
   position: absolute;
   z-index: 1;
@@ -203,9 +203,9 @@
   bottom: .7rem;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: .5rem;
-  padding: .4rem .4rem .4rem .9rem;
+  justify-content: center;
+  padding: .55rem .9rem;
+  text-align: center;
   border-radius: 999px;
   background: rgba(255, 255, 255, .95);
   box-shadow: 0 8px 20px -10px rgba(22, 25, 29, .5);
@@ -218,29 +218,6 @@
   font-weight: 700;
   line-height: 1.2;
   color: var(--ei-graphite);
-}
-
-.ei-hero-tile-go {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: var(--ei-blush);
-  color: var(--ei-crimson);
-  transition:
-    background var(--ei-dur-ui) var(--ei-ease-ui),
-    color var(--ei-dur-ui) var(--ei-ease-ui),
-    transform var(--ei-dur-ui) var(--ei-ease-ui);
-}
-.ei-hero-tile-go svg { width: 15px; height: 15px; }
-.ei-hero-card:hover .ei-hero-tile-go,
-.ei-hero-card:focus-visible .ei-hero-tile-go {
-  background: var(--ei-red);
-  color: var(--ei-white);
-  transform: translateX(2px);
 }
 
 /* ---- The curved lower edge ---------------------------------------------- */
@@ -311,10 +288,8 @@
 
   /* Two across: a smaller pill, so it labels the photo instead of covering it. */
   .ei-hero-card { border-width: 3px; border-radius: 16px; }
-  .ei-hero-tile-caption { left: .5rem; right: .5rem; bottom: .5rem; padding: .3rem .3rem .3rem .7rem; }
+  .ei-hero-tile-caption { left: .5rem; right: .5rem; bottom: .5rem; padding: .4rem .6rem; }
   .ei-hero-tile-name { font-size: .72rem; }
-  .ei-hero-tile-go { width: 24px; height: 24px; }
-  .ei-hero-tile-go svg { width: 12px; height: 12px; }
 }
 
 /* The masthead's phone bar breakpoint. The band tightens up rather than
