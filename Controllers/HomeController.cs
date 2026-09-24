@@ -22,11 +22,15 @@ public class HomeController : Controller
     public IActionResult Privacy() => View();
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-    public IActionResult Error()
+    // code is the status being explained: set by UseStatusCodePagesWithReExecute
+    // for a 404, or asked for directly (?code=404) by tools/export_static.py
+    // when it writes dist/404.html.
+    public IActionResult Error(int? code)
     {
         return View(new ErrorViewModel
         {
-            RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier
+            RequestId = code is null ? Activity.Current?.Id ?? HttpContext.TraceIdentifier : null,
+            StatusCode = code
         });
     }
 }

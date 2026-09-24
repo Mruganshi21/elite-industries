@@ -133,7 +133,7 @@ def write_404(base, dist):
     /Home/Error is not linked from anywhere, so the crawler never reaches it -
     it has to be asked for by name.
     """
-    status, body, ctype = fetch(base + "/Home/Error")
+    status, body, ctype = fetch(base + "/Home/Error?code=404")
     if status != 200 or ctype != "text/html":
         return False
     (dist / "404.html").write_bytes(body)

@@ -13,6 +13,10 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
+// A missing page gets the site's own 404 (the error view) rather than a bare
+// browser error. The original status code is kept.
+app.UseStatusCodePagesWithReExecute("/Home/Error", "?code={0}");
+
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 

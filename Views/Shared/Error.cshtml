@@ -1,37 +1,102 @@
 @model ErrorViewModel
 @using EliteIndustries.Models
+@* The error page, and the 404 page (Model.IsNotFound) - including dist/404.html
+   on the static host. On theme.css, styled by page.css. *@
 @{
-    ViewData["Title"] = "Error";
+    var notFound = Model.IsNotFound;
+    ViewData["Title"] = notFound ? "Page not found" : "Error";
     ViewData["ActiveNav"] = "";
-    // TEMPORARY - this page still renders against site.css. See _Layout.
-    ViewData["Legacy"] = true;
 }
 
-<section class="page-header">
-    <div class="shell">
-        <ol class="breadcrumb">
+@section Head {
+    <meta name="robots" content="noindex" />
+    <link rel="stylesheet" href="~/css/page.css" asp-append-version="true" />
+}
+
+<section class="ei-pg-hero" aria-labelledby="ei-pg-title">
+    <div class="ei-shell">
+        <ol class="ei-pg-crumbs">
             <li><a asp-controller="Home" asp-action="Index">Home</a></li>
-            <li aria-current="page">Error</li>
+            <li aria-current="page">@(notFound ? "Page not found" : "Error")</li>
         </ol>
-        <h1>Something went wrong</h1>
-        <p>The page could not be completed. Nothing you submitted has been lost.</p>
+        <p class="ei-pg-eyebrow">@(notFound ? "Error 404" : "Error")</p>
+        @if (notFound)
+        {
+            <h1 class="ei-pg-title" id="ei-pg-title">This page is <span>not on the manifest.</span></h1>
+            <p class="ei-pg-lede">The link may be old, or the address mistyped. Everything we make is one click away below.</p>
+        }
+        else
+        {
+            <h1 class="ei-pg-title" id="ei-pg-title">Something <span>went wrong.</span></h1>
+            <p class="ei-pg-lede">The page could not be completed. Nothing you submitted has been lost.</p>
+        }
     </div>
 </section>
 
-<section class="section">
-    <div class="shell" style="max-width:70ch">
-        <p>
-            Please try again. If it keeps happening, call us on
-            <a href="tel:@CompanyProfile.PhonePrimaryHref">@CompanyProfile.PhonePrimary</a>
-            or email <a href="mailto:@CompanyProfile.Email">@CompanyProfile.Email</a> and
-            we will pick it up directly.
-        </p>
+<section class="ei-pg-body">
+    <div class="ei-shell ei-pg-narrow">
+        <div class="ei-pg-card ei-reveal">
 
-        @if (Model.ShowRequestId)
-        {
-            <p class="muted">Reference: <code>@Model.RequestId</code></p>
-        }
+            <div class="ei-pg-card-head">
+                <span class="ei-pg-card-icon" aria-hidden="true">
+                    <svg focusable="false"><use href="#@(notFound ? "i-container" : "i-shield")" /></svg>
+                </span>
+                <h2>@(notFound ? "Where to go next" : "Please try again")</h2>
+            </div>
 
-        <a class="btn btn-primary" asp-controller="Home" asp-action="Index">Back to Home</a>
+            <p>
+                @if (notFound)
+                {
+                    <text>Start from the product catalogue or the homepage. If you were looking for something specific, ask us and we will point you to it.</text>
+                }
+                else
+                {
+                    <text>If it keeps happening, call or email us and we will pick it up directly.</text>
+                }
+            </p>
+
+            <ul class="ei-pg-routes">
+                <li>
+                    <a class="ei-pg-route" href="tel:@CompanyProfile.PhonePrimaryHref">
+                        <span class="ei-pg-route-icon" aria-hidden="true"><svg focusable="false"><use href="#i-phone" /></svg></span>
+                        <span class="ei-pg-route-text">
+                            <small>Call</small>
+                            <strong>@CompanyProfile.PhonePrimary</strong>
+                        </span>
+                    </a>
+                </li>
+                <li>
+                    <a class="ei-pg-route" href="mailto:@CompanyProfile.Email">
+                        <span class="ei-pg-route-icon" aria-hidden="true"><svg focusable="false"><use href="#i-mail" /></svg></span>
+                        <span class="ei-pg-route-text">
+                            <small>Email</small>
+                            <strong>@CompanyProfile.Email</strong>
+                        </span>
+                    </a>
+                </li>
+                <li>
+                    <a class="ei-pg-route" asp-controller="Contact" asp-action="Index">
+                        <span class="ei-pg-route-icon" aria-hidden="true"><svg focusable="false"><use href="#i-arrow-right" /></svg></span>
+                        <span class="ei-pg-route-text">
+                            <small>Enquiry</small>
+                            <strong>Contact form</strong>
+                        </span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="ei-pg-actions">
+                <a class="ei-btn ei-btn--primary" asp-controller="Products" asp-action="Index">
+                    Browse products
+                    <svg aria-hidden="true" focusable="false"><use href="#i-arrow-right" /></svg>
+                </a>
+                <a class="ei-btn ei-btn--outline" asp-controller="Home" asp-action="Index">Back to Home</a>
+            </div>
+
+            @if (Model.ShowRequestId)
+            {
+                <p class="ei-pg-ref">Reference: <code>@Model.RequestId</code></p>
+            }
+        </div>
     </div>
 </section>

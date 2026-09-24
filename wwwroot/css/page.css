@@ -113,7 +113,7 @@
 
 .ei-pg-body { padding-block: var(--ei-band-y-sm) var(--ei-band-y); }
 
-.ei-pg-narrow { max-width: 50rem; }
+.ei-pg-narrow { max-width: 56rem; }
 
 /* ---- Prose: numbered sections down a rule -------------------------------- */
 .ei-pg-prose {
