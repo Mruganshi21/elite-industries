@@ -2,17 +2,20 @@
    under the site's white masthead. */
 
 .ei-hero {
-  /* The tiles sit in a 2x2 beside the copy. Their height is capped against
-     the viewport as well as the width, so copy and photos land together. */
-  --ei-hero-tile-h: clamp(180px, min(17vw, 27svh), 250px);
-  --ei-hero-lift:   clamp(14px, 2vw, 28px);
+  /* With the copy gone the tiles are the band, so they are tall - and their
+     height is capped against the viewport, not just the width, because the
+     one thing this band must do is be a landing. */
+  --ei-hero-tile-h: clamp(260px, min(34vw, 52svh), 400px);
+  --ei-hero-lift:   clamp(22px, 3.6vw, 52px);
 
   position: relative;
   isolation: isolate;
   overflow: hidden;
   color: var(--ei-white);
 
-  padding-block: clamp(3rem, 6vw, 5rem) clamp(3.25rem, 6.5vw, 5.5rem);
+  /* The band starts under the white masthead. The lift is inside the list's
+     own padding, not here. */
+  padding-block: clamp(2.25rem, 4.5vw, 3.75rem) clamp(2.5rem, 5vw, 4.25rem);
 
   /* The brand red, kept bright: --ei-red across the top, easing to a lighter,
      warmer red towards the bottom right under the tiles. */
@@ -27,6 +30,21 @@
       var(--ei-hero-red) 0%,
       var(--ei-hero-red-mid) 50%,
       var(--ei-hero-red-lift) 100%);
+}
+
+/* ---- The page's h1 ------------------------------------------------------
+   Kept for screen readers and search engines but not drawn, so the tiles
+   sit at the top of the band. */
+.ei-hero-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* ---- Texture layer 1: what the company actually makes -------------------
@@ -65,13 +83,8 @@
   pointer-events: none;
 }
 
-
 .ei-hero-shell {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: clamp(2rem, 5vw, 4.5rem);
-  align-items: center;
   width: 100%;
   max-width: var(--ei-shell-w);
   margin-inline: auto;
@@ -80,164 +93,67 @@
 
 
 /* ==========================================================================
-   The copy
+   The tile row
    ========================================================================== */
 
-.ei-hero-copy { max-width: 36rem; }
-
-/* A pill, not the red-ruled .ei-eyebrow: that one is red, and this ground is. */
-.ei-hero-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: .6rem;
-  margin: 0 0 1.4rem;
-  padding: .45rem .95rem .45rem .8rem;
-  border: 1px solid rgba(255, 255, 255, .35);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, .1);
-  font-family: var(--ei-mono);
-  font-size: .72rem;
-  font-weight: 500;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  line-height: 1.3;
-  color: var(--ei-white);
-  max-width: 100%;
-}
-
-.ei-hero-kicker-dot {
-  flex: none;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--ei-amber);
-  box-shadow: 0 0 0 4px rgba(249, 168, 38, .25);
-}
-
-.ei-hero-title {
-  margin: 0 0 1.25rem;
-  color: var(--ei-white);
-  font-size: clamp(2.4rem, 4.8vw, 4rem);
-  line-height: 1.02;
-}
-
-/* Underlined rather than recoloured: white on red is the only type colour
-   that passes here, so the emphasis has to come from something else. */
-.ei-hero-title-em {
-  background: linear-gradient(var(--ei-amber), var(--ei-amber)) 0 92% / 100% .12em no-repeat;
-  padding-bottom: .04em;
-}
-
-.ei-hero-lede {
-  max-width: 32rem;
-  margin: 0 0 2rem;
-  font-size: clamp(1.02rem, 1.4vw, 1.15rem);
-  line-height: 1.6;
-  color: rgba(255, 255, 255, .92);
-}
-
-.ei-hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .75rem;
-  margin-bottom: 2rem;
-}
-
-.ei-hero-btn {
-  min-height: 48px;
-  padding-inline: 1.5rem;
-  border-radius: 999px;
-  font-size: .95rem;
-}
-.ei-hero-btn.ei-btn--light { color: var(--ei-crimson); }
-.ei-hero-btn.ei-btn--light:hover { color: var(--ei-crimson-deep); }
-.ei-hero-btn svg { transition: transform var(--ei-dur-ui) var(--ei-ease-ui); }
-.ei-hero-btn:hover svg { transform: translateX(3px); }
-
-.ei-hero-points {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .6rem 1.4rem;
-  margin: 0;
-  padding: 1.4rem 0 0;
-  border-top: 1px solid rgba(255, 255, 255, .25);
-  list-style: none;
-}
-
-.ei-hero-points li {
-  display: inline-flex;
-  align-items: center;
-  gap: .5rem;
-  font-size: .9rem;
-  font-weight: 500;
-  color: var(--ei-white);
-}
-
-.ei-hero-point-tick {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--ei-white);
-  color: var(--ei-red);
-}
-.ei-hero-point-tick svg { width: 13px; height: 13px; stroke-width: 2.6; }
-
-
-/* ==========================================================================
-   The tiles - a 2x2 with the right column dropped, so it reads as a stack
-   of photographs rather than a grid
-   ========================================================================== */
-
+/* The zigzag is drawn by moving the tiles, so the row's own box has to
+   already own that much room top and bottom - otherwise the raised tiles
+   would lift out through the masthead and the low ones out of the band. */
 .ei-hero-tiles {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(.75rem, 1.4vw, 1.1rem);
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(.75rem, 1.6vw, 1.5rem);
   list-style: none;
   margin: 0;
-  padding: 0 0 var(--ei-hero-lift);
+  padding: var(--ei-hero-lift) 0;
 }
 
 .ei-hero-tile {
   position: relative;
   height: var(--ei-hero-tile-h);
-  border-radius: 14px;
+  border-radius: var(--ei-r-card);
   overflow: hidden;
   background: rgba(255, 255, 255, .10);
-  box-shadow: 0 22px 44px -18px rgba(90, 6, 10, .55);
-  border: 3px solid rgba(255, 255, 255, .9);
+  box-shadow: var(--ei-shadow-lg);
+  /* An empty tile is translucent, so the motif behind the band would
+     otherwise read straight through it and the four would stop looking like
+     panels. A real photograph is opaque and covers this. */
+  backdrop-filter: saturate(1.15) brightness(1.06);
+  -webkit-backdrop-filter: saturate(1.15) brightness(1.06);
 }
 
-.ei-hero-tile:nth-child(even) { transform: translateY(var(--ei-hero-lift)); }
+/* Up, down, up, down. Every tile is the same size - only the baseline moves,
+   which is what makes it read as a run of four rather than as a composition
+   with a centre. */
+.ei-hero-tile:nth-child(even) { transform: translateY(calc(var(--ei-hero-lift) * -1)); }
+.ei-hero-tile:nth-child(odd)  { transform: translateY(var(--ei-hero-lift)); }
 
 .ei-hero-tile-img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform .8s var(--ei-ease-rise);
 }
-.ei-hero-tile:hover .ei-hero-tile-img { transform: scale(1.05); }
 
+/* The caption plate on a filled tile: a mono mark low on the artwork, on a
+   scrim so it reads over whatever the photograph is doing there. */
 .ei-hero-tile-caption {
   position: absolute;
   inset-inline: 0;
   bottom: 0;
-  padding: 2.5rem .9rem .8rem;
+  padding: 3rem 1rem 1rem;
   font-family: var(--ei-mono);
-  font-size: .72rem;
+  font-size: clamp(.85rem, 1.3vw, 1.1rem);
   font-weight: 600;
   line-height: 1.3;
   letter-spacing: .1em;
   text-transform: uppercase;
   color: var(--ei-white);
-  background: linear-gradient(to top, rgba(22, 25, 29, .78), transparent);
+  background: linear-gradient(to top, rgba(22, 25, 29, .74), transparent);
 }
 
-/* ---- The empty slot: what a tile shows until its photograph arrives. ---- */
+/* ---- The empty slot -----------------------------------------------------
+   What a tile shows until its photograph arrives. */
 .ei-hero-tile-slot {
   display: flex;
   flex-direction: column;
@@ -246,45 +162,51 @@
   gap: .5rem;
   width: 100%;
   height: 100%;
-  background: repeating-linear-gradient(45deg, rgba(255, 255, 255, .06) 0 10px, transparent 10px 20px);
+  border: 1px dashed rgba(255, 255, 255, .5);
+  border-radius: inherit;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, .06) 0 10px,
+      transparent 10px 20px);
   text-align: center;
   padding: 1rem;
 }
+
 .ei-hero-slot-num {
   font-family: var(--ei-display);
-  font-size: 2rem;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
   font-weight: 600;
   line-height: 1;
   color: rgba(255, 255, 255, .75);
 }
+
 .ei-hero-slot-label {
   font-family: var(--ei-mono);
   font-size: .68rem;
+  font-weight: 500;
   letter-spacing: .14em;
   text-transform: uppercase;
   color: var(--ei-white);
 }
 
 
-/* ==========================================================================
-   Narrow - copy first, the photos as a row of four under it
-   ========================================================================== */
+/* Narrow screens. Four across stops working well before the tiles get
+   unreadably thin, so the row folds to 2x2. */
 
-@media (max-width: 899.98px) {
-  .ei-hero-shell { grid-template-columns: minmax(0, 1fr); }
-  .ei-hero-copy { max-width: 40rem; }
-
+@media (max-width: 780px) {
   .ei-hero {
-    --ei-hero-tile-h: clamp(150px, 30vw, 220px);
-    --ei-hero-lift: 0px;
+    --ei-hero-tile-h: clamp(160px, 36vw, 260px);
+    --ei-hero-lift: clamp(12px, 3vw, 22px);
   }
-  .ei-hero-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  .ei-hero-tiles { grid-template-columns: repeat(2, 1fr); }
 }
 
-@media (max-width: 599.98px) {
-  .ei-hero { --ei-hero-tile-h: clamp(130px, 40vw, 180px); }
-  .ei-hero-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ei-hero-actions .ei-hero-btn { flex: 1 1 auto; }
-  .ei-hero-points { flex-direction: column; }
-  .ei-hero-kicker { font-size: .64rem; letter-spacing: .08em; border-radius: 14px; }
+/* The masthead's phone bar breakpoint. The band tightens up rather than
+   changing shape again. */
+@media (max-width: 480px) {
+  .ei-hero {
+    padding-block: 1.5rem 2rem;
+  }
 }

@@ -1,11 +1,11 @@
 @using EliteIndustries.Models
-@* Homepage hero band. A red band: what the company makes and the two things a
-   buyer can do next on the left, four product photographs on the right. *@
+@* Homepage hero band. A red band carrying the company name in large type and,
+   under it, four image tiles that zigzag up and down. *@
 
 @functions {
     // Src is the bare file name inside wwwroot/img/hero/. Empty = placeholder.
     // Focus is the CSS object-position: which part of the photo stays in view
-    // when the tile crops it.
+    // when the tile crops it (tall and narrow on desktop, wide on phones).
     record Tile(string Src, string Alt, string Caption, string Focus = "50% 50%");
 }
 
@@ -20,75 +20,33 @@
                  "Paper Edge Boards", "40% 50%"),
         new Tile("polyester-composite-strap.jpeg",
                  "Polyester composite straps with wire buckles over paper edge protectors on a carton",
-                 "Composite Strap", "60% 50%"),
+                 "Polyester Composite Strap", "60% 50%"),
         new Tile("pp-corrugated-sheet.jpeg",
                  "A blue PP corrugated sheet laid between two tiers of steel drums on a pallet, with a close-up of its fluted section",
                  "PP Corrugated Sheet", "55% 50%"),
     };
-
-    // The client's own claims, from the "Who we are" text they supplied.
-    // Nothing here is stronger than what they wrote.
-    var points = new[]
-    {
-        "Urgent and large-quantity orders",
-        "Made to international standards",
-        "Bulk prices on smaller quantities",
-    };
 }
 
-<section class="ei-hero ei-on-red" aria-labelledby="ei-hero-title">
+<section class="ei-hero" aria-labelledby="ei-hero-title">
 
     <div class="ei-hero-shell">
 
-        <div class="ei-hero-copy ei-reveal ei-reveal--left">
+        @*  The page's h1. Not shown - the band opens straight on the tiles -
+            but kept for screen readers and search engines. *@
+        <h1 class="ei-hero-title" id="ei-hero-title">@CompanyProfile.Name</h1>
 
-            <p class="ei-hero-kicker">
-                <span class="ei-hero-kicker-dot" aria-hidden="true"></span>
-                Manufacturer &amp; wholesaler &middot; @CompanyProfile.City, since @CompanyProfile.FoundedYear
-            </p>
-
-            <h1 class="ei-hero-title" id="ei-hero-title">
-                Export packaging for <span class="ei-hero-title-em">container &amp; cargo</span>
-            </h1>
-
-            <p class="ei-hero-lede">
-                Dunnage air bags, strapping, stretch film, edge boards and corrugated sheet —
-                manufactured in @CompanyProfile.City and supplied in any quantity, on time.
-            </p>
-
-            <div class="ei-hero-actions">
-                <a class="ei-btn ei-btn--light ei-hero-btn" asp-controller="Contact" asp-action="Index">
-                    Get a quote
-                    <svg aria-hidden="true" focusable="false"><use href="#i-arrow-right" /></svg>
-                </a>
-                <a class="ei-btn ei-btn--ghost ei-hero-btn" asp-controller="Products" asp-action="Index">
-                    View products
-                </a>
-            </div>
-
-            <ul class="ei-hero-points">
-                @foreach (var point in points)
-                {
-                    <li>
-                        <span class="ei-hero-point-tick" aria-hidden="true">
-                            <svg focusable="false"><use href="#i-check" /></svg>
-                        </span>
-                        @point
-                    </li>
-                }
-            </ul>
-        </div>
-
-        @* The photographs. Decorative in the sense that the copy already says
-           what is sold, but each still carries real alt text: they are the
-           client's own product shots. *@
-        <ul class="ei-hero-tiles ei-reveal ei-reveal--right" style="--d:120ms">
+        @* The tile row. A plain list: each item is either a photograph or the
+           placeholder frame that stands in for one. *@
+        <ul class="ei-hero-tiles ei-reveal">
             @for (var i = 0; i < tiles.Length; i++)
             {
                 var tile = tiles[i];
                 <li class="ei-hero-tile">
                     @if (string.IsNullOrEmpty(tile.Src))
                     {
+                        @*  Empty slot. aria-hidden because it carries no
+                            information a visitor needs - it is a note to us,
+                            not content. It disappears the moment Src is set. *@
                         <div class="ei-hero-tile-slot" aria-hidden="true">
                             <span class="ei-hero-slot-num">0@(i + 1)</span>
                             <span class="ei-hero-slot-label">@tile.Caption</span>
@@ -96,7 +54,9 @@
                     }
                     else
                     {
-                        @*  Above the fold: none lazy, the first two prioritised. *@
+                        @*  All four are above the fold and the band is the
+                            page's LCP now that the copy is gone, so none of
+                            them is lazy and the first two are prioritised. *@
                         <img class="ei-hero-tile-img"
                              src="~/img/hero/@tile.Src"
                              asp-append-version="true"
