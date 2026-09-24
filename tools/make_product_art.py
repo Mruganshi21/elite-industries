@@ -15,8 +15,8 @@ makes it that product.
 
 WHAT THESE ARE
 --------------
-Placeholder illustrations, not photography. They are deliberately schematic —
-line art of the product doing its job — so they read at card size and do not
+Placeholder illustrations, not photography. They are deliberately schematic -
+line art of the product doing its job - so they read at card size and do not
 pretend to be product shots the client has not supplied yet.
 
 REPLACING ONE WITH A REAL PHOTO
@@ -72,7 +72,7 @@ def pallet(x, y, w=None):
 
 
 # ---------------------------------------------------------------------------
-# ART — one entry per product slug. Coordinates assume the 400x300 canvas and
+# ART - one entry per product slug. Coordinates assume the 400x300 canvas and
 # a ground line at y=232.
 # ---------------------------------------------------------------------------
 

@@ -1,10 +1,4 @@
-/* ==========================================================================
-   Elite Industries — Use Cases photo wall
-
-   1. 3D tilt: each tile leans toward the pointer and a glare follows it.
-      Fine pointers only, and never under prefers-reduced-motion.
-   2. Viewer: a tile with a photo opens it large in the <dialog>.
-   ========================================================================== */
+/* Elite Industries - Use Cases photo wall. 1. */
 (function () {
   'use strict';
 

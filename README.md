@@ -4,7 +4,7 @@ A B2B website for a manufacturer and wholesaler of **export packaging and
 material handling products** for container and cargo shipping.
 
 ASP.NET Core 8 MVC. Red-and-white corporate industrial theme. No database and
-no external runtime dependencies — the catalogue lives in code, so the site
+no external runtime dependencies - the catalogue lives in code, so the site
 deploys as a single artefact.
 
 ## Run it
@@ -48,21 +48,21 @@ stay as-is.
 
 | Route | Page |
 | --- | --- |
-| `/` | Home — animated isometric hero, about, stats, product grid, capabilities, why-us, industries + reach, case studies, CTA |
-| `/About` | About Us — Overview / Ideology / Achievements as tabs |
+| `/` | Home - animated isometric hero, about, stats, product grid, capabilities, why-us, industries + reach, case studies, CTA |
+| `/About` | About Us - Overview / Ideology / Achievements as tabs |
 | `/Products` | Catalogue listing, 8 products |
-| `/Products/Detail/{slug}` | Product detail — image, description, specs, applications, related |
+| `/Products/Detail/{slug}` | Product detail - image, description, specs, applications, related |
 | `/UsedCases` | Six case studies with an aggregate stats band |
 | `/Contact` | Contact details, enquiry form, embedded map |
 | `/Home/Privacy` | Privacy policy |
 
 The About page's sub-sections are deep-linkable: `/About#overview`,
-`/About#ideology`, `/About#achievements` — which is what the header dropdown
+`/About#ideology`, `/About#achievements` - which is what the header dropdown
 points at.
 
 ## The homepage hero
 
-The hero is a **generated isometric packing line** — a roller conveyor carrying
+The hero is a **generated isometric packing line** - a roller conveyor carrying
 cartons through a strapping gantry to a stretch-wrap turntable, with strapped
 pallets staged alongside. It animates continuously and responds to scroll and
 pointer position.
@@ -92,7 +92,7 @@ hero is now a single image, `wwwroot/img/hero-export-packaging.jpeg`, and no
 video is rendered anywhere. The clip had replaced `wwwroot/video/hero.mp4`, a
 20.5 MB screen recording of **signode.com** that the brief supplied as an animation-style reference, browser
 toolbar and bookmarks bar included. It was reference material, not footage. Both
-files are still on disk and nothing renders them — see `wwwroot/video/README.md`.
+files are still on disk and nothing renders them - see `wwwroot/video/README.md`.
 
 ## Layout of the source
 
@@ -107,7 +107,7 @@ Controllers/                    Home, About, Products, UsedCases, Contact
 Views/Shared/_Layout.cshtml     top bar, sticky header w/ dropdown, footer
 Views/Shared/_Icons.cshtml      inline SVG sprite (use via <use href="#i-...">)
 Views/Shared/_IconsHome.cshtml  extra symbols, rendered by the homepage only
-Views/Home/_HeroScene.cshtml    GENERATED — do not hand-edit
+Views/Home/_HeroScene.cshtml    GENERATED - do not hand-edit
 Views/Home/_WorldReach.cshtml   dot-map, inlined so CSS can animate the arcs
 Views/Shared/_LocalBusinessSchema.cshtml   schema.org JSON-LD
 
@@ -121,7 +121,7 @@ wwwroot/img/process-line.svg    the four-stage capability strip
 wwwroot/img/world-reach.svg     dot-map, inlined as Views/Home/_WorldReach.cshtml
 wwwroot/img/hero/slide-*.svg    3 scenes; now only the schema.org image
 wwwroot/video/elite-industries-intro.mp4   hero background loop, 482 KB
-wwwroot/video/hero.mp4          UNUSED — see wwwroot/video/README.md
+wwwroot/video/hero.mp4          UNUSED - see wwwroot/video/README.md
 wwwroot/downloads/*.pdf         brochure
 
 tools/gen_hero_scene.py         regenerates Views/Home/_HeroScene.cshtml
@@ -146,17 +146,17 @@ docs/homepage.md                the homepage: sections, generator, motion policy
 1. **The contact form does not send email.** It validates, logs the enquiry and
    shows a success message via post-redirect-get. Wire up SMTP or a mail API at
    the marked spot in `Controllers/ContactController.cs`.
-2. **The brochure PDF is a generated placeholder** — two pages, correct company
+2. **The brochure PDF is a generated placeholder** - two pages, correct company
    details and product list, but not designed artwork. Replace
    `wwwroot/downloads/elite-industries-brochure.pdf`.
 3. **All imagery is SVG illustration, not photography.** There were no photos
    available. The homepage is built around that constraint rather than fighting
-   it — the illustrations are a deliberate isometric system, not placeholders.
+   it - the illustrations are a deliberate isometric system, not placeholders.
    Real product shots would still lift the catalogue pages: drop them in at the
    same paths (or change `Product.ImagePath`).
 4. **Case study figures are representative**, not audited. Same for the trust
    statistics in `CompanyProfile`.
-5. `wwwroot/lib/bootstrap` ships with the MVC template and is unused — the theme
+5. `wwwroot/lib/bootstrap` ships with the MVC template and is unused - the theme
    is hand-written CSS. jQuery is still used, but only by the contact form's
    client-side validation.
 
@@ -164,7 +164,7 @@ docs/homepage.md                the homepage: sections, generator, motion policy
 
 Two routes are set up, because the site can be served two different ways.
 
-### Static, on Cloudflare Pages — free, and what is live
+### Static, on Cloudflare Pages - free, and what is live
 
 Nothing here varies per visitor. Every page is rendered from `ProductCatalog`
 and `CompanyProfile`, both hardcoded, so the server does the same work on every
@@ -187,10 +187,10 @@ app. `dist/` is committed, so Cloudflare Pages needs no build step:
 | Framework preset | None |
 
 Routes are written as `About/index.html`, not `About.html`, so every link the
-app generated keeps working unchanged — a static host resolves `/About` to
+app generated keeps working unchanged - a static host resolves `/About` to
 `/About/index.html` on its own. Nothing is rewritten.
 
-**Re-run the export after any content change**, then commit `dist/` — otherwise
+**Re-run the export after any content change**, then commit `dist/` - otherwise
 the deployed site still shows the old copy.
 
 #### The contact form
@@ -201,11 +201,11 @@ junk entry on every enquiry. Sign up at [formspree.io](https://formspree.io),
 create a form, and pass the endpoint it gives you.
 
 This is the one place where the static build is *better* than the running app:
-`ContactController` never sent email in the first place — see Known gaps.
+`ContactController` never sent email in the first place - see Known gaps.
 
 ### As a running .NET app, on Render
 
-Kept for when the site needs a real server again — a live catalogue, a login, a
+Kept for when the site needs a real server again - a live catalogue, a login, a
 contact form handled in-process. Render has no native .NET runtime, so the
 service builds from the root `Dockerfile`: SDK image to compile, ASP.NET runtime
 image to ship. Render reads `render.yaml` and needs nothing filled in.
@@ -217,7 +217,7 @@ Two things about the container the app cannot see from inside:
   port into an `ENV`.
 - **TLS terminates at Render's proxy**, so requests reach Kestrel over plain
   HTTP. `app.UseHttpsRedirection()` finds no HTTPS port, logs
-  `Failed to determine the https port for redirect` once, and does nothing —
+  `Failed to determine the https port for redirect` once, and does nothing -
   which is correct here, as Render already redirects HTTP to HTTPS at the edge.
   Do **not** set `ASPNETCORE_HTTPS_PORTS` to silence that warning; it produces a
   redirect loop.
@@ -229,5 +229,5 @@ is the one in use.
 ## Adding a page
 
 Read `docs/build-contract.md`. It documents the CSS class contract, the ViewData
-keys `_Layout` reads, the icon sprite ids, and the house tone — so a new page
+keys `_Layout` reads, the icon sprite ids, and the house tone - so a new page
 comes out looking like the rest of the site.

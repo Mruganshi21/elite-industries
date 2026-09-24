@@ -1,59 +1,8 @@
-/* ==========================================================================
-   Elite Industries — site shell (masthead + footer)
-
-   The two blocks that wrap every page. Loaded after theme.css and before any
-   page stylesheet, so a section file can still win a specificity argument if
-   it genuinely needs to — but it should never have to, because nothing here
-   styles anything outside the header and the footer.
-
-   NAMESPACE
-   ---------
-   .ei-hd-*  masthead and everything inside it
-   .ei-ft-*  footer and everything inside it
-   Those two prefixes are the whole contract. A section stylesheet may not
-   write a rule against either prefix, and nothing in this file may target a
-   bare element, a layout primitive (.ei-shell, .ei-band) or a shared control
-   (.ei-btn, .ei-link) — those belong to theme.css. The shell and the page are
-   built by different hands; the prefix is what keeps them from colliding.
-
-   No tokens are declared here. Every colour, face, radius, easing and duration
-   comes from theme.css. Two hard-coded values do appear — the alpha whites on
-   the footer's dark ground — because they are blends of an existing token with
-   the ground behind it, not new colours, and inventing a token for two rules
-   would put it in the wrong file.
-
-   STACKING
-   --------
-   The masthead sits at z-index 200. That is above every band on the page and
-   deliberately below 1000, which is left free for anything that has to cover
-   the masthead rather than slide under it — a dialog, say.
-   ========================================================================== */
+/* Elite Industries - site shell (masthead + footer). The two blocks that wrap
+   every page. */
 
 
-/* ==========================================================================
-   Masthead
-
-   A white bar — the logo is drawn for a light ground — under a warm gradient
-   contact strip, and closed along the bottom by the strap: a red-to-amber
-   band with a slow run of light along it, the one piece of colour that is on
-   every page at every scroll position. The current tab carries a short
-   gradient underline in the same colours.
-
-   FOLDING
-   -------
-   The bar is tall at the top of the page, where the logo has the room, and
-   folds by --ei-hd-cut once the page scrolls. It folds without moving
-   anything below it: the header box keeps its full height in the flow, and
-   the sticky offset goes negative by the cut while the bar's top padding
-   grows by the same amount. The top strip of the box slides out above the viewport and
-   what remains stuck is a shorter bar. A header that changed its own height
-   instead would shove the whole page up by the cut at the exact moment the
-   visitor started scrolling.
-
-   --ei-hd-now is the live bar height. The logo, the dividers and the two
-   fixed overlays on narrow screens all read it, so none of them can disagree
-   with the bar about how tall it currently is.
-   ========================================================================== */
+/* Masthead. */
 
 .ei-hd {
   --ei-hd-now: var(--ei-header-h);
@@ -75,8 +24,7 @@
 
 /* The strap. Red running out to amber and back, twice as wide as the bar and
    drifting slowly along it, so the colour seems to travel like a strap being
-   fed through a machine. Slow enough to read as texture, not as motion that
-   wants attention; the global reduced-motion rule in theme.css stills it. */
+   fed through a machine. */
 .ei-hd::after {
   content: "";
   position: absolute;
@@ -94,12 +42,8 @@
   to { background-position: -200% 0; }
 }
 
-/* Only once the page has actually moved. A shadow under a bar that is still at
-   the top of the document reads as a mistake rather than as elevation. The
-   bar also turns faintly translucent and blurs what passes beneath it —
-   desktop only: a backdrop-filter makes the header the containing block for
-   its position:fixed children, which would trap the slide-in nav and scrim
-   inside the 72px phone bar. */
+/* Only once the page has actually moved. A shadow under a bar that is still
+   at the top of the document reads as a mistake rather than as elevation. */
 .ei-hd.is-scrolled { box-shadow: 0 10px 30px -12px rgba(179, 15, 21, .22); }
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   @media (min-width: 1000px) {
@@ -119,10 +63,118 @@
   top: calc((var(--ei-hd-top-h) + var(--ei-hd-cut)) * -1);
 }
 
+/* .ei-hd--over - the masthead over a coloured band. */
+
+.ei-hd--over:not(.is-scrolled) {
+  background: transparent;
+  border-bottom-color: transparent;
+}
+
+/* The strap is the masthead's bottom edge, and an overlay bar has no edge -
+   it is the same colour as what is under it. Faded rather than removed so it
+   comes back with the rest of the bar on scroll. */
+.ei-hd--over:not(.is-scrolled)::after {
+  opacity: 0;
+  transition: opacity var(--ei-dur-ui) var(--ei-ease-ui);
+}
+
+/* The contact strip keeps its row and its white type but drops its gradient
+   and woven texture, leaving a hairline between it and the tabs. */
+.ei-hd--over:not(.is-scrolled) .ei-hd-top {
+  background: transparent;
+  border-bottom: 1px solid rgba(255, 255, 255, .2);
+}
+.ei-hd--over:not(.is-scrolled) .ei-hd-top::before { opacity: 0; }
+
+/* ---- The mark: on a white plate. The negative margin keeps the logo itself
+   where it is on the white bar; the plate grows out round it. */
+.ei-hd--over:not(.is-scrolled) .ei-hd-brand {
+  padding: .3rem .75rem;
+  margin-inline-start: -.75rem;
+  border-radius: var(--ei-r-card);
+  background: var(--ei-white);
+  box-shadow: 0 8px 22px -12px rgba(60, 0, 0, .55);
+}
+.ei-hd--over:not(.is-scrolled) .ei-hd-logo { height: calc(var(--ei-hd-now) * .64); }
+
+/* ---- Tabs: white type, and a white marker in place of the red one. ----- */
+.ei-hd--over:not(.is-scrolled) .ei-hd-link,
+.ei-hd--over:not(.is-scrolled) .ei-hd-link:hover,
+.ei-hd--over:not(.is-scrolled) .ei-hd-link[aria-expanded="true"],
+.ei-hd--over:not(.is-scrolled) .ei-hd-link.is-current { color: var(--ei-white); }
+.ei-hd--over:not(.is-scrolled) .ei-hd-link::after { background: var(--ei-white); }
+.ei-hd--over:not(.is-scrolled) .ei-hd-link .ei-hd-caret,
+.ei-hd--over:not(.is-scrolled) .ei-hd-link:hover .ei-hd-caret,
+.ei-hd--over:not(.is-scrolled) .ei-hd-link.is-current .ei-hd-caret,
+.ei-hd--over:not(.is-scrolled) .ei-hd-link[aria-expanded="true"] .ei-hd-caret {
+  color: rgba(255, 255, 255, .8);
+}
+
+/* The focus ring is --ei-red, which is nothing on this ground. White instead. */
+.ei-hd--over:not(.is-scrolled) .ei-hd-link:focus-visible::before,
+.ei-hd--over:not(.is-scrolled) :where(a, button):focus-visible {
+  border-color: var(--ei-white);
+  outline-color: var(--ei-white);
+}
+
+/* ---- Brochure button: a white plate, the one solid control on the bar. -- */
+.ei-hd--over:not(.is-scrolled) .ei-hd-cta {
+  background: var(--ei-white);
+  color: var(--ei-crimson);
+  box-shadow: 0 8px 20px -8px rgba(60, 0, 0, .45);
+}
+.ei-hd--over:not(.is-scrolled) .ei-hd-cta:hover {
+  background: var(--ei-blush);
+  color: var(--ei-crimson-deep);
+}
+.ei-hd--over:not(.is-scrolled) .ei-hd-cta-icon {
+  background: var(--ei-blush);
+  color: var(--ei-red);
+  box-shadow: inset 0 0 0 1px var(--ei-blush-line);
+}
+.ei-hd--over:not(.is-scrolled) .ei-hd-cta::after { display: none; }
+
+/* The phone bar's two buttons: outlined in white, transparent inside. */
+.ei-hd--over:not(.is-scrolled) .ei-hd-call {
+  background: transparent;
+  border-color: rgba(255, 255, 255, .5);
+  color: var(--ei-white);
+}
+.ei-hd--over:not(.is-scrolled) .ei-hd-call:hover {
+  background: rgba(255, 255, 255, .14);
+  border-color: var(--ei-white);
+  color: var(--ei-white);
+}
+.ei-hd--over:not(.is-scrolled) .ei-hd-burger {
+  background: rgba(255, 255, 255, .16);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .5);
+}
+.ei-hd--over:not(.is-scrolled) .ei-hd-burger:hover {
+  background: rgba(255, 255, 255, .28);
+}
+
+/* The burger's open panel is a white sheet hung under the bar and brings its
+   own ground with it, so once it is open the bar must stop being transparent
+   or the two read as one surface with a hole in it. */
+.ei-hd--over:not(.is-scrolled):has(.ei-hd-burger[aria-expanded="true"]) {
+  background: var(--ei-white);
+  border-bottom-color: var(--ei-red);
+}
+.ei-hd--over:not(.is-scrolled):has(.ei-hd-burger[aria-expanded="true"])::after { opacity: 1; }
+.ei-hd--over:not(.is-scrolled):has(.ei-hd-burger[aria-expanded="true"]) .ei-hd-burger {
+  background: linear-gradient(135deg, var(--ei-crimson), var(--ei-red) 55%, var(--ei-ember));
+  box-shadow: none;
+}
+.ei-hd--over:not(.is-scrolled):has(.ei-hd-burger[aria-expanded="true"]) .ei-hd-call {
+  background: var(--ei-white);
+  border-color: var(--ei-line);
+  color: var(--ei-red);
+}
+
+
 /* ---- Contact strip -------------------------------------------------------
    Crimson through the brand red into ember, every stop of which carries white
-   type at 4.5:1 or better. Over it, a faint diagonal weave — the texture of a
-   woven strap — at an alpha low enough not to touch the contrast. */
+   type at 4.5:1 or better. */
 .ei-hd-top {
   height: var(--ei-hd-top-h);
   /* The fold's drop. A margin between two blocks rather than padding on the
@@ -221,7 +273,7 @@ a.ei-hd-top-item:hover .ei-hd-chip {
 
 .ei-hd-top-label { opacity: .9; }
 
-/* A small frosted disc behind each glyph — the icon gets a shape of its own
+/* A small frosted disc behind each glyph - the icon gets a shape of its own
    rather than floating loose on the gradient, and fills white on hover. */
 .ei-hd-chip {
   display: inline-flex;
@@ -245,7 +297,7 @@ a.ei-hd-top-item:hover .ei-hd-chip {
   gap: 1rem;
 }
 
-/* A frosted tag with an amber award glyph — the one amber note on the strip. */
+/* A frosted tag with an amber award glyph - the one amber note on the strip. */
 .ei-hd-top-badge {
   display: inline-flex;
   align-items: center;
@@ -310,10 +362,7 @@ a.ei-hd-top-item:hover .ei-hd-chip {
   transition: height var(--ei-dur-ui) var(--ei-ease-ui);
 }
 
-/* One ring for the whole masthead. The interior pages still load site.css,
-   whose own focus rule (orange, 2px) comes later in the cascade and would win
-   the zero-specificity :where() tie in theme.css — so the masthead restates
-   the ring at class specificity and looks the same on every page. */
+/* One ring for the whole masthead. */
 .ei-hd :where(a, button):focus-visible {
   outline: 3px solid var(--ei-red);
   outline-offset: var(--ei-focus-offset, 3px);
@@ -330,15 +379,8 @@ a.ei-hd-top-item:hover .ei-hd-chip {
   --ei-focus-offset: 6px;
 }
 
-/* Sized off the live bar, so it folds with it: 120px bar -> 89px mark,
-   76px bar -> 56px mark.
-
-   RESOLUTION CEILING. logo.png is 301x132, so the mark has pixels for 66px
-   of height on a 2x display and no more. The folded mark is inside that; the
-   full-height mark at the top of the page is past it, and is slightly soft on
-   a retina screen as a result. The fix is a bigger file — a vector original
-   from the client — not a smaller bar. elite-logo.jpeg is 308x139 and is no
-   help. */
+/* Sized off the live bar, so it folds with it: 120px bar -> 89px mark, 76px
+   bar -> 56px mark. */
 .ei-hd-logo {
   display: block;
   height: calc(var(--ei-hd-now) * .74);
@@ -369,13 +411,7 @@ a.ei-hd-top-item:hover .ei-hd-chip {
   display: flex;
 }
 
-/* One rule for both kinds of tab. The dropdown triggers are <button> and the
-   plain destinations are <a>; they have to be visually identical, so the
-   button is stripped back to the anchor rather than the other way round.
-
-   Archivo, the display face, rather than the body face: five words set in
-   the same face as the headings is what makes the row read as part of the
-   identity rather than as a default menu. */
+/* One rule for both kinds of tab. */
 .ei-hd-link {
   display: inline-flex;
   align-items: center;
@@ -420,10 +456,8 @@ a.ei-hd-top-item:hover .ei-hd-chip {
 .ei-hd-link[aria-expanded="true"] .ei-hd-caret { transform: rotate(180deg); }
 
 /* ---- Tab marker -----------------------------------------------------------
-   A short gradient bar under the label: red into amber, the strap's colours in
-   miniature. It grows out from the centre on hover and on an open dropdown,
-   and stays out, full label width, on the current page. Pure CSS — nothing to
-   measure, nothing to place. */
+   A short gradient bar under the label: red into amber, the strap's colours
+   in miniature. */
 .ei-hd-link::after {
   content: "";
   position: absolute;
@@ -448,15 +482,7 @@ a.ei-hd-top-item:hover .ei-hd-chip {
 .ei-hd-link[aria-expanded="true"] .ei-hd-caret { color: var(--ei-red); }
 
 
-/* ==========================================================================
-   Dropdown panels
-
-   Hung from the underside of the strap. Never display:none — a panel removed
-   from the box tree cannot animate back in, and toggling display
-   mid-transition drops the frame the entrance is supposed to start from.
-   visibility + pointer-events take it out of the tab order and out of the
-   cursor's way while leaving it laid out.
-   ========================================================================== */
+/* Dropdown panels. Hung from the underside of the strap. */
 
 .ei-hd-panel {
   position: absolute;
@@ -540,7 +566,7 @@ a.ei-hd-top-item:hover .ei-hd-chip {
 }
 
 /* A small square marker on each row, cycling red, orange, amber down the
-   list — a touch of the palette in every row without washing any of them.
+   list - a touch of the palette in every row without washing any of them.
    On hover it turns to face the pointer, a quarter turn into a diamond. */
 .ei-hd-panel-list > li:nth-child(3n + 2) > .ei-hd-panel-link { --ei-hd-dot: var(--ei-orange); }
 .ei-hd-panel-list > li:nth-child(3n + 3) > .ei-hd-panel-link { --ei-hd-dot: var(--ei-amber); }
@@ -598,7 +624,7 @@ a.ei-hd-top-item:hover .ei-hd-chip {
 }
 
 /* A figure to be read off and dialled, so tabular figures in the display
-   face — the digits line up in their groups and the number holds its width. */
+   face - the digits line up in their groups and the number holds its width. */
 .ei-hd-phone,
 .ei-hd-mail {
   display: inline-flex;
@@ -624,9 +650,7 @@ a.ei-hd-top-item:hover .ei-hd-chip {
 }
 
 /* ---- Brochure button -----------------------------------------------------
-   The masthead's one solid control. A crimson-to-ember gradient, both ends of
-   which hold white type above 4.5:1, twice as wide as the button so hover can
-   slide it toward the orange end; a band of light sweeps across on the way. */
+   The masthead's one solid control. */
 .ei-hd-cta {
   position: relative;
   display: inline-flex;
@@ -726,7 +750,7 @@ a.ei-hd-top-item:hover .ei-hd-chip {
 }
 .ei-hd-call:hover { border-color: var(--ei-red); color: var(--ei-crimson); }
 
-/* The menu is the primary control on a phone, so it is the solid one — and
+/* The menu is the primary control on a phone, so it is the solid one - and
    it takes the brochure button's gradient, since that button is not on the
    phone bar. */
 .ei-hd-burger {
@@ -736,7 +760,7 @@ a.ei-hd-top-item:hover .ei-hd-chip {
 }
 .ei-hd-burger:hover { background: var(--ei-crimson); }
 
-/* The burger swaps glyph rather than morphing three bars — the sprite already
+/* The burger swaps glyph rather than morphing three bars - the sprite already
    carries both, and a CSS morph is one more thing to keep in sync with the
    aria-expanded state that the JS is already maintaining. */
 .ei-hd-burger .ei-hd-burger-close,
@@ -768,15 +792,9 @@ a.ei-hd-top-item:hover .ei-hd-chip {
 .ei-hd-nav-tail { display: none; }
 
 
-/* ==========================================================================
-   Mobile — below 1000px
-
-   Five tabs plus a phone number stop fitting on one row somewhere around here,
-   so the whole nav becomes a slide-in panel and the dropdowns become
-   accordions inside it. Same markup, same ARIA, same JS; only the layout
-   changes, which is why there is no second set of classes for it. The bar
-   drops to 72px and does not fold (--ei-hd-cut is 0 here, see theme.css).
-   ========================================================================== */
+/* Mobile - below 1000px. Five tabs plus a phone number stop fitting on one
+   row somewhere around here, so the whole nav becomes a slide-in panel and
+   the dropdowns become accordions inside it. */
 
 @media (max-width: 999.98px) {
 
@@ -795,7 +813,7 @@ a.ei-hd-top-item:hover .ei-hd-chip {
   .ei-hd-link::after { display: none; }
 
   /* z-index: the scrim follows the nav in the markup, and two fixed siblings
-     with no z-index paint in document order — without it the scrim lies over
+     with no z-index paint in document order - without it the scrim lies over
      the panel, greys it out and takes every tap meant for a link. */
   .ei-hd-nav {
     position: fixed;
@@ -843,8 +861,8 @@ a.ei-hd-top-item:hover .ei-hd-chip {
   }
   .ei-hd-link:focus-visible::before { inset: 3px 0; }
 
-  /* Stacked, the current item takes a red edge — the strap again, turned on
-     its side — which is how a list marks its own position. */
+  /* Stacked, the current item takes a red edge - the strap again, turned on
+     its side - which is how a list marks its own position. */
   .ei-hd-link.is-current {
     box-shadow: inset 4px 0 0 var(--ei-red);
     padding-left: 1rem;
@@ -853,7 +871,7 @@ a.ei-hd-top-item:hover .ei-hd-chip {
   .ei-hd-caret { width: 18px; height: 18px; }
 
   /* Accordion. grid-template-rows animates from nothing to the panel's own
-     height without anyone measuring it in JS — a max-height guess is either
+     height without anyone measuring it in JS - a max-height guess is either
      too small and clips, or too large and makes the close look slow. */
   .ei-hd-panel {
     position: static;
@@ -916,26 +934,13 @@ a.ei-hd-top-item:hover .ei-hd-chip {
 }
 
 /* Locks the document while the slide-in panel is open. shell.js applies it
-   through a counter, so the nav and anything else that needs the lock — a
-   future dialog, say — cannot release it out from under each other. */
+   through a counter, so the nav and anything else that needs the lock - a
+   future dialog, say - cannot release it out from under each other. */
 .ei-noscroll { overflow: hidden; }
 
 
-/* ==========================================================================
-   Footer
-
-   Dark ground with a soft warm glow, opened by a moving red-to-amber strap
-   along its top edge and a gradient call-to-action card. The colour notes:
-
-   - Everything set as TEXT on the ink ground is white or an alpha white.
-     --ei-steel and --ei-steel-soft drop below 4.5:1 here and must not be used.
-   - The accent as text is --ei-red-lift (6.3:1 on ink); --ei-red is 3.7:1
-     and is used only for fills and graphics.
-   - --ei-orange and --ei-amber appear only in graphics: icon discs, bars,
-     the strap.
-   - On the CTA card, text is white over the crimson-to-ember gradient, every
-     stop of which holds 4.5:1.
-   ========================================================================== */
+/* Footer. Dark ground with a soft warm glow, opened by a moving red-to-amber
+   strap along its top edge and a gradient call-to-action card. */
 
 .ei-ft {
   /* Dark ground: the focus ring lifts with the rest of the accent. */
@@ -1001,7 +1006,7 @@ a.ei-hd-top-item:hover .ei-hd-chip {
   background: linear-gradient(115deg, var(--ei-crimson-deep), var(--ei-red) 50%, var(--ei-ember));
   box-shadow: 0 24px 50px -24px rgba(228, 24, 31, .6);
   color: var(--ei-white);
-  /* Ring on the gradient must be white — the lifted red disappears on it. */
+  /* Ring on the gradient must be white - the lifted red disappears on it. */
   --ei-focus: var(--ei-white);
 }
 
@@ -1279,7 +1284,7 @@ a.ei-hd-top-item:hover .ei-hd-chip {
     border-color var(--ei-dur-ui) var(--ei-ease-ui),
     transform var(--ei-dur-ui) var(--ei-ease-ui);
 }
-/* White glyph on a crimson-to-ember fill — 5:1 or better at both ends. */
+/* White glyph on a crimson-to-ember fill - 5:1 or better at both ends. */
 .ei-ft .ei-ft-social a:hover {
   background: linear-gradient(135deg, var(--ei-crimson), var(--ei-red) 50%, var(--ei-ember));
   border-color: transparent;

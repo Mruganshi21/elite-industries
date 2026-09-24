@@ -22,7 +22,7 @@ the site.
 
 > The recording is a capture of another company's website, browser chrome and
 > all. It is reference material, not footage. It is no longer used as the hero
-> background — see "Removed" below.
+> background - see "Removed" below.
 
 ## Sections, in order
 
@@ -30,7 +30,7 @@ the site.
 | --- | --- | --- |
 | 1 | Hero | Animated isometric scene, headline, two CTAs, product chips, trust strip |
 | 2 | About | Split copy + facility illustration, two pillars, check list, CTA |
-| — | Stats bar | The four `CompanyProfile` counters, shared `.stats-bar` component |
+| - | Stats bar | The four `CompanyProfile` counters, shared `.stats-bar` component |
 | 3 | What we offer | All 8 catalogue products, filterable by three groups |
 | 4 | Capabilities | Process line illustration + four numbered stages |
 | 5 | Why choose us | Six cards + a five-mark certification strip |
@@ -47,7 +47,7 @@ EN 12195-2 and AAR (all already claimed in the product catalogue) is stated.
 
 ```
 Views/Home/Index.cshtml        the page
-Views/Home/_HeroScene.cshtml   GENERATED — the isometric hero scene
+Views/Home/_HeroScene.cshtml   GENERATED - the isometric hero scene
 Views/Home/_WorldReach.cshtml  the dot-map, inlined so CSS can animate it
 Views/Shared/_IconsHome.cshtml extra icon symbols, rendered by Index only
 wwwroot/css/home.css           everything homepage-only
@@ -78,7 +78,7 @@ screen_y = (x + y) * 0.5   * S - z * S
 
 so `+x` runs down-right (the direction cargo travels), `+y` down-left, `+z` up.
 The visible faces of any box are therefore its top, its `x`-max face and its
-`y`-max face — which is what `box()` draws, in that order, shading top lightest.
+`y`-max face - which is what `box()` draws, in that order, shading top lightest.
 The viewBox is fitted to the machinery; the floor grid is deliberately excluded
 from that fit so it can bleed off the edges.
 
@@ -93,23 +93,23 @@ correct if the layout is regenerated at a different scale.
 
 | What | Driven by | Off under reduced motion |
 | --- | --- | --- |
-| Headline lines, copy, callouts | `.is-ready` added by `home.js` on first frame | yes — shown in place |
-| Cartons, film rings, strap head | CSS keyframes in `home.css` | yes — cartons spaced statically along the belt |
+| Headline lines, copy, callouts | `.is-ready` added by `home.js` on first frame | yes - shown in place |
+| Cartons, film rings, strap head | CSS keyframes in `home.css` | yes - cartons spaced statically along the belt |
 | Hero scene parallax + pointer tilt | `home.js`, rAF-throttled, ≥1181 px only | yes |
 | Section entrances (`.reveal`) | `site.js` IntersectionObserver | yes |
-| Counters (`[data-count-to]`) | `site.js` | yes — final value written directly |
-| Process rule, map arcs and nodes | `.is-visible` class + CSS | yes — drawn complete |
+| Counters (`[data-count-to]`) | `site.js` | yes - final value written directly |
+| Process rule, map arcs and nodes | `.is-visible` class + CSS | yes - drawn complete |
 
 The `prefers-reduced-motion` block at the end of `home.css` is the single place
 that switches all of it off. If you add motion, add it there too.
 
 ## Removed
 
-- `wwwroot/js/hero.js` and `CompanyProfile.HeroVideoPath` — the video-background
+- `wwwroot/js/hero.js` and `CompanyProfile.HeroVideoPath` - the video-background
   hero with the rotating shipping mark. The hero is now a single image,
   `wwwroot/img/hero-export-packaging.jpeg`; `wwwroot/css/hero.css` styles only
   that image band.
-- The homepage intro title card — `Views/Home/_Intro.cshtml`,
+- The homepage intro title card - `Views/Home/_Intro.cshtml`,
   `wwwroot/css/intro.css`, `wwwroot/js/intro.js`. The page opens straight on the
   hero; its clip later served as the hero background and is now unused.
 - Both clips in `wwwroot/video/` are still on disk but nothing renders them. See
@@ -119,6 +119,6 @@ that switches all of it off. If you add motion, add it there too.
 
 The offer grid renders whatever `ProductCatalog.Featured()` returns, but the
 filter chips map slugs to three groups in `GroupOf()` at the top of
-`Index.cshtml`. A new product falls into `secure` by default — add it to the
+`Index.cshtml`. A new product falls into `secure` by default - add it to the
 right arm of that switch. Each product also needs
 `wwwroot/img/products/{slug}.svg`.

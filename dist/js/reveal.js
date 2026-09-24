@@ -1,21 +1,4 @@
-/* ==========================================================================
-   Elite Industries — scroll reveal + count-up
-
-   Two behaviours the whole page shares, so no section has to build its own
-   IntersectionObserver:
-
-     .ei-reveal        fades and slides in once, when it first scrolls in
-     [data-count-to]   counts a number up from 0 once, when it first scrolls in
-
-   Both fire ONCE. The element is unobserved the moment it lands, so scrolling
-   back up and down again does not replay anything — a counter that re-runs
-   every time it passes the viewport reads as a broken page, not a flourish.
-
-   Loaded with `defer` from the layout. Everything is progressive: with the
-   script absent or an observer unavailable, .ei-reveal blocks are made visible
-   and counters print their final value, so the page is never blank or stuck
-   at zero.
-   ========================================================================== */
+/* Elite Industries - scroll reveal + count-up. */
 (function () {
   'use strict';
 
@@ -52,10 +35,8 @@
 
     Array.prototype.forEach.call(reveals, function (el) { revealObserver.observe(el); });
 
-    /* A block already in view at load — the hero's neighbours on a tall
-       screen — would otherwise wait for a scroll that may never come. The
-       observer fires on registration for those, so this is only a backstop
-       for the case where the page is restored mid-scroll. */
+    /* A block already in view at load - the hero's neighbours on a tall screen -
+        would otherwise wait for a scroll that may never come. */
     window.addEventListener('load', function () {
       Array.prototype.forEach.call(reveals, function (el) {
         var box = el.getBoundingClientRect();
@@ -67,14 +48,7 @@
   /* ====================================================================== */
   /* Count-up                                                               */
   /* ====================================================================== */
-  /*
-     <span data-count-to="27" data-count-dur="1800">27</span>
-
-     The element's text content is the final value and is present in the HTML,
-     so it is correct before, during and after — a crawler and a visitor with
-     no JS both read the real figure. The animation only overwrites it while
-     it runs.
-  */
+  /* <span data-count-to="27" data-count-dur="1800">27</span>. */
 
   var counters = document.querySelectorAll('[data-count-to]');
 

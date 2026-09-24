@@ -1,43 +1,11 @@
 @using EliteIndustries.Models
-@*
-    Homepage about-us preview band.
+@* Homepage about-us preview band. The first content band after the hero, and
+   the page's first light ground. *@
 
-    The first content band after the hero, and the page's first light ground.
-    Its whole job is to say who the company is in four sentences and hand the
-    visitor to the full About page — it is a preview, not a summary, so it
-    deliberately carries no figures. The counters are the next band's work and
-    stating them twice would make neither read as the headline.
-
-    THE COPY
-    --------
-    The client's own "Who We Are?" text, cut to two sentences. The full version
-    is the Overview tab of the About page, which "Know more" links to. The two are the same voice on purpose: a
-    visitor who follows the link should recognise what they just read, not meet
-    a different company. If the client sends new copy, edit both.
-
-    THE ENTRANCE
-    ------------
-    .ei-reveal, plus the --left / --right variants, and nothing else. reveal.js
-    already owns scroll entrances for the whole site and unobserves each block
-    the moment it lands; theme.css says in as many words that a section must
-    not write a second IntersectionObserver. The stagger is the inline --d.
-
-    THE ARTWORK
-    -----------
-    wwwroot/img/about-facility.jpeg is the client's photograph of the works,
-    shown in a 4:3 frame. Behind it: a red outline frame offset down and to
-    the right, and a warm dot grid peeping out top-left. A round "since" stamp
-    sits on the top-right corner; the address plate on the bottom-left.
-*@
-
-<section class="ei-band ei-band--shell" id="about" aria-labelledby="ei-about-title">
+<section class="ei-band" id="about" aria-labelledby="ei-about-title">
     <div class="ei-shell ei-about-split">
 
-        @*  CLIENT COPY. The year and the town are not written into the prose —
-            they come from CompanyProfile, which is where the client's
-            "Established in the year 2010 at Bharuch, Gujarat" is recorded, so
-            this paragraph and the works plate to the right of it cannot end up
-            disagreeing about either. Swap the prose, keep the interpolations. *@
+        @* client copy. *@
         <div class="ei-about-copy ei-reveal ei-reveal--left">
 
             <p class="ei-eyebrow">Who we are</p>
@@ -83,19 +51,13 @@
                      alt="The @CompanyProfile.Name works: two red-and-white steel warehouse sheds with covered loading bays, the Stuffex air dunnage bag sign by the entrance." />
             </div>
 
-            @* Decorative — the year is also on the plate below, in text. *@
+            @* Decorative - the year is also on the plate below, in text. *@
             <span class="ei-about-stamp" aria-hidden="true">
                 <span class="ei-about-stamp-small">Since</span>
                 <span class="ei-about-stamp-year">@CompanyProfile.FoundedYear</span>
             </span>
 
-            @*  The stencilled plate.
-
-                The mono register theme.css reserves for shipping marks and
-                spec rows, used here for the one thing a plate on a works
-                actually carries: where it is and when it was built. Both
-                values come from CompanyProfile, so the plate cannot go stale
-                against the footer.  *@
+            @* The stencilled plate. *@
             <figcaption class="ei-about-plate">
                 <span class="ei-about-plate-line">@CompanyProfile.StreetAddress</span>
                 <span class="ei-about-plate-line">@CompanyProfile.ShortAddress</span>

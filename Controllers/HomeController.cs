@@ -16,8 +16,7 @@ public class HomeController : Controller
 
     // Six, not eight: the homepage grid is three across, so six fills two
     // clean rows. Seven products carry IsFeatured and the seventh would sit
-    // alone on a third row. The count is decided here and _Products renders
-    // exactly what it is handed — see the note at the top of that partial.
+    // alone on a third row.
     public IActionResult Index() => View(ProductCatalog.Featured(6).ToList());
 
     public IActionResult Privacy() => View();

@@ -8,14 +8,14 @@ still downloads. wwwroot/video/README.md explains why both clips on this site
 need it.
 
 This rewrites containers only. The `mdat` bitstream is copied byte for byte, so
-the file stays exactly the same size and nothing is re-encoded — only the chunk
+the file stays exactly the same size and nothing is re-encoded - only the chunk
 offset tables (`stco`, or `co64` on files over 4 GB) are corrected for the move.
 
     python tools/faststart.py wwwroot/video/hero.mp4
 
 Writes in place after checking the result parses. Already-faststart files are
 left alone. ffmpeg does the same thing with `-movflags +faststart`, and is the
-better tool when it is available — it is not installed on this machine.
+better tool when it is available - it is not installed on this machine.
 """
 import os
 import struct
@@ -43,7 +43,7 @@ def find_offset_tables(moov):
 
     Returns a list of (start, size, is_64bit). The tables sit at
     moov/trak/mdia/minf/stbl, so only the containers on that path are walked
-    into — descending into everything risks matching bytes inside a sample
+    into - descending into everything risks matching bytes inside a sample
     description that merely look like an atom header.
     """
     CONTAINERS = (b'trak', b'mdia', b'minf', b'stbl', b'edts')
@@ -75,7 +75,7 @@ def shift_offsets(moov, delta):
     out = bytearray(moov)
     tables = find_offset_tables(moov)
     if not tables:
-        raise ValueError('no stco/co64 found — refusing to move moov blindly')
+        raise ValueError('no stco/co64 found - refusing to move moov blindly')
 
     moved = 0
     for start, size, is_64 in tables:
@@ -92,7 +92,7 @@ def shift_offsets(moov, delta):
             else:
                 val = struct.unpack('>I', moov[pos:pos + 4])[0]
                 if val + delta > 0xFFFFFFFF:
-                    raise ValueError('offset overflows 32 bits — needs co64')
+                    raise ValueError('offset overflows 32 bits - needs co64')
                 struct.pack_into('>I', out, pos, val + delta)
             pos += entry
             moved += 1
@@ -108,7 +108,7 @@ def faststart(path):
     if 'moov' not in order or 'mdat' not in order:
         raise ValueError('not an MP4 I understand: %s' % order)
     if order.index('moov') < order.index('mdat'):
-        print('%s: moov is already before mdat — nothing to do' % path)
+        print('%s: moov is already before mdat - nothing to do' % path)
         return False
 
     moov = next(a for a in atoms if a[0] == 'moov')

@@ -1,32 +1,8 @@
 @using EliteIndustries.Services
 @using System.Globalization
-@*
-    About page — Overview, Ideology, Achievements.
-
-    Rebuilt onto theme.css: this view no longer sets ViewData["Legacy"], so
-    site.css and site.js do not load here. Its styles are wwwroot/css/about-page.css
-    (.ei-ab-*) and its tabs are wwwroot/js/about-page.js.
-
-    THE TABS
-    --------
-    Three panels on one page, as before, because the header's About dropdown
-    and the homepage "Know more" link deep-link into them by fragment
-    (#overview, #ideology, #achievements). about-page.js opens the panel named
-    by the hash on load and on hashchange. Without the script every panel is
-    visible — the `hidden` attributes are added by the script, not the markup —
-    so the page degrades to one long page rather than to two unreachable tabs.
-
-    THE COPY
-    --------
-    Unchanged from the previous version of this page: the client's own "Who We
-    Are?" text on Overview, the four-word ideology and three strengths from
-    eliteind.in/ideology.aspx, and only the client's own figures on
-    Achievements. Every figure comes from CompanyProfile or a catalogue count.
-    Nothing here claims a certification; see the note on the awards card.
-
-    The bottom call-to-action band this page used to end on is gone — the
-    shared footer now opens with the same call to action on every page.
-*@
+@* About page - Overview, Ideology, Achievements. Rebuilt onto theme.css: this
+   view no longer sets ViewData["Legacy"], so site.css and site.js do not load
+   here. *@
 @{
     ViewData["Title"] = "About Us";
     ViewData["ActiveNav"] = "about";
@@ -172,7 +148,7 @@
         </div>
     </section>
 
-    @*  CLIENT COPY — the full "Who We Are?" text. The homepage band
+    @*  CLIENT COPY - the full "Who We Are?" text. The homepage band
         (Views/Home/_About.cshtml) carries a two-sentence cut of it and links
         here; if the client sends new copy, edit both.  *@
     <section class="ei-band ei-band--shell ei-ab-points">
@@ -219,10 +195,8 @@
                 </ul>
             </div>
 
-            @*  Every row is a CompanyProfile value or a catalogue count, so this
-                card cannot state a figure the rest of the site contradicts. If
-                the client holds certifications, they belong here, one row per
-                certificate, with the issuing body named.  *@
+            @* Every row is a CompanyProfile value or a catalogue count, so this card
+               cannot state a figure the rest of the site contradicts. *@
             <aside class="ei-ab-glance ei-reveal ei-reveal--right" style="--d:120ms" aria-labelledby="ei-ab-glance-title">
                 <h2 class="ei-ab-glance-title" id="ei-ab-glance-title">Company at a glance</h2>
                 <dl class="ei-ab-glance-list">
@@ -312,13 +286,8 @@
 </div>
 
 @* ============================ Achievements ============================ *@
-@*  The client's four counters, the catalogue counts, and nothing else. No
-    timeline and no certification claims: none are published by the client.
-
-    eliteind.in/achievement.aspx is a gallery of five award or certificate
-    images, unreadable at the size published. Get the originals, drop them in
-    wwwroot/img/achievements/, and give each a caption naming what it is and
-    who issued it — that is the real content still missing from this tab.  *@
+@* The client's four counters, the catalogue counts, and nothing else. No
+   timeline and no certification claims: none are published by the client. *@
 <div class="ei-ab-panel" id="achievements" role="tabpanel" aria-labelledby="tab-achievements" tabindex="-1">
 
     <section class="ei-band ei-ab-achieve">

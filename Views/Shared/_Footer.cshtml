@@ -1,22 +1,6 @@
 @using EliteIndustries.Models
 @using EliteIndustries.Services
-@*
-    Footer.
-
-    Identity, contact, the link columns, the brochure and the legal bar, on the
-    dark ground — opened by a warm gradient call-to-action card and a moving
-    red-to-amber strap, the same colours the masthead and the homepage cards
-    use.
-
-    Gone, because the pages behind them no longer exist in the signed-off IA:
-    Our Brands, Events, News, Industries, and the whole Media column with them.
-    "Solutions" was only ever a second name for the Used Cases page and is now
-    labelled Use Cases, matching the header tab.
-
-    Everything on the ink ground is white or an alpha white. --ei-steel and
-    --ei-steel-soft are legible on the shell and are not legible here; the
-    colour notes in shell.css say which value is doing what.
-*@
+@* Footer. *@
 
 <footer class="ei-ft">
 
@@ -45,11 +29,8 @@
     <div class="ei-shell ei-ft-top">
 
         <div class="ei-ft-brand">
-            @*  The reversed logo, because this ground is --ei-ink and the
-                type in the delivered file is near-black. Only the neutral ink
-                is knocked out to white; the diamond keeps the brand red. See
-                the note in wwwroot/img/README.md — this variant is ours, not
-                the client's, and an official reversed file supersedes it.  *@
+            @* The reversed logo, because this ground is --ei-ink and the. type in the
+               delivered file is near-black. *@
             <a class="ei-ft-lockup" asp-controller="Home" asp-action="Index">
                 <img class="ei-ft-logo"
                      src="~/img/logo-light.png"
@@ -64,13 +45,8 @@
                 @CompanyProfile.City since @CompanyProfile.FoundedYear.
             </p>
 
-            @*  Contact, as a list of icon rows. Each icon sits in a disc of its
-                own warm colour (see .ei-ft-contact in shell.css).
-
-                Two addresses, as on the client's own footer. The works is
-                first and is the one the schema.org markup carries; the office
-                is second and deliberately not repeated into that payload —
-                see the note on CompanyProfile.OfficeStreetAddress. *@
+            @* Contact, as a list of icon rows. Each icon sits in a disc of its own warm
+               colour (see .ei-ft-contact in shell.css). *@
             <ul class="ei-ft-contact">
                 <li>
                     <span class="ei-ft-disc" aria-hidden="true"><svg><use href="#i-pin" /></svg></span>
@@ -119,7 +95,7 @@
 
             <div class="ei-ft-col">
                 <h2 class="ei-ft-heading">Products</h2>
-                @* The five featured lines, not the first five in the catalogue —
+                @* The five featured lines, not the first five in the catalogue -
                    the footer is a shortcut to what sells, and the flag on the
                    product is where that judgement is recorded. *@
                 <ul class="ei-ft-list">
@@ -165,11 +141,9 @@
     <div class="ei-ft-base">
         <div class="ei-shell ei-ft-base-inner">
             <span>&copy; @DateTime.Now.Year @CompanyProfile.LegalName. All rights reserved.</span>
-            @*  This slot held "ISO 9001:2015 Certified · ISPM-15 Registered".
-                Neither is claimed anywhere on eliteind.in and neither could be
-                verified, so it carries what the client does say. Put
-                certifications back only against the certificates, and name
-                the issuing body when you do.  *@
+            @* This slot held "iso 9001:2015 Certified · ISPM-15 Registered". Neither is
+               claimed anywhere on eliteind.in and neither could be verified,
+               so it carries what the client does say. *@
             <span class="ei-ft-standards">Export Packaging &middot; Any quantity, on time</span>
             @* An in-page jump, not a scripted scroll: it works with the script
                blocked, and honours the smooth-scroll setting theme.css already

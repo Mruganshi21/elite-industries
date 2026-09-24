@@ -1,28 +1,74 @@
 @using EliteIndustries.Models
-@*
-    Homepage hero band.
+@* Homepage hero band. A red band carrying the company name in large type and,
+   under it, four image tiles that zigzag up and down. *@
 
-    One image and nothing over it: the client's "Solution for export packaging"
-    infographic. Its labels are part of the artwork, so the alt text carries
-    them for assistive tech and crawlers. The page's only <h1> sits here,
-    visually hidden — the artwork already says what the page is about, and a
-    visible heading on top of it would repeat its own title.
+@functions {
+    // Src is the bare file name inside wwwroot/img/hero/. Empty = placeholder.
+    // Focus is the CSS object-position: which part of the photo stays in view
+    // when the tile crops it (tall and narrow on desktop, wide on phones).
+    record Tile(string Src, string Alt, string Caption, string Focus = "50% 50%");
+}
 
-    The image is the LCP element: not lazy, fetchpriority="high", and with its
-    intrinsic width/height so the band reserves its height before it arrives.
-    It is never cropped — see wwwroot/css/hero.css.
-*@
+@{
+    var tiles = new[]
+    {
+        new Tile("dunnage-air-bags.jpeg",
+                 "A dunnage air bag inflated between two stretch-wrapped, strapped pallets of cartons inside a shipping container",
+                 "Dunnage Air Bags", "40% 50%"),
+        new Tile("paper-edge-boards.jpeg",
+                 "A paper edge board protecting the top corner of a black carton under a strap, with a strapping tool behind",
+                 "Paper Edge Boards", "40% 50%"),
+        new Tile("polyester-composite-strap.jpeg",
+                 "Polyester composite straps with wire buckles over paper edge protectors on a carton",
+                 "Polyester Composite Strap", "60% 50%"),
+        new Tile("pp-corrugated-sheet.jpeg",
+                 "A blue PP corrugated sheet laid between two tiers of steel drums on a pallet, with a close-up of its fluted section",
+                 "PP Corrugated Sheet", "55% 50%"),
+    };
+}
 
 <section class="ei-hero" aria-labelledby="ei-hero-title">
-    <h1 class="ei-sr" id="ei-hero-title">@CompanyProfile.Name — @CompanyProfile.Tagline</h1>
 
-    <div class="ei-hero-frame">
-        <img class="ei-hero-img"
-             src="~/img/hero-export-packaging.jpeg"
-             asp-append-version="true"
-             width="1280"
-             height="596"
-             fetchpriority="high"
-             alt="Solution for export packaging: an open truck loaded with pallets of cargo, surrounded by the eight products used to pack and secure it — PP collapsible boxes, PET strap, paper angle board, PP separator sheet, stretch film, composite strap, air dunnage bag and ratchet belt." />
+    <div class="ei-hero-shell">
+
+        @*  The page's h1. Not shown - the band opens straight on the tiles -
+            but kept for screen readers and search engines. *@
+        <h1 class="ei-hero-title" id="ei-hero-title">@CompanyProfile.Name</h1>
+
+        @* The tile row. A plain list: each item is either a photograph or the
+           placeholder frame that stands in for one. *@
+        <ul class="ei-hero-tiles ei-reveal">
+            @for (var i = 0; i < tiles.Length; i++)
+            {
+                var tile = tiles[i];
+                <li class="ei-hero-tile">
+                    @if (string.IsNullOrEmpty(tile.Src))
+                    {
+                        @*  Empty slot. aria-hidden because it carries no
+                            information a visitor needs - it is a note to us,
+                            not content. It disappears the moment Src is set. *@
+                        <div class="ei-hero-tile-slot" aria-hidden="true">
+                            <span class="ei-hero-slot-num">0@(i + 1)</span>
+                            <span class="ei-hero-slot-label">@tile.Caption</span>
+                        </div>
+                    }
+                    else
+                    {
+                        @*  All four are above the fold and the band is the
+                            page's LCP now that the copy is gone, so none of
+                            them is lazy and the first two are prioritised. *@
+                        <img class="ei-hero-tile-img"
+                             src="~/img/hero/@tile.Src"
+                             asp-append-version="true"
+                             width="640" height="860"
+                             fetchpriority="@(i < 2 ? "high" : "auto")"
+                             decoding="async"
+                             style="object-position: @tile.Focus"
+                             alt="@tile.Alt" />
+                        <span class="ei-hero-tile-caption">@tile.Caption</span>
+                    }
+                </li>
+            }
+        </ul>
     </div>
 </section>

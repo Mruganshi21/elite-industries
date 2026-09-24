@@ -1,14 +1,5 @@
-/* ==========================================================================
-   Elite Industries — About page tabs
-
-   Overview / Ideology / Achievements as an accessible tablist. The markup
-   ships with every panel visible; this script hides the unselected ones, so
-   with the script blocked the page is simply one long page.
-
-   Deep links: /About#ideology (the header dropdown) and /About#overview (the
-   homepage "Know more") open that panel on load, and a hashchange while on
-   the page — clicking the header dropdown again — switches panels too.
-   ========================================================================== */
+/* Elite Industries - About page tabs. Overview / Ideology / Achievements as
+    an accessible tablist. */
 (function () {
   'use strict';
 

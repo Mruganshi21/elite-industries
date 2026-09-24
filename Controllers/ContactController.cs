@@ -45,11 +45,7 @@ public class ContactController : Controller
             string.IsNullOrWhiteSpace(message.ProductInterest) ? "General enquiry" : message.ProductInterest);
 
         // ---------------------------------------------------------------
-        // TODO: SEND THE EMAIL HERE.
-        // Inject an IEmailSender (SmtpClient / SendGrid / Amazon SES) and
-        // dispatch `message` to CompanyProfile.Email. Until that is wired in,
-        // the enquiry exists only in the log above.
-        // ---------------------------------------------------------------
+        // TODO: send the email here.
 
         // Post-redirect-get: a refresh after submitting must not resubmit.
         TempData["ContactSuccess"] =

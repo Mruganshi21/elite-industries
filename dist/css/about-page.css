@@ -1,30 +1,5 @@
-/* ==========================================================================
-   Elite Industries — About page
-
-   Hero on the works photograph, a sticky pill tab bar, and three panels:
-   Overview, Ideology, Achievements. Same visual language as the homepage and
-   the shell — white rounded cards, warm red / orange / amber accents carried
-   by icon discs, bars and chips, dark ink for the one heavy band.
-
-   NAMESPACE
-   ---------
-   .ei-ab and .ei-ab-* only. Shared primitives (.ei-shell, .ei-band,
-   .ei-eyebrow, .ei-lede, .ei-reveal) come from theme.css and are used, never
-   restyled, here.
-
-   CONTRAST
-   --------
-   On white/shell: headings --ei-graphite, copy --ei-steel, accent text
-   --ei-crimson or --ei-ember (5:1+). On the dark hero and strengths band: text
-   is white or alpha white, accent text is --ei-red-lift or --ei-amber (both
-   6:1+ on ink). --ei-orange and --ei-amber on light grounds are graphics only.
-
-   MOTION
-   ------
-   Entrances are .ei-reveal; counters are [data-count-to] (reveal.js). Hovers
-   here are transitions, which the global reduced-motion block in theme.css
-   already stills.
-   ========================================================================== */
+/* Elite Industries - About page. Hero on the works photograph, a sticky pill
+   tab bar, and three panels: Overview, Ideology, Achievements. */
 
 
 /* ==========================================================================
@@ -75,7 +50,7 @@
   padding: 0;
 }
 
-/* Card hover lift — needs .is-in to beat theme.css's reveal transform. */
+/* Card hover lift - needs .is-in to beat theme.css's reveal transform. */
 .ei-ab-point.ei-reveal.is-in:hover,
 .ei-ab-pillar.ei-reveal.is-in:hover,
 .ei-ab-counter.ei-reveal.is-in:hover,
@@ -251,12 +226,8 @@
 }
 
 
-/* ==========================================================================
-   Tab bar
-
-   Sticks just under the folded masthead, so the three tabs stay in reach
-   while a long panel scrolls.
-   ========================================================================== */
+/* Tab bar. Sticks just under the folded masthead, so the three tabs stay in
+   reach while a long panel scrolls. */
 
 .ei-ab-tabbar {
   position: sticky;
@@ -323,7 +294,7 @@
 
 
 /* ==========================================================================
-   Overview — intro split
+   Overview - intro split
    ========================================================================== */
 
 .ei-ab-split {
@@ -421,7 +392,7 @@
 
 
 /* ==========================================================================
-   Overview — four points
+   Overview - four points
    ========================================================================== */
 
 .ei-ab-point-grid {
@@ -471,7 +442,7 @@
 
 
 /* ==========================================================================
-   Overview — product range and at-a-glance card
+   Overview - product range and at-a-glance card
    ========================================================================== */
 
 .ei-ab-range-grid {
@@ -590,7 +561,7 @@
 
 
 /* ==========================================================================
-   Ideology — four pillars
+   Ideology - four pillars
    ========================================================================== */
 
 .ei-ab-ideology {
@@ -658,7 +629,7 @@
 
 
 /* ==========================================================================
-   Ideology — strengths, on ink
+   Ideology - strengths, on ink
    ========================================================================== */
 
 .ei-ab-strengths {
@@ -732,7 +703,7 @@
 
 
 /* ==========================================================================
-   Achievements — counters
+   Achievements - counters
    ========================================================================== */
 
 .ei-ab-counters {
@@ -797,7 +768,7 @@
 
 
 /* ==========================================================================
-   Achievements — industries and awards
+   Achievements - industries and awards
    ========================================================================== */
 
 .ei-ab-reach-grid {
@@ -909,7 +880,7 @@
 
 
 /* ==========================================================================
-   Tablet — below the masthead breakpoint
+   Tablet - below the masthead breakpoint
    ========================================================================== */
 
 @media (max-width: 999.98px) {

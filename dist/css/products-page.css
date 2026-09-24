@@ -1,22 +1,4 @@
-/* ==========================================================================
-   Elite Industries — Products listing page
-
-   Dark hero with a search form and three product illustrations fanned out as
-   cards; a shell listing band with category pills and the shared product
-   cards; a help tile at the end of the grid; and a slim "why buy here" strip.
-
-   NAMESPACE
-   ---------
-   .ei-pl and .ei-pl-* only. The cards themselves are product-card.css; this
-   file lays them out, numbers them (counter-reset) and gives each its colour
-   pair (--ei-pcard-a / --ei-pcard-b).
-
-   CONTRAST
-   --------
-   On ink: text white or alpha white, accent text --ei-red-lift / --ei-amber.
-   On white/shell: text graphite / steel, accent text crimson / ember.
-   --ei-orange and --ei-amber on light grounds are graphics only.
-   ========================================================================== */
+/* Elite Industries - Products listing page. */
 
 
 /* ==========================================================================

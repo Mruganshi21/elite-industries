@@ -1,10 +1,5 @@
 @using EliteIndustries.Models
-@*
-    The shared shell. Head, header, main, footer, scripts — and nothing else.
-    Every piece of navigation markup now lives in _Header and _Footer, so this
-    file stays short enough to read in one go and a change to the nav does not
-    touch the document head.
-*@
+@* The shared shell. Head, header, main, footer, scripts - and nothing else. *@
 @{
     // ------------------------------------------------------------------ SEO --
     // Three levers, in order of specificity: a page sets Title and gets the
@@ -56,7 +51,7 @@
     <link rel="stylesheet" href="~/css/shell.css" asp-append-version="true" />
     @if (legacy)
     {
-        @* TEMPORARY — see the note in the code block above. *@
+        @* TEMPORARY - see the note in the code block above. *@
         <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     }
     @await RenderSectionAsync("Head", required: false)
@@ -83,18 +78,7 @@
 <script src="~/js/reveal.js" asp-append-version="true" defer></script>
 @if (legacy)
 {
-    @* TEMPORARY — pairs with the site.css link above, and goes when it goes.
-
-       site.css declares `.reveal { opacity: 0 }` and hides inactive `.tab-panel`s
-       behind [hidden]; site.js is what adds `.is-visible` and switches the panels.
-       Shipping the stylesheet without the script leaves every revealed block on
-       the interior pages permanently invisible and the About tabs inert, so the
-       two have to travel together until those pages are rebuilt.
-
-       Its masthead, mega-menu and search branches all query markup this layout
-       no longer renders, so they return null, hit their guards and no-op. The one
-       live overlap is toggling `.is-scrolled` on #siteHeader, which shell.js also
-       does — same class, same 10px threshold, so the duplicate is harmless. *@
+    @* temporary - pairs with the site.css link above, and goes when it goes. *@
     <script src="~/js/site.js" asp-append-version="true" defer></script>
 }
 @await RenderSectionAsync("Scripts", required: false)

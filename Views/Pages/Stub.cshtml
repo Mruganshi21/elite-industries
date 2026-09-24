@@ -1,20 +1,14 @@
 @model EliteIndustries.Controllers.PagesController.StubPage
 @using EliteIndustries.Models
-@*
-    Holding page for a nav section that has not been written yet.
-
-    Deliberately short. It states what the section will cover, says plainly that
-    it is not finished, and gives a route to a human — because a visitor who
-    lands here from the nav still has a live enquiry. Nothing on this page claims
-    a capability, certification or figure that is not already on the site.
-*@
+@* Holding page for a nav section that has not been written yet. Deliberately
+   short. *@
 @{
-    // TEMPORARY — this page still renders against site.css. See _Layout.
+    // TEMPORARY - this page still renders against site.css. See _Layout.
     ViewData["Legacy"] = true;
 }
 
 @section Head {
-    @* Five one-off rules, scoped to this page per docs/build-contract.md — the
+    @* Five one-off rules, scoped to this page per docs/build-contract.md - the
        holding page is a narrow single-column read, which no shared class covers. *@
     <style>
         .stub-shell { max-width: 62rem; }

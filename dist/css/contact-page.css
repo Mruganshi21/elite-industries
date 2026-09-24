@@ -1,22 +1,4 @@
-/* ==========================================================================
-   Elite Industries — Contact page
-
-   Dark hero with three quick-contact cards; a two-column band with the
-   enquiry form on a white card and the direct details on a dark card; and the
-   map in a rounded frame with an address card floating over it.
-
-   NAMESPACE
-   ---------
-   .ei-ct and .ei-ct-* only. Validation classes added by ASP.NET and jQuery
-   Validation (input-validation-error, field-validation-error,
-   validation-summary-errors) are styled here scoped under .ei-ct-form.
-
-   CONTRAST
-   --------
-   On ink: text white or alpha white, accent text --ei-red-lift / --ei-amber.
-   On white/shell: text graphite / steel, accent text crimson / ember.
-   --ei-orange and --ei-amber on light grounds are graphics only.
-   ========================================================================== */
+/* Elite Industries - Contact page. */
 
 
 /* ==========================================================================

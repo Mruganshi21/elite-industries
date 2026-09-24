@@ -1,23 +1,12 @@
 ﻿@model IReadOnlyList<EliteIndustries.Models.Product>
 @using EliteIndustries.Models
-@*
-    Homepage.
-
-    A running order and nothing else. Each band is a partial with its own
-    stylesheet; put markup in the partial, not here. The hero is first — the
-    page opens on it directly, and it carries the page's only <h1>. The remaining band (the closing CTA) is a
-    separate piece of work and lands in below the products grid.
-
-    Deliberately does NOT set ViewData["Legacy"]: site.css must never load on
-    the rebuilt homepage. The model is the featured product set and is passed
-    straight through to _Products.
-*@
+@* Homepage. A running order and nothing else. *@
 @{
     ViewData["Title"] = "Home";
     ViewData["ActiveNav"] = "home";
     ViewData["SeoTitle"] = $"Leading Provider of {CompanyProfile.ProductCategory} for Container Shipping | {CompanyProfile.Name}";
     // The product list here used to be VCI films, steel strapping, ISPM-15
-    // crates, desiccants and lashing systems — not one of which is in
+    // crates, desiccants and lashing systems - not one of which is in
     // ProductCatalog. These six are.
     ViewData["Description"] = $"{CompanyProfile.Name} manufactures and wholesales export packaging and material handling products — dunnage air bags, PET and PP strapping, stretch wrapping film, corrugated sheet, paper edge boards and security seals — for container and cargo shipping. Established {CompanyProfile.FoundedYear} in {CompanyProfile.ShortAddress}.";
 }
@@ -30,16 +19,12 @@
     <link rel="stylesheet" href="~/css/about.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/stats.css" asp-append-version="true" />
 
-    @* product-card.css is the SHARED card component, not a homepage file —
-       the Products listing page links the same stylesheet. products.css is
-       the band around it. Card first: the band only lays the cards out and
-       has nothing to override in them. *@
+    @* product-card.css is the shared card component, not a homepage file - the
+       Products listing page links the same stylesheet. *@
     <link rel="stylesheet" href="~/css/product-card.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/products.css" asp-append-version="true" />
 }
 
-@* The homepage opens straight on the hero: a single image, the export
-   packaging infographic, with no overlay and no script. *@
 <partial name="_Hero" />
 
 <partial name="_About" />

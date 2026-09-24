@@ -174,7 +174,7 @@ miny, maxy = min(ys) - pad, max(ys) + pad
 w, h = maxx - minx, maxy - miny
 
 svg = [
-    '@* Generated isometric hero scene. Regenerate rather than hand-editing — see docs/homepage.md. *@',
+    '@* Generated isometric hero scene. Regenerate rather than hand-editing - see docs/homepage.md. *@',
     '<svg class="hero-scene" viewBox="%.0f %.0f %.0f %.0f" width="%.0f" height="%.0f"' % (minx, miny, w, h, w, h),
     '     style="--travel-x:%.1fpx; --travel-y:%.1fpx"' % TRAVEL,
     '     xmlns="http://www.w3.org/2000/svg" role="img"',

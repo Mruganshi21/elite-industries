@@ -2,28 +2,8 @@
 @using EliteIndustries.Models
 @using EliteIndustries.Services
 @inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment Env
-@*
-    Use Cases — a photo wall, one tile per industry.
-
-    The client asked for photographs only: no description, no product lists.
-    Each tile carries the industry's photo and its name, nothing else. The
-    name stays because a wall of unlabelled pictures cannot be told apart, and
-    because other pages deep-link here by industry (UsedCases#slug from the
-    About page and every product page) — the id is on the tile.
-
-    Rebuilt onto theme.css: no ViewData["Legacy"]. Styles are
-    wwwroot/css/usecases-page.css (.ei-uc-*); the 3D tilt and the photo viewer
-    are wwwroot/js/usecases-page.js.
-
-    PHOTOS
-    ------
-    wwwroot/img/usecases/{slug}.jpg (or .jpeg / .webp / .png). The view checks
-    the disk, so a photo shows up as soon as the file is dropped in, with no
-    code change; until then the tile renders a coloured placeholder with the
-    industry's initials. See wwwroot/img/usecases/README.md for the file names.
-
-    With no photo a tile is not a button — there is nothing to enlarge.
-*@
+@* Use Cases - a photo wall, one tile per industry. The client asked for
+   photographs only: no description, no product lists. *@
 @{
     ViewData["Title"] = "Use Cases";
     ViewData["ActiveNav"] = "usedcases";

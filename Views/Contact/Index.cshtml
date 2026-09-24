@@ -1,26 +1,6 @@
 @using EliteIndustries.Services
 @model EliteIndustries.Models.ContactMessage
-@*
-    Contact page.
-
-    Rebuilt onto theme.css: no ViewData["Legacy"]. Styles are
-    wwwroot/css/contact-page.css (.ei-ct-*). The only script is the unobtrusive
-    validation partial, as before.
-
-    THE FORM IS UNCHANGED
-    ---------------------
-    Same fields, same asp-for bindings, same POST to ContactController, same
-    antiforgery token — only the markup around the fields and the classes
-    changed. tools/export_static.py rewrites the FIRST <form> on this page to a
-    form service for the static build, so no other form may come before it.
-
-    COPY
-    ----
-    The old page promised replies "within one business day", "a delivered
-    price", and said the works and sales desk "share one address" — while
-    listing two. None of that is the client's. This version only states the
-    contact details in CompanyProfile.
-*@
+@* Contact page. Rebuilt onto theme.css: no ViewData["Legacy"]. *@
 @{
     ViewData["Title"] = "Contact Us";
     ViewData["ActiveNav"] = "contact";

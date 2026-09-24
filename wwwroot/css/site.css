@@ -1,38 +1,13 @@
-/* ==========================================================================
-   Elite Industries — corporate industrial theme (red on neutral white)
-
-   Component contract used by every page:
-     .shell                     centred max-width container
-     .page-header               red banner under the nav on interior pages
-     .breadcrumb                nav trail inside .page-header
-     .section / .section-alt    vertical rhythm; -alt is the sand band
-     .section-head              eyebrow + h2 + lede block
-     .eyebrow                   small red uppercase label
-     .btn .btn-primary          red fill       (main CTA)
-     .btn .btn-outline          red outline
-     .btn .btn-light            white on dark
-     .grid.cols-2/3/4           responsive card grids
-     .product-card              square thumb + name + category
-     .info-card                 icon/number + heading + copy
-     .stats-bar / .stat         the four trust counters
-     .split                     two-column text/media block
-     .spec-table                label/value rows
-     .tabs / .tab-panel         About page sub-sections
-     .form-grid / .field        contact form
-     .reveal                    fades up when scrolled into view
-   ========================================================================== */
+/* Elite Industries - corporate industrial theme (red on neutral white)
+   Component contract used by every page: .shell centred max-width container
+   .page-header red banner under the nav on. */
 
 :root {
   /* Brand */
-  /* Kept under the --orange-* names so the interior pages that still read
-     these tokens keep working; the values are the red the rebuilt pages use.
-     --orange is the brand red, exactly eliteind.in's --theme-color, and it is
-     the resting accent for everything on a light ground — fills, rules, icons
-     and TYPE. It is bright and its margin is thin (4.7:1 on white, 4.5:1 on
-     --cream), which is why --cream was lightened to #fafafa. --orange-dark is
-     the hover shade, not the resting one. */
+  /* Kept under the --orange-* names so the interior pages that still read these
+     tokens keep working; the values are the red the rebuilt pages use. */
   --orange:        #e4181f;
-  /* The accent again, lifted for the navy grounds — topbar, page banner,
+  /* The accent again, lifted for the navy grounds - topbar, page banner,
      footer. --orange is 3.5:1 on --navy, a graphics-floor figure; this is
      5.9:1. Only for accents ON navy; it is 2.5:1 on white. */
   --orange-lift:   #ff6b62;
@@ -52,18 +27,13 @@
 
   /* Near-neutral ground. The page does not sit on flat white: --cream is the
      paper, --sand the alternating band, and --line the hairline that reads as
-     a rule rather than a box edge on top of it. The warmth these three used to
-     carry has been taken out — against red a cream ground reads as a wash of
-     the accent, so the ground is held just off white and the red is left as
-     the only warm thing on the page. --border stays for the few surfaces that
-     are genuinely white (cards, inputs).
-     --ink is --navy under the name the ground palette calls it by. */
+     a rule rather than a box edge on top of it. */
   --cream:         #fafafa;
   --sand:          #f4f4f4;
   --line:          #e6e6e6;
   --ink:           #16202e;
   /* --slate-light drops to 4.2:1 on the ground, so secondary copy that sits
-     directly on it uses this instead — same hue, 5.3:1. */
+     directly on it uses this instead - same hue, 5.3:1. */
   --slate-cream:   #5b6877;
 
   --shell: 1200px;
@@ -97,11 +67,9 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Barlow Condensed stays — it is the identity — but shouting every heading in
-   caps flattened the hierarchy: an h3 and an h1 read as the same kind of thing.
-   Titles now set in their natural case at 700 with negative tracking, which is
-   how a condensed face gets the density a heavy display serif gets for free.
-   Uppercase is demoted to the labels it belongs on: .eyebrow, h4/h5, .tab. */
+/* Barlow Condensed stays - it is the identity - but shouting every heading in
+   caps flattened the hierarchy: an h3 and an h1 read as the same kind of
+   thing. */
 h1, h2, h3, h4, h5 {
   font-family: var(--font-display);
   font-weight: 700;
@@ -116,7 +84,7 @@ h1 { font-size: clamp(2.4rem, 5.2vw, 4rem);   line-height: 1.05; letter-spacing:
 h2 { font-size: clamp(1.9rem, 3.8vw, 2.9rem); line-height: 1.1;  letter-spacing: -.018em; }
 h3 { font-size: clamp(1.18rem, 2vw, 1.45rem); line-height: 1.22; letter-spacing: -.008em; }
 
-/* Small structural labels — section sub-heads, footer column titles, the
+/* Small structural labels - section sub-heads, footer column titles, the
    contact list. These keep the caps because that is what makes them read as
    labels next to the natural-case titles above them. */
 h4, h5 {
@@ -133,10 +101,8 @@ a { color: var(--orange); text-decoration: none; transition: color .18s; }
 a:hover { color: var(--orange-dark); }
 img, svg, video { max-width: 100%; display: block; }
 
-/* Keyboard focus has to survive the quieter chrome — the red ring is the
-   one place we spend contrast freely. The red is 2.8:1 on navy and invisible
-   on the red stats bar, so the dark bands and the bar each rebind --focus
-   below rather than redeclaring the outline. */
+/* Keyboard focus has to survive the quieter chrome - the red ring is the one
+   place we spend contrast freely. */
 .topbar, .page-header, .cta-band, .site-footer { --focus: var(--orange-lift); }
 .stats-bar { --focus: #fff; }
 
@@ -455,7 +421,7 @@ img, svg, video { max-width: 100%; display: block; }
 /* ==========================================================================
    Sections
    ========================================================================== */
-/* The reference buys its calm with air, not with decoration — bands are
+/* The reference buys its calm with air, not with decoration - bands are
    further apart than they need to be and that is the whole effect. */
 .section { padding: 6.25rem 0; }
 .section-sm { padding: 4rem 0; }
@@ -476,7 +442,7 @@ img, svg, video { max-width: 100%; display: block; }
 
 /* ---- generic info card ---- */
 /* White on cream: the card has to lift, but a shadow at rest would fight the
-   flatness the reference gets from hairlines alone — so the ground rule does the
+   flatness the reference gets from hairlines alone - so the ground rule does the
    separating and the shadow only appears under the cursor. */
 .info-card {
   position: relative;
@@ -515,7 +481,7 @@ img, svg, video { max-width: 100%; display: block; }
 /* ==========================================================================
    Product cards
    ========================================================================== */
-/* Same reasoning as .info-card — the product grid is the densest thing on the
+/* Same reasoning as .info-card - the product grid is the densest thing on the
    page, and eight resting shadows in a row is exactly the noise we are cutting. */
 .product-card {
   display: flex;
@@ -650,7 +616,7 @@ img, svg, video { max-width: 100%; display: block; }
   pointer-events: none;
 }
 
-/* Left flat and unboxed — it is a run of hairline rules on the page ground,
+/* Left flat and unboxed - it is a run of hairline rules on the page ground,
    which is how the reference sets its own spec blocks. */
 .spec-table { width: 100%; border-collapse: collapse; font-size: .95rem; }
 .spec-table th, .spec-table td { padding: 1rem; text-align: left; border-bottom: 1px solid var(--line); }
@@ -726,7 +692,7 @@ img, svg, video { max-width: 100%; display: block; }
   width: 14px;
   height: 14px;
   /* The dot punches a hole in the rail, so it has to match the ground it is
-     drawn on — cream, not white. */
+     drawn on - cream, not white. */
   background: var(--cream);
   border: 3px solid var(--orange);
   border-radius: 50%;
@@ -768,7 +734,7 @@ img, svg, video { max-width: 100%; display: block; }
 /* ==========================================================================
    Forms
    ========================================================================== */
-/* The one component that stays deliberately white and raised — it is the
+/* The one component that stays deliberately white and raised - it is the
    conversion surface, and it should read as a sheet laid on the page rather
    than part of it. The shadow drops to a hint; the hairline carries the edge. */
 .form-card {
@@ -821,7 +787,7 @@ img, svg, video { max-width: 100%; display: block; }
 
 /* ---- contact detail list ---- */
 .contact-list { list-style: none; margin: 0; padding: 0; }
-/* Rules on the page ground, not a card — the ground hairline. */
+/* Rules on the page ground, not a card - the ground hairline. */
 .contact-list li { display: flex; gap: 1.1rem; padding: 1.3rem 0; border-bottom: 1px solid var(--line); }
 .contact-list li:last-child { border-bottom: 0; }
 .contact-list .ci {
@@ -932,7 +898,7 @@ img, svg, video { max-width: 100%; display: block; }
 .footer-base a:hover { color: var(--orange-lift); }
 .footer-legal { display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; }
 
-/* Back to top — a quiet affordance at the very end of a long page. */
+/* Back to top - a quiet affordance at the very end of a long page. */
 .to-top {
   display: inline-flex;
   align-items: center;
@@ -1046,7 +1012,7 @@ img, svg, video { max-width: 100%; display: block; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
-  /* The hover lifts are now the only motion left at rest — drop them too, and
+  /* The hover lifts are now the only motion left at rest - drop them too, and
      let colour alone carry the hover state. */
   .btn:hover,
   .info-card:hover,

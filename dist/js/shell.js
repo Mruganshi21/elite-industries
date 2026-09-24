@@ -1,20 +1,4 @@
-/* ==========================================================================
-   Elite Industries — site shell behaviour
-
-   Everything the masthead needs and nothing else: the scrolled and folded
-   states, the dropdown panels, the slide-in panel on
-   narrow screens, and the document scroll lock the panel holds while it is
-   open.
-
-   The markup is already correct without this file. Every dropdown trigger is a
-   real <button>, every destination is a real <a>, and the panels are laid out
-   and reachable in the DOM — so with the script blocked or still loading the
-   nav degrades to a visible list of links rather than to nothing. Nothing here
-   creates content; it only manages state that CSS then draws.
-
-   Loaded with `defer` from _Layout, alongside reveal.js. The two do not talk
-   to each other and can load in either order.
-   ========================================================================== */
+/* Elite Industries - site shell behaviour. */
 (function () {
   'use strict';
 
@@ -28,10 +12,7 @@
   var triggers = Array.prototype.slice.call(header.querySelectorAll('[data-hd-trigger]'));
   var tabLinks = Array.prototype.slice.call(header.querySelectorAll('[data-hd-tab]'));
 
-  /* The breakpoint lives in shell.css too. It is repeated rather than read out
-     of the stylesheet because the value has to be known before first paint and
-     getComputedStyle on a custom property would tie the JS to a token that no
-     other consumer needs. If one moves, move the other. */
+  /* The breakpoint lives in shell.css too. */
   var mobileQuery = window.matchMedia('(max-width: 999.98px)');
 
   /* Hover-to-open is a pointer affordance. A touch device reports (hover:none)
@@ -43,12 +24,7 @@
   /* ====================================================================== */
   /* Scroll lock                                                            */
   /* ====================================================================== */
-  /*
-     A counter, not a flag. The nav will not be the only thing that wants the
-     document held still, and two booleans racing means whichever releases
-     first unlocks the page while the other is still open. Published on window so anything else in the build
-     shares this one counter instead of starting a second.
-  */
+  /* A counter, not a flag. */
 
   var lockDepth = 0;
 
@@ -72,20 +48,7 @@
   /* ====================================================================== */
   /* Scrolled and folded states                                             */
   /* ====================================================================== */
-  /*
-     Two thresholds. The shadow arrives at ten pixels rather than zero: a
-     rubber-band overscroll on a trackpad can report a pixel or two of offset
-     at rest, and a shadow flickering at the top of the page is worse than
-     none.
-
-     The fold waits until the page has scrolled at least as far as the header
-     lifts (--ei-hd-top-h plus --ei-hd-cut, 84px at most). The fold is a
-     negative sticky offset, and a header folded before the page has travelled
-     that far is not yet stuck: it would show a strip of empty bar above the
-     folded row. 96 is past the largest lift, so that window never opens. The fold moves nothing
-     in the document flow (see shell.css), so a single threshold with no
-     hysteresis cannot oscillate.
-  */
+  /* Two thresholds. */
 
   var SCROLLED_AT = 10;
   var CONDENSE_AT = 96;
@@ -109,7 +72,7 @@
   }
 
   window.addEventListener('scroll', function () {
-    /* Passive, and coalesced into one rAF — the listener fires far more often
+    /* Passive, and coalesced into one rAF - the listener fires far more often
        than the class can meaningfully change. */
     if (!ticking) {
       ticking = true;
@@ -138,7 +101,7 @@
     if (panel) { panel.classList.toggle('is-open', open); }
   }
 
-  /* `except` keeps the caller from closing the panel it is about to open —
+  /* `except` keeps the caller from closing the panel it is about to open -
      otherwise moving between two triggers would close and reopen the same one
      when the pointer crosses it. */
   function closeAllPanels(except) {
@@ -249,12 +212,8 @@
   /* ====================================================================== */
   /* Arrow keys across the tab row                                          */
   /* ====================================================================== */
-  /*
-     Tab still walks every link in order — this only adds the left/right
-     movement a menubar is expected to have. Down opens a panel and lands on
-     its first link, which is the other half of that expectation and saves a
-     keyboard visitor a click they cannot make.
-  */
+  /* Tab still walks every link in order - this only adds the left/right
+      movement a menubar is expected to have. */
 
   function focusTab(index) {
     var wrapped = (index + tabLinks.length) % tabLinks.length;
@@ -283,13 +242,8 @@
   /* ====================================================================== */
   /* Breakpoint changes                                                     */
   /* ====================================================================== */
-  /*
-     Crossing the breakpoint re-parents the nav from a slide-in panel to a tab
-     row and back. Any state carried across is wrong on the other side — an
-     open accordion becomes an open dropdown floating over the page, and a
-     locked document with no visible panel is unrecoverable — so everything is
-     closed on the change rather than translated.
-  */
+  /* Crossing the breakpoint re-parents the nav from a slide-in panel to a tab
+      row and back. */
 
   function onBreakpoint() {
     closeAllPanels(null);

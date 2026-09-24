@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Elite Industries — hero background motif.
+
+  A seamless 320x320 tile of export-packaging line art, used as a texture layer
+  on the homepage hero (wwwroot/css/hero.css). Everything the company actually
+  makes and packs with: a strapped crate, a pallet, a security seal, a film
+  roll, and the strap runs between them.
+
+  DRAWN IN WHITE, no fills. The hero sets the alpha with opacity on the layer
+  that carries it, so this file works on any dark ground without editing.
+
+  SEAMLESS: no motif crosses a tile edge; the two strap runs span 0 to 320 at a
+  constant y, so they meet themselves exactly when the tile repeats.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
+  <g fill="none" stroke="#FFFFFF" stroke-width="1.6"
+     stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- Strap runs. Full width, so they tile into a continuous band. -->
+    <path d="M0 160h320" stroke-width="1" opacity=".55"/>
+    <path d="M0 164h320" stroke-width="1" opacity=".55"/>
+    <path d="M0 312h320" stroke-width="1" opacity=".35"/>
+
+    <!-- A strapped export crate: corner brackets and two vertical straps. -->
+    <g transform="translate(26 32)">
+      <rect x="0" y="0" width="108" height="86" rx="2"/>
+      <path d="M34 0v86M74 0v86" opacity=".7"/>
+      <!-- corner brackets, the way a crate is edge-protected -->
+      <path d="M0 14V0h14M94 0h14v14M108 72v14H94M14 86H0V72" stroke-width="2.6"/>
+      <!-- the buckle on the near strap -->
+      <rect x="28" y="38" width="12" height="10" rx="1.5"/>
+    </g>
+
+    <!-- A stringer pallet, seen square on: deck boards over three blocks. -->
+    <g transform="translate(184 44)">
+      <path d="M0 0h112M0 8h112"/>
+      <path d="M0 0v8M112 0v8" opacity=".7"/>
+      <rect x="2" y="12" width="20" height="14" rx="1"/>
+      <rect x="46" y="12" width="20" height="14" rx="1"/>
+      <rect x="90" y="12" width="20" height="14" rx="1"/>
+      <path d="M0 30h112" opacity=".7"/>
+    </g>
+
+    <!-- A security seal: the disc, its eye and the stem. -->
+    <g transform="translate(64 226)">
+      <circle cx="0" cy="0" r="27"/>
+      <circle cx="0" cy="0" r="10" opacity=".7"/>
+      <path d="M0 -27v-18" opacity=".7"/>
+      <path d="M-19 19 -34 34" opacity=".5"/>
+    </g>
+
+    <!-- A roll of stretch film: the core ellipse and the barrel. -->
+    <g transform="translate(206 196)">
+      <ellipse cx="38" cy="14" rx="38" ry="13"/>
+      <path d="M0 14v66M76 14v66"/>
+      <path d="M0 80a38 13 0 0 0 76 0"/>
+      <ellipse cx="38" cy="14" rx="13" ry="4.5" opacity=".7"/>
+      <!-- the film drawing off the roll -->
+      <path d="M76 44c16 6 22 16 20 30" opacity=".5"/>
+    </g>
+
+    <!-- Angle board / edge protector, in section. -->
+    <g transform="translate(140 258)" opacity=".8">
+      <path d="M0 40V0h40" stroke-width="3"/>
+      <path d="M7 40V7h33" stroke-width="1"/>
+    </g>
+  </g>
+</svg>

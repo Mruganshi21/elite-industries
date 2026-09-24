@@ -1,25 +1,7 @@
 @using EliteIndustries.Services
 @model EliteIndustries.Models.Product
-@*
-    Product detail page.
-
-    Rebuilt onto theme.css: no ViewData["Legacy"], so site.css and site.js do
-    not load. It reuses the Products listing hero (products-page.css) and the
-    shared product card (product-card.css); its own styles are
-    wwwroot/css/product-detail.css (.ei-pd-*). No script of its own.
-
-    WHERE EVERYTHING COMES FROM
-    ---------------------------
-    Every word on the page is the Product from ProductCatalog, CompanyProfile,
-    or IndustryCatalog. "Used in" lists the sectors whose client Used Cases
-    page names this product; for the two products no sector names, the section
-    is left out rather than guessed (see the note in IndustryCatalog).
-
-    The closing call-to-action band that used to end this page promised
-    quotes "within one business day, with the certificates and load data
-    attached" — neither is something the client says. It is gone; the shared
-    footer opens with a call to action on every page.
-*@
+@* Product detail page. Rebuilt onto theme.css: no ViewData["Legacy"], so
+   site.css and site.js do not load. *@
 @{
     ViewData["Title"] = Model.Name;
     ViewData["ActiveNav"] = "products";

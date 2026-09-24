@@ -1,17 +1,4 @@
-/* ==========================================================================
-   Elite Industries — product detail page
-
-   Loaded AFTER products-page.css, whose hero pieces this page reuses as they
-   are (.ei-pl-hero, .ei-pl-crumbs, .ei-pl-hero-eyebrow, .ei-pl-hero-title),
-   and after product-card.css for the related-products grid. Everything that
-   is this page's own is .ei-pd-*.
-
-   CONTRAST
-   --------
-   On ink: text white or alpha white, accent text --ei-red-lift / --ei-amber.
-   On white/shell: text graphite / steel, accent text crimson / ember.
-   --ei-orange and --ei-amber on light grounds are graphics only.
-   ========================================================================== */
+/* Elite Industries - product detail page. */
 
 
 /* ==========================================================================

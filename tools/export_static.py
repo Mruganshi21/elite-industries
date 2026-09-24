@@ -130,7 +130,7 @@ def crawl(base, dist):
 def write_404(base, dist):
     """A static host looks for /404.html; the app's error view supplies it.
 
-    /Home/Error is not linked from anywhere, so the crawler never reaches it —
+    /Home/Error is not linked from anywhere, so the crawler never reaches it -
     it has to be asked for by name.
     """
     status, body, ctype = fetch(base + "/Home/Error")

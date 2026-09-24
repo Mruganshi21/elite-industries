@@ -8,7 +8,7 @@ Run from the repository root:
 Reads ./product_images/*.jpeg (as the client supplied them, at mixed sizes and
 ratios) and writes wwwroot/img/products/{slug}.jpg at 800x600. Every card,
 hero card and detail page reserves a 400x300 box, and the card thumb uses
-object-fit: cover — so a photo at any other ratio would be cropped. Instead
+object-fit: cover - so a photo at any other ratio would be cropped. Instead
 each photo is contained on a canvas filled with its own background colour,
 so nothing is cut off and the padding is invisible.
 
@@ -44,7 +44,7 @@ PHOTOS = {
 
 
 def ground(im):
-    """Median colour of the outermost pixel ring — the studio background."""
+    """Median colour of the outermost pixel ring - the studio background."""
     w, h = im.size
     px = im.load()
     ring = [px[x, 0] for x in range(w)] + [px[x, h - 1] for x in range(w)]

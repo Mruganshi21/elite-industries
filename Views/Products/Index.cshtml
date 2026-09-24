@@ -1,29 +1,7 @@
 @model IReadOnlyList<EliteIndustries.Models.Product>
 @using EliteIndustries.Services
-@*
-    Products listing.
-
-    Rebuilt onto theme.css: no ViewData["Legacy"], so site.css and site.js do
-    not load here. Styles are wwwroot/css/products-page.css (.ei-pl-*); the
-    category filter is wwwroot/js/products-page.js. The cards are the shared
-    component (Views/Shared/_ProductCard.cshtml + product-card.css), the same
-    card the homepage grid renders.
-
-    SEARCH AND FILTER
-    -----------------
-    Search is a plain GET form to ?q=, which ProductsController already
-    handles through ProductCatalog.Search — it works with no script at all.
-    The category pills are progressive: they ship `hidden` and the script
-    reveals and wires them, so with the script blocked the page is simply the
-    full (or searched) list with no dead controls.
-
-    COPY
-    ----
-    The old intro promised corrosion protection, certified timber packaging,
-    test data and treatment certificates — none of it in the catalogue or on
-    eliteind.in. This version only names what the catalogue holds and what the
-    client says about itself (any quantity, on time, bulk pricing).
-*@
+@* Products listing. Rebuilt onto theme.css: no ViewData["Legacy"], so
+   site.css and site.js do not load here. *@
 @{
     ViewData["Title"] = "Products";
     ViewData["ActiveNav"] = "products";
@@ -143,7 +121,7 @@
         @if (searching && Model.Count == 0)
         {
             @* A dead end is still a page: say what was searched and give the two
-               routes out that help — the full range, or a person. *@
+               routes out that help - the full range, or a person. *@
             <div class="ei-pl-empty">
                 <span class="ei-pl-empty-icon" aria-hidden="true"><svg><use href="#i-crate" /></svg></span>
                 <h3>Nothing in the catalogue matches “@query”</h3>
@@ -198,7 +176,7 @@
 </section>
 
 @* =========================== Why buy here =========================== *@
-@* The client's own claims, from the About copy — nothing new. *@
+@* The client's own claims, from the About copy - nothing new. *@
 <section class="ei-band ei-band--tight ei-pl-why" aria-labelledby="ei-pl-why-title">
     <div class="ei-shell">
         <h2 class="ei-sr" id="ei-pl-why-title">Why buy from @CompanyProfile.Name</h2>

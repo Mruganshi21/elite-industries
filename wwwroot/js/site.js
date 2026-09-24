@@ -1,16 +1,12 @@
-/* ==========================================================================
-   Elite Industries — site behaviour
-
-   Sections: navigation shell (masthead, mega menus, search), scroll reveal,
-   stat counters, About Us tabs.
-   ========================================================================== */
+/* Elite Industries - site behaviour. Sections: navigation shell (masthead,
+    mega menus, search), scroll reveal, stat counters, About Us tabs. */
 (function () {
   'use strict';
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* The one breakpoint the shell changes shape at. Matches the 1024px media
-     query in nav.css — if you move one, move the other. */
+     query in nav.css - if you move one, move the other. */
   var DESKTOP = window.matchMedia('(min-width: 1024px)');
 
   var header = document.getElementById('siteHeader');
@@ -22,8 +18,8 @@
     document.querySelectorAll('[data-mega-btn]')
   );
 
-  /* Body scroll is locked by two independent things — the mobile panel and the
-     search overlay — so count the holders rather than clearing the style the
+  /* Body scroll is locked by two independent things - the mobile panel and the
+     search overlay - so count the holders rather than clearing the style the
      moment either one closes. */
   var scrollLocks = 0;
   function lockScroll() {
@@ -96,7 +92,7 @@
         case 'ArrowRight':
         case 'ArrowLeft': {
           /* Left/right walks the tab row, the way a menubar behaves. Only on
-             desktop — stacked, the panel reads as a vertical list. */
+             desktop - stacked, the panel reads as a vertical list. */
           if (!DESKTOP.matches) { return; }
           e.preventDefault();
           var step = e.key === 'ArrowRight' ? 1 : -1;
@@ -175,7 +171,7 @@
     scrim.addEventListener('click', closeAllMega);
   }
 
-  /* Focus leaving the header entirely — tabbing past the last link — closes it
+  /* Focus leaving the header entirely - tabbing past the last link - closes it
      too, so the panel does not sit open behind unrelated content. */
   document.addEventListener('focusin', function (e) {
     if (!header || header.contains(e.target)) { return; }
@@ -208,7 +204,7 @@
     });
   }
 
-  /* Following a link inside the panel should close it — but the section
+  /* Following a link inside the panel should close it - but the section
      triggers are buttons, so they are not caught here. */
   if (nav) {
     nav.addEventListener('click', function (e) {
@@ -237,7 +233,7 @@
     closeAllMega();
     setMobileNav(false);
 
-    /* Remember where focus came from so Escape can put it back — usually the
+    /* Remember where focus came from so Escape can put it back - usually the
        search button itself. */
     searchReturnFocus = document.activeElement;
     searchOverlay.hidden = false;
@@ -309,7 +305,7 @@
     if (megaButtons.some(isOpen)) { closeAllMega(); }
   });
 
-  /* Crossing the breakpoint leaves the shell in the wrong shape — the mobile
+  /* Crossing the breakpoint leaves the shell in the wrong shape - the mobile
      panel would stay translated off-canvas on desktop, and vice versa. */
   function onBreakpointChange() {
     setMobileNav(false);

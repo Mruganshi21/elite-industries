@@ -1,10 +1,5 @@
-/* ==========================================================================
-   Elite Industries — Products listing: category filter
-
-   The pills ship hidden; this reveals them and filters the grid in place.
-   The help tile (no data-pl-category) is never filtered out. With the script
-   blocked the page is the full list and the pills are never shown.
-   ========================================================================== */
+/* Elite Industries - Products listing: category filter. The pills ship
+    hidden; this reveals them and filters the grid in place. */
 (function () {
   'use strict';
 

@@ -2,14 +2,8 @@
 @using System.Text.Encodings.Web
 @using EliteIndustries.Models
 @using EliteIndustries.Services
-@*
-    schema.org LocalBusiness markup, rendered into <head> by _Layout so every
-    page carries the structured contact data.
-
-    The payload is built as an object graph and serialised, rather than written
-    as literal JSON in the template. Several product names contain "&", which
-    Razor would HTML-encode into "&amp;" and thereby produce invalid JSON.
-*@
+@* schema.org LocalBusiness markup, rendered into <head> by _Layout so every
+   page carries the structured contact data. *@
 @{
     // The client's live domain. Was a .example placeholder, which made every
     // @id and product URL in this payload point at a hostname that cannot
@@ -30,7 +24,7 @@
         // no longer exists, so this was advertising a 404 to every crawler on
         // every page. Repointed at an illustration that is actually on disk.
         // TODO: swap for a real photograph of the works once the client supplies
-        // one — search engines want a raster image here, not an SVG.
+        // one - search engines want a raster image here, not an SVG.
         ["image"] = $"{siteUrl}/img/about-facility.svg",
         ["priceRange"] = "$$",
         ["address"] = new Dictionary<string, object?>

@@ -1,49 +1,5 @@
-/* ==========================================================================
-   Elite Industries — product card (SHARED COMPONENT)
-
-   The card rendered by Views/Shared/_ProductCard.cshtml. This file is the
-   component's whole appearance and travels with it: any page that renders
-   the partial links this stylesheet and gets the same card.
-
-   NAMESPACE
-   ---------
-   .ei-pcard and .ei-pcard-* — nothing else. No selector in this file reaches
-   outside the card, and nothing in it knows what band or grid the card is
-   sitting in. Layout of the cards is the caller's job; see products.css for
-   the homepage's grid.
-
-   THE LOOK
-   --------
-   A white card with rounded corners and a soft shadow. The illustration sits
-   in its own rounded well inset from the card edge, with a numbered tag in
-   the corner. Each card has a colour pair the caller may set on any ancestor:
-
-     --ei-pcard-a   the dark end — safe for text on white and on blush
-     --ei-pcard-b   the light end — graphics only
-
-   Both are read with fallbacks (crimson / red) and never declared on the card
-   itself, so a value set on the grid cell reaches the card. The pair colours
-   the tag, the category chip, the cue disc and a bar that grows across the
-   top of the card on hover.
-
-   NUMBERING
-   ---------
-   The tag shows counter(ei-pcard). Each card increments it; the caller should
-   counter-reset it on the grid (products.css does), or every card starts its
-   own counter and reads 01.
-
-   THE WHOLE CARD IS CLICKABLE, WITH ONE LINK
-   ------------------------------------------
-   The single <a> around the product name has an ::after that covers the card.
-   The link itself is left unpositioned so that overlay sizes to the card (the
-   nearest positioned ancestor) rather than to the link.
-
-   HOVER
-   -----
-   The card lifts with a warm shadow, the top bar grows, the illustration
-   zooms a touch inside its well (the well clips it, so the card edge never
-   moves), and the cue disc fills and slides right.
-   ========================================================================== */
+/* Elite Industries - product card (shared component). The card rendered by
+   Views/Shared/_ProductCard.cshtml. */
 
 
 /* ==========================================================================
@@ -255,13 +211,8 @@
 }
 
 
-/* ==========================================================================
-   Reduced motion
-
-   theme.css collapses every transition globally, but the hovered transforms
-   would still jump into place. Drop them; the shadow, bar and colours carry
-   the state instead.
-   ========================================================================== */
+/* Reduced motion. theme.css collapses every transition globally, but the
+   hovered transforms would still jump into place. */
 
 @media (prefers-reduced-motion: reduce) {
   .ei-pcard:hover,

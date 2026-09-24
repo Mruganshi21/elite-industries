@@ -1,53 +1,19 @@
-/* ==========================================================================
-   Elite Industries — homepage stats band
-
-   Four white cards on a light band. Each card has its own warm colour — red,
-   orange, amber, ember — which it wears in three places: a gradient disc
-   behind the icon, the "+" or "years" after the figure, and a bar along the
-   bottom edge that fills in from the left once the card has arrived.
-
-   It replaced a full-bleed brand-red band with hairline dividers. That band
-   was the heaviest surface on the page; this one keeps the colour but puts it
-   in the details, so the numbers read as four objects rather than as a thick
-   strip across the homepage.
-
-   NAMESPACE
-   ---------
-   .ei-stats and .ei-stats-* — nothing else. No token is declared here beyond
-   the per-card colour pair (--ei-stats-a / --ei-stats-b), which only ever
-   points at theme.css colours.
-
-   THE BAND
-   --------
-   The bands either side are --ei-shell. This one is white with a faint warm
-   dot grid fading in from two corners, so the section boundary is still
-   visible without a heavy fill. Vertical rhythm is .ei-band --tight from
-   theme.css; nothing here sets padding-block on the section.
-
-   CONTRAST
-   --------
-   Figures are --ei-graphite on white (15:1). Labels are --ei-steel (5.9:1).
-   The suffix is text, so it takes the DARK end of each card's pair —
-   --ei-crimson, --ei-ember — all 5:1 or better on white; the lighter orange
-   and amber only appear in the disc and the bar, which are graphics.
-
-   MOTION
-   ------
-   The entrance is .ei-reveal and the count is [data-count-to], both driven by
-   reveal.js. This file adds the bottom bar filling on .is-in and a small lift
-   on hover. Both are transitions, so the global prefers-reduced-motion block
-   in theme.css already stills them.
-   ========================================================================== */
+/* Elite Industries - homepage stats band. Four white cards on a light band. */
 
 
 /* ==========================================================================
    The band
    ========================================================================== */
 
+/* The band is red - the one piece of colour between the white About band
+   above it and the white products band below, and the same red the hero is
+   built from. */
 .ei-stats {
   position: relative;
   overflow: hidden;
-  background: var(--ei-white);
+  background:
+    radial-gradient(70% 140% at 50% -20%, rgba(255, 150, 140, .18), transparent 70%),
+    linear-gradient(158deg, var(--ei-red) 0%, #E8262A 50%, #EE3D35 100%);
 }
 
 .ei-stats::before,
@@ -56,8 +22,8 @@
   position: absolute;
   width: 38%;
   height: 80%;
-  background: radial-gradient(circle, var(--ei-orange) 1.6px, transparent 2px) 0 0 / 18px 18px;
-  opacity: .28;
+  background: radial-gradient(circle, var(--ei-white) 1.6px, transparent 2px) 0 0 / 18px 18px;
+  opacity: .22;
   pointer-events: none;
 }
 .ei-stats::before {
@@ -175,7 +141,7 @@
 /* Tabular figures, or the number changes width as it counts. */
 .ei-stats-figure { font-variant-numeric: tabular-nums; }
 
-/* Outside the counting element on purpose — reveal.js assigns to textContent,
+/* Outside the counting element on purpose - reveal.js assigns to textContent,
    so anything inside would be wiped on the first frame. */
 .ei-stats-suffix {
   font-size: .6em;
@@ -205,7 +171,7 @@
 
 
 /* ==========================================================================
-   Two up — matches the masthead's 1000px breakpoint
+   Two up - matches the masthead's 1000px breakpoint
    ========================================================================== */
 
 @media (max-width: 999.98px) {
@@ -213,10 +179,8 @@
 }
 
 
-/* ==========================================================================
-   Phone — still 2x2, with the disc moved above the figure so the numbers
-   keep their width in a narrow card.
-   ========================================================================== */
+/* Phone - still 2x2, with the disc moved above the figure so the numbers keep
+   their width in a narrow card. */
 
 @media (max-width: 599.98px) {
   .ei-stats-row { gap: .75rem; }

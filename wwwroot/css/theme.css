@@ -1,49 +1,5 @@
-/* ==========================================================================
-   Elite Industries — theme foundation
-
-   The single source of truth for colour, type, rhythm and the shared controls.
-   Every other stylesheet in the rebuild loads AFTER this one and builds on the
-   tokens below. Nothing here targets a page section; section files own that.
-
-   NAMESPACE
-   ---------
-   Every token is prefixed --ei-. The legacy site.css still ships for the
-   interior pages that have not been rebuilt yet and declares its own :root
-   tokens (--orange, --navy, --cream ...). The prefix is what keeps the two
-   from colliding while both are on the page. Do not add an unprefixed token
-   here, and do not read a legacy token from a rebuilt component.
-
-   THE RED RULE — read before using a colour
-   -----------------------------------------
-   --ei-red is the brand red, taken exactly from eliteind.in's --theme-color.
-   It is BRIGHT, and it is the accent everywhere on a light ground: fills,
-   rules, icons AND type. It clears AA, but only just, and the margin is what
-   sets --ei-shell.
-     - --ei-red on white        -> 4.72:1, passes
-     - --ei-red on --ei-shell   -> 4.52:1, passes — and this is WHY --ei-shell
-                                   is #FAFAFA and not the darker off-white it
-                                   used to be. Do not darken it without
-                                   rechecking every accent that sits on it.
-     - white on --ei-red        -> 4.72:1, passes; this is the primary button
-     - --ei-crimson on white    -> 7.0:1; the HOVER shade, not the resting one
-     - --ei-graphite on --ei-red-> 3.2:1, FAILS; never put dark type on the red
-     - --ei-red on --ei-ink     -> 3.7:1; clears the 3:1 graphics floor only
-   So: --ei-red is the resting accent, --ei-crimson is what it deepens to on
-   hover. On --ei-ink or --ei-graphite both are too dark to read and the accent
-   becomes --ei-red-lift.
-
-   The one place the margin runs out is a ground darker than --ei-shell. Icons
-   are graphics and owe 3:1 rather than 4.5:1, so an icon may sit anywhere the
-   red is legible at all; a label beside it may not.
-
-   TYPE ROLES
-   ----------
-   --ei-display  Archivo        headings and display numerals
-   --ei-body     IBM Plex Sans  running copy and controls
-   --ei-mono     IBM Plex Mono  eyebrows, stat labels, spec values, counters
-   The mono face is doing real work, not decoration: it is the register export
-   packaging is actually labelled in — shipping marks, seal numbers, spec rows.
-   ========================================================================== */
+/* Elite Industries - theme foundation. The single source of truth for colour,
+   type, rhythm and the shared controls. */
 
 :root {
   /* ---- Brand ---------------------------------------------------------- */
@@ -51,18 +7,13 @@
   --ei-crimson:      #B30F15;   /* the accent AS TEXT, and the primary button's hover */
   --ei-crimson-deep: #8C0A10;   /* pressed / text hover */
   /* The accent again, lifted for dark grounds. --ei-red is 3.0:1 on --ei-ink
-     and unreadable there; this is 6.3:1 on ink and 5.4:1 on --ei-ink-2. Use it
-     for every accent that sits on ink or graphite — footer headings, the hero
-     eyebrow, the stat icons — and nowhere else: it is 2.5:1 on white. */
+     and unreadable there; this is 6.3:1 on ink and 5.4:1 on --ei-ink-2. */
   --ei-red-lift:     #FF6B62;
   --ei-blush:        #FEECEB;   /* pale wash for tinted surfaces */
   --ei-blush-line:   #F9CDCA;   /* hairline on a tinted surface */
 
   /* Warm companions to the red, used by the masthead's gradients: the contact
-     strip, the strap and the brochure button. --ei-ember is the orange that
-     still carries white text (5.2:1); --ei-orange and --ei-amber are graphics
-     only — white type on either fails — so they sit at the light end of a
-     gradient or in a dot, never behind a label. */
+     strip, the strap and the brochure button. */
   --ei-ember:        #C2410C;
   --ei-orange:       #F26B1D;
   --ei-amber:        #F9A826;
@@ -93,25 +44,17 @@
   /* ---- Layout --------------------------------------------------------- */
   --ei-shell-w:   1240px;
   --ei-gutter:    clamp(1.25rem, 4vw, 2.5rem);
-  /* The masthead bar at the top of the page, and therefore the logo —
+  /* The masthead bar at the top of the page, and therefore the logo -
      .ei-hd-logo is sized off the bar's live height rather than carrying its
-     own number, so the clearance around the mark cannot drift.
-
-     Fluid between 1000px and ~1410px: the five tabs and the phone number are
-     tightest for room at the bottom of that range, so the mark only reaches
-     full size on screens with space to spare. Below 1000px the bar is a
-     phone bar and drops to a flat 72px (see the media block below). */
+     own number, so the clearance around the mark cannot. */
   --ei-header-h:  clamp(92px, 8.5vw, 120px);
 
   /* How much of the bar folds away once the page has scrolled. shell.js adds
-     .is-condensed and the masthead lifts by this much — 120px becomes 76px.
+     .is-condensed and the masthead lifts by this much - 120px becomes 76px.
      Zero on narrow screens, where the bar is already compact. */
   --ei-hd-cut:    clamp(24px, 3.1vw, 44px);
 
-  /* The strap: the red band under the masthead. A token because three things
-     have to agree on it — the border itself, and the two fixed overlays (the
-     slide-in nav panel and its scrim) that hang off the bottom of the bar and
-     would otherwise start behind the strap instead of below it. */
+  /* The strap: the red band under the masthead. */
   --ei-hd-rule:   4px;
 
   /* The contact strip above the masthead bar. It is the part of the header
@@ -184,13 +127,7 @@ img, svg, video, canvas { display: block; max-width: 100%; }
 img, video { height: auto; }
 
 
-/* ==========================================================================
-   Typography
-
-   Archivo is set tight and heavy. It is a grotesque with a wide, flat-sided
-   character that holds up at display size the way a condensed face does not —
-   the whole hierarchy leans on weight and tracking, not on size alone.
-   ========================================================================== */
+/* Typography. Archivo is set tight and heavy. */
 
 h1, h2, h3, h4 {
   font-family: var(--ei-display);
@@ -211,7 +148,7 @@ p { margin: 0 0 1.2em; }
 p:last-child { margin-bottom: 0; }
 
 a {
-  color: var(--ei-red);                /* 4.5:1 on shell — see THE RED RULE */
+  color: var(--ei-red);                /* 4.5:1 on shell - see THE RED RULE */
   text-decoration: none;
   transition: color var(--ei-dur-ui) var(--ei-ease-ui);
 }
@@ -221,7 +158,7 @@ strong, b { font-weight: 600; }
 
 /* ---- The mono utility register ------------------------------------------
    Eyebrows, stat labels, counters, spec values. Uppercase, widely tracked,
-   small — it should read as a stencilled mark on a crate, not as a heading. */
+   small - it should read as a stencilled mark on a crate, not as a heading. */
 .ei-eyebrow {
   font-family: var(--ei-mono);
   font-size: .75rem;
@@ -280,13 +217,7 @@ strong, b { font-weight: 600; }
 .ei-band--tight { padding-block: var(--ei-band-y-sm); }
 
 
-/* ==========================================================================
-   Buttons
-
-   Primary is red with white type — see THE RED RULE above. Hover deepens to
-   crimson rather than inverting: at 5.9:1 the white is already carrying the
-   button, and flipping it would cost contrast instead of gaining it.
-   ========================================================================== */
+/* Buttons. Primary is red with white type - see the red rule above. */
 
 .ei-btn {
   display: inline-flex;
@@ -383,17 +314,7 @@ strong, b { font-weight: 600; }
 .ei-link:hover svg { transform: translateX(4px); }
 
 
-/* ==========================================================================
-   Focus
-
-   One visible ring for every interactive element on the page. Section files
-   must not override this — if a control needs a different offset, set
-   --ei-focus-offset on that control rather than redeclaring the outline.
-
-   --ei-red is 3.7:1 on --ei-ink — over the 3:1 floor, but not by enough to
-   spend on the one indicator a keyboard user has. A band on ink sets
-   --ei-focus to --ei-red-lift on its own root; the rule below reads it.
-   ========================================================================== */
+/* Focus. One visible ring for every interactive element on the page. */
 
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
   outline: 3px solid var(--ei-focus, var(--ei-red));
@@ -430,16 +351,7 @@ strong, b { font-weight: 600; }
 }
 
 
-/* ==========================================================================
-   Scroll reveal
-
-   The one entrance shared by the whole page. Add .ei-reveal to a block and
-   wwwroot/js/reveal.js adds .is-in when it scrolls into view — once, never
-   again. --d staggers siblings; set it in the markup as an inline style.
-
-   Section files must not write their own IntersectionObserver. If a band
-   needs a different entrance, vary it off .is-in, not with a second observer.
-   ========================================================================== */
+/* Scroll reveal. The one entrance shared by the whole page. */
 
 .ei-reveal {
   opacity: 0;
@@ -452,7 +364,7 @@ strong, b { font-weight: 600; }
 }
 .ei-reveal.is-in { opacity: 1; transform: none; }
 
-/* Slide in from the side — for the two halves of a split band. */
+/* Slide in from the side - for the two halves of a split band. */
 .ei-reveal--left  { transform: translateX(-34px); }
 .ei-reveal--right { transform: translateX(34px); }
 
@@ -460,12 +372,7 @@ strong, b { font-weight: 600; }
 .ei-reveal.is-in { will-change: auto; }
 
 
-/* ==========================================================================
-   Reduced motion
-
-   Everything above is an entrance or a hover. None of it carries meaning that
-   is lost by removing it, so under this query the page simply arrives.
-   ========================================================================== */
+/* Reduced motion. Everything above is an entrance or a hover. */
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

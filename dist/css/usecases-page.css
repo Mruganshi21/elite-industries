@@ -1,30 +1,5 @@
-/* ==========================================================================
-   Elite Industries — Use Cases photo wall
-
-   A slim dark title band, then a wall of 3D photo tiles, one per industry.
-
-   THE 3D TILE
-   -----------
-   Each list cell sets the perspective. The tile inside it keeps
-   transform-style: preserve-3d and is rotated by usecases-page.js
-   (--uc-rx / --uc-ry) toward the pointer. Three layers sit at different
-   depths inside it, so they separate as it tilts:
-
-     ::before   a coloured back plate, pushed back (translateZ negative)
-     .ei-uc-media   the photo, at the tile's own plane
-     .ei-uc-name    the name label, pulled forward
-
-   The tile itself must NOT have overflow: hidden — that flattens 3D. The
-   photo is clipped by .ei-uc-media instead. The glare is a radial gradient
-   that follows the pointer (--uc-gx / --uc-gy).
-
-   Without the script, or on touch, or under reduced motion, tiles simply
-   lift on hover and the layers still read as a stacked card at rest.
-
-   NAMESPACE
-   ---------
-   .ei-uc and .ei-uc-* only.
-   ========================================================================== */
+/* Elite Industries - Use Cases photo wall. A slim dark title band, then a
+   wall of 3D photo tiles, one per industry. */
 
 
 /* ==========================================================================
@@ -107,7 +82,7 @@
   list-style: none;
 }
 
-/* A rhythm of wide tiles: 1, 6, 11, 16 — each row still adds up to four.
+/* A rhythm of wide tiles: 1, 6, 11, 16 - each row still adds up to four.
    The seventeenth closes the wall as a full-width banner. */
 .ei-uc-cell:nth-child(5n + 1) { grid-column: span 2; }
 .ei-uc-cell:nth-child(17)     { grid-column: 1 / -1; }

@@ -1,82 +1,212 @@
+/* Elite Industries - homepage hero band. The band the page opens on, directly
+   under the site's white masthead. */
+
+.ei-hero {
+  /* With the copy gone the tiles are the band, so they are tall - and their
+     height is capped against the viewport, not just the width, because the
+     one thing this band must do is be a landing. */
+  --ei-hero-tile-h: clamp(260px, min(34vw, 52svh), 400px);
+  --ei-hero-lift:   clamp(22px, 3.6vw, 52px);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--ei-white);
+
+  /* The band starts under the white masthead. The lift is inside the list's
+     own padding, not here. */
+  padding-block: clamp(2.25rem, 4.5vw, 3.75rem) clamp(2.5rem, 5vw, 4.25rem);
+
+  /* The brand red, kept bright: --ei-red across the top, easing to a lighter,
+     warmer red towards the bottom right under the tiles. */
+  --ei-hero-red:      var(--ei-red);   /* #E4181F */
+  --ei-hero-red-mid:  #E8262A;
+  --ei-hero-red-lift: #EE3D35;
+
+  background:
+    radial-gradient(75% 60% at 50% -8%, rgba(255, 150, 140, .18), transparent 72%),
+    radial-gradient(55% 60% at 0% 100%, rgba(170, 12, 18, .12), transparent 72%),
+    linear-gradient(158deg,
+      var(--ei-hero-red) 0%,
+      var(--ei-hero-red-mid) 50%,
+      var(--ei-hero-red-lift) 100%);
+}
+
+/* ---- The page's h1 ------------------------------------------------------
+   Kept for screen readers and search engines but not drawn, so the tiles
+   sit at the top of the band. */
+.ei-hero-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- Texture layer 1: what the company actually makes -------------------
+   hero-pattern.svg, a seamless tile of packaging line art - a strapped crate,
+   a pallet, a security seal, a film roll. */
+.ei-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image: url("../img/hero-pattern.svg");
+  background-size: clamp(230px, 22vw, 320px) auto;
+  background-repeat: repeat;
+  opacity: .08;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+  pointer-events: none;
+}
+
+/* ---- Texture layer 2: the strapping ------------------------------------
+   Wide diagonal bands at the angle a crate is cross-strapped at, at an alpha
+   that reads as a change of sheen rather. */
+.ei-hero::after {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  z-index: -1;
+  background: repeating-linear-gradient(
+    -22deg,
+    rgba(255, 255, 255, .06) 0 3px,
+    transparent 3px 26px,
+    rgba(255, 255, 255, .03) 26px 92px,
+    transparent 92px 190px);
+  -webkit-mask-image: radial-gradient(80% 95% at 12% 35%, #000, transparent 80%);
+          mask-image: radial-gradient(80% 95% at 12% 35%, #000, transparent 80%);
+  pointer-events: none;
+}
+
+.ei-hero-shell {
+  position: relative;
+  width: 100%;
+  max-width: var(--ei-shell-w);
+  margin-inline: auto;
+  padding-inline: var(--ei-gutter);
+}
+
+
 /* ==========================================================================
-   Elite Industries — homepage hero band
-
-   A single image band directly under the masthead: the client's "Solution
-   for export packaging" infographic, shown whole. No overlay, no motion, no
-   script.
-
-   NAMESPACE
-   ---------
-   .ei-hero and .ei-hero-* — nothing else. No token is declared here; the
-   colours and the gutter come from theme.css.
-
-   NEVER CROPPED
-   -------------
-   The product labels are drawn into the artwork, so any crop loses words.
-   The image keeps its ratio at every size — max-width/max-height with auto
-   width and height, never object-fit: cover. See ONE SCREEN below.
+   The tile row
    ========================================================================== */
 
+/* The zigzag is drawn by moving the tiles, so the row's own box has to
+   already own that much room top and bottom - otherwise the raised tiles
+   would lift out through the masthead and the low ones out of the band. */
+.ei-hero-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(.75rem, 1.6vw, 1.5rem);
+  list-style: none;
+  margin: 0;
+  padding: var(--ei-hero-lift) 0;
+}
 
-/* ONE SCREEN
-   ----------
-   The band is exactly the viewport less the masthead at the top of the page
-   (contact strip + bar + strap), and the artwork is capped to fit inside it
-   with its padding. Both caps are max- values with width and height left
-   auto, so the image shrinks to whichever runs out first — the viewport's
-   height on a wide laptop, its width on a phone — and keeps its ratio. The
-   whole infographic is visible on landing without a scroll, and never
-   cropped. svh, not vh, so a phone's collapsing toolbar cannot push the
-   bottom of the artwork under it; vh is the fallback. */
-.ei-hero {
-  --ei-hero-pad: clamp(.75rem, 2vw, 1.5rem);
-  --ei-hero-h: calc(100vh - var(--ei-hd-top-h) - var(--ei-header-h) - var(--ei-hd-rule));
+.ei-hero-tile {
+  position: relative;
+  height: var(--ei-hero-tile-h);
+  border-radius: var(--ei-r-card);
+  overflow: hidden;
+  background: rgba(255, 255, 255, .10);
+  box-shadow: var(--ei-shadow-lg);
+  /* An empty tile is translucent, so the motif behind the band would
+     otherwise read straight through it and the four would stop looking like
+     panels. A real photograph is opaque and covers this. */
+  backdrop-filter: saturate(1.15) brightness(1.06);
+  -webkit-backdrop-filter: saturate(1.15) brightness(1.06);
+}
 
+/* Up, down, up, down. Every tile is the same size - only the baseline moves,
+   which is what makes it read as a run of four rather than as a composition
+   with a centre. */
+.ei-hero-tile:nth-child(even) { transform: translateY(calc(var(--ei-hero-lift) * -1)); }
+.ei-hero-tile:nth-child(odd)  { transform: translateY(var(--ei-hero-lift)); }
+
+.ei-hero-tile-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The caption plate on a filled tile: a mono mark low on the artwork, on a
+   scrim so it reads over whatever the photograph is doing there. */
+.ei-hero-tile-caption {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding: 3rem 1rem 1rem;
+  font-family: var(--ei-mono);
+  font-size: clamp(.85rem, 1.3vw, 1.1rem);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ei-white);
+  background: linear-gradient(to top, rgba(22, 25, 29, .74), transparent);
+}
+
+/* ---- The empty slot -----------------------------------------------------
+   What a tile shows until its photograph arrives. */
+.ei-hero-tile-slot {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: var(--ei-hero-h);
-  padding-block: var(--ei-hero-pad);
-  /* The artwork is on white; a faint warm glow at the corners picks up the
-     masthead's colours without putting anything behind the image itself. */
-  background:
-    radial-gradient(60% 50% at 0% 100%, rgba(242, 107, 29, .07), transparent 70%),
-    radial-gradient(50% 45% at 100% 0%, rgba(228, 24, 31, .06), transparent 70%),
-    var(--ei-white);
-  border-bottom: 1px solid var(--ei-line);
-}
-@supports (height: 100svh) {
-  .ei-hero {
-    --ei-hero-h: calc(100svh - var(--ei-hd-top-h) - var(--ei-header-h) - var(--ei-hd-rule));
-  }
-}
-
-/* Capped at the source's own 1280px, so a wide screen shows it at 1:1 rather
-   than upscaling it soft. */
-.ei-hero-frame {
-  display: flex;
-  justify-content: center;
+  gap: .5rem;
   width: 100%;
-  max-width: 1280px;
+  height: 100%;
+  border: 1px dashed rgba(255, 255, 255, .5);
+  border-radius: inherit;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, .06) 0 10px,
+      transparent 10px 20px);
+  text-align: center;
+  padding: 1rem;
 }
 
-.ei-hero-img {
-  display: block;
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: calc(var(--ei-hero-h) - var(--ei-hero-pad) * 2);
+.ei-hero-slot-num {
+  font-family: var(--ei-display);
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 600;
+  line-height: 1;
+  color: rgba(255, 255, 255, .75);
 }
 
-/* On a phone the artwork's own white margin is gutter enough and its labels
-   are already small, so it runs edge to edge. From tablet width up the band
-   takes the site gutter like everything else. */
-@media (min-width: 760px) {
-  .ei-hero { padding-inline: var(--ei-gutter); }
+.ei-hero-slot-label {
+  font-family: var(--ei-mono);
+  font-size: .68rem;
+  font-weight: 500;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ei-white);
 }
 
-/* A phone held upright has far more height than the artwork needs, so the band
-   hugs the image instead of padding it out to a full screen of white. */
-@media (max-width: 759.98px) and (orientation: portrait) {
-  .ei-hero { min-height: 0; }
+
+/* Narrow screens. Four across stops working well before the tiles get
+   unreadably thin, so the row folds to 2x2. */
+
+@media (max-width: 780px) {
+  .ei-hero {
+    --ei-hero-tile-h: clamp(160px, 36vw, 260px);
+    --ei-hero-lift: clamp(12px, 3vw, 22px);
+  }
+
+  .ei-hero-tiles { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* The masthead's phone bar breakpoint. The band tightens up rather than
+   changing shape again. */
+@media (max-width: 480px) {
+  .ei-hero {
+    padding-block: 1.5rem 2rem;
+  }
 }
