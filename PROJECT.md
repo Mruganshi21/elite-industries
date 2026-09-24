@@ -41,46 +41,28 @@ python tools/export_static.py --form-endpoint https://formspree.io/f/XXXXXXXX
 
 ---
 
-## 3. The one thing to understand before editing: the CSS rebuild is half done
+## 3. Stylesheets: one system
 
-There are **two parallel stylesheet systems on this site**, and which one a page
-gets is decided by a single ViewData flag.
+Every page runs on `theme.css` (tokens, controls, contrast rules) + `shell.css`
+(masthead and footer) + its own page files. The legacy `site.css` / `site.js`
+and the `ViewData["Legacy"]` switch were deleted on 2026-09-24 once the last
+three views (Privacy, the holding pages, Error) were rebuilt.
 
-| | New system | Legacy system |
-| --- | --- | --- |
-| Files | `theme.css` + `shell.css` + per-band files | `site.css` |
-| Tokens | prefixed `--ei-*` | unprefixed `--orange`, `--navy`, `--cream` |
-| JS | `shell.js`, `reveal.js` | `site.js` |
-| Brand colour | red `#E4181F` (from eliteind.in) | orange `#ee6a1e` / navy `#16202e` |
-| Pages | **Home only** | everything else |
+| Page | Page stylesheets (linked from the view's `@section Head`) |
+| --- | --- |
+| Home | `hero.css`, `about.css`, `stats.css`, `product-card.css`, `products.css` |
+| About | `about-page.css` |
+| Products / Detail | `products-page.css` / `product-detail.css` (+ `product-card.css`) |
+| Use Cases | `usecases-page.css` |
+| Contact | `contact-page.css` |
+| Privacy, `/page/{slug}`, Error + 404 | `page.css` (shared `ei-pg-` interior page) |
 
-`Views/Shared/_Layout.cshtml` loads `theme.css` then `shell.css` for every page,
-then adds `site.css` **and** `site.js` only when the view sets:
+Load order is a contract: **tokens → shell → page files**. Page files are last
+and win. Every class is prefixed `ei-`.
 
-```csharp
-ViewData["Legacy"] = true;
-```
-
-Views still carrying that flag (i.e. **not yet rebuilt**):
-
-```
-Views/About/Index.cshtml
-Views/Contact/Index.cshtml
-Views/Home/Privacy.cshtml
-Views/Pages/Stub.cshtml
-Views/Products/Detail.cshtml
-Views/Products/Index.cshtml
-Views/Shared/Error.cshtml
-Views/UsedCases/Index.cshtml
-```
-
-The homepage deliberately does **not** set it. When a page is rebuilt onto
-`theme.css`, delete its `Legacy` line. When the last one goes, delete the flag,
-the conditional `<link>`/`<script>` in `_Layout`, `site.css` and `site.js`.
-
-Stylesheet load order is a contract: **tokens → shell → page section files**.
-Section files are linked from the view's `@section Head`, so they land last and
-win. Every new-system class is prefixed `ei-`.
+The Error view doubles as the 404: `Program.cs` re-executes 404s to
+`/Home/Error?code=404`, and `tools/export_static.py` fetches that URL to write
+`dist/404.html`.
 
 ## 4. Project structure
 
@@ -304,7 +286,7 @@ a card, which is why static is what runs.
 
 ## 10. Known gaps / TODO
 
-1. **The CSS rebuild is unfinished** — 8 views still on legacy `site.css`. §3.
+1. ~~The CSS rebuild is unfinished~~ — done 2026-09-24. §3.
 2. **The contact form sends no email.** It validates, logs and PRGs. Wire SMTP
    at the marked `TODO` in `Controllers/ContactController.cs`.
 3. **~45 nav destinations are holding pages** under `/page/{slug}`

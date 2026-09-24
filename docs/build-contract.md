@@ -1,5 +1,11 @@
 # Build contract
 
+> **Out of date (2026-09-24).** The class contract below (`.shell`, `.section`,
+> `.eyebrow`, `.split`) belonged to the legacy `site.css`, which has been deleted.
+> Every page now uses `ei-`-prefixed classes from `theme.css`, `shell.css` and
+> its own page stylesheet — see PROJECT.md §3. The data, URL and SEO rules here
+> still hold.
+
 Conventions every page in this site follows. Read this before adding a view.
 
 ## Project
