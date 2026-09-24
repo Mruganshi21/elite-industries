@@ -1,58 +1,74 @@
 @using EliteIndustries.Models
+@* Privacy notice. On theme.css, styled by page.css. *@
 @{
     ViewData["Title"] = "Privacy Policy";
     ViewData["ActiveNav"] = "";
-    // TEMPORARY - this page still renders against site.css. See _Layout.
-    ViewData["Legacy"] = true;
     ViewData["Description"] = $"How {CompanyProfile.Name} collects, uses and retains the information you send through this website.";
 }
 
-<section class="page-header">
-    <div class="shell">
-        <ol class="breadcrumb">
+@section Head {
+    <link rel="stylesheet" href="~/css/page.css" asp-append-version="true" />
+}
+
+<section class="ei-pg-hero" aria-labelledby="ei-pg-title">
+    <div class="ei-shell">
+        <ol class="ei-pg-crumbs">
             <li><a asp-controller="Home" asp-action="Index">Home</a></li>
             <li aria-current="page">Privacy Policy</li>
         </ol>
-        <h1>Privacy Policy</h1>
-        <p>What we collect when you contact us, why we hold it, and how to have it removed.</p>
+        <p class="ei-pg-eyebrow">Legal</p>
+        <h1 class="ei-pg-title" id="ei-pg-title">Privacy <span>Policy</span></h1>
+        <p class="ei-pg-lede">What we collect when you contact us, why we hold it, and how to have it removed.</p>
     </div>
 </section>
 
-<section class="section">
-    <div class="shell" style="max-width:76ch">
-        <h2>What we collect</h2>
-        <p>
-            We collect only what an enquiry needs: the name, email address, company,
-            phone number and requirement you enter into our contact form, together with
-            the product category you selected.
-        </p>
+<section class="ei-pg-body">
+    <div class="ei-shell ei-pg-narrow">
+        <ol class="ei-pg-prose">
+            <li class="ei-reveal">
+                <h2>What we collect</h2>
+                <p>
+                    We collect only what an enquiry needs: the name, email address, company,
+                    phone number and requirement you enter into our contact form, together with
+                    the product category you selected.
+                </p>
+            </li>
 
-        <h2>How we use it</h2>
-        <p>
-            Enquiry details are used to prepare a specification and quotation, and to
-            correspond with you about it. We do not sell them, and we do not add you to
-            a marketing list without asking you first.
-        </p>
+            <li class="ei-reveal">
+                <h2>How we use it</h2>
+                <p>
+                    Enquiry details are used to prepare a specification and quotation, and to
+                    correspond with you about it. We do not sell them, and we do not add you to
+                    a marketing list without asking you first.
+                </p>
+            </li>
 
-        <h2>How long we keep it</h2>
-        <p>
-            Enquiries that do not result in an order are deleted after 24 months.
-            Records attached to a placed order are retained for ten years so that we can
-            meet our quality, traceability and export documentation obligations.
-        </p>
+            <li class="ei-reveal">
+                <h2>How long we keep it</h2>
+                <p>
+                    Enquiries that do not result in an order are deleted after 24 months.
+                    Records attached to a placed order are retained for ten years so that we can
+                    meet our quality, traceability and export documentation obligations.
+                </p>
+            </li>
 
-        <h2>Your rights</h2>
-        <p>
-            Write to <a href="mailto:@CompanyProfile.Email">@CompanyProfile.Email</a> to
-            request a copy of what we hold about you, to correct it, or to have it
-            erased. We will respond within 30 days.
-        </p>
+            <li class="ei-reveal">
+                <h2>Your rights</h2>
+                <p>
+                    Write to <a href="mailto:@CompanyProfile.Email">@CompanyProfile.Email</a> to
+                    request a copy of what we hold about you, to correct it, or to have it
+                    erased. We will respond within 30 days.
+                </p>
+            </li>
 
-        <h2>Contact</h2>
-        <p class="muted">
-            @CompanyProfile.LegalName<br />
-            @CompanyProfile.FullAddress<br />
-            <a href="tel:@CompanyProfile.PhonePrimaryHref">@CompanyProfile.PhonePrimary</a>
-        </p>
+            <li class="ei-reveal">
+                <h2>Contact</h2>
+                <address class="ei-pg-address">
+                    @CompanyProfile.LegalName<br />
+                    @CompanyProfile.FullAddress<br />
+                    <a href="tel:@CompanyProfile.PhonePrimaryHref">@CompanyProfile.PhonePrimary</a>
+                </address>
+            </li>
+        </ol>
     </div>
 </section>

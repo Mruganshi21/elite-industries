@@ -1,0 +1,310 @@
+/* Elite Industries - the plain interior page: Privacy, the holding pages and
+   the error pages. A dark page head in the Contact page's register, then a
+   single reading column. Everything here is prefixed ei-pg-. */
+
+
+/* ==========================================================================
+   Page head
+   ========================================================================== */
+
+.ei-pg-hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(2.75rem, 6vw, 4.75rem) clamp(2.75rem, 5.5vw, 4rem);
+  background:
+    radial-gradient(45% 80% at 100% 10%, rgba(242, 107, 29, .3), transparent 70%),
+    radial-gradient(40% 70% at 10% 110%, rgba(228, 24, 31, .3), transparent 70%),
+    var(--ei-ink);
+  color: var(--ei-white);
+  --ei-focus: var(--ei-red-lift);
+}
+
+/* The dot field, fading in from the top right. */
+.ei-pg-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(255, 255, 255, .55) 1.2px, transparent 1.6px) 0 0 / 22px 22px;
+  -webkit-mask-image: linear-gradient(250deg, #000 0%, transparent 50%);
+          mask-image: linear-gradient(250deg, #000 0%, transparent 50%);
+  opacity: .1;
+  pointer-events: none;
+}
+
+/* The moving strap along the foot - the masthead's, repeated. */
+.ei-pg-hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 5px;
+  background: linear-gradient(90deg,
+      var(--ei-crimson), var(--ei-red), var(--ei-orange), var(--ei-amber),
+      var(--ei-orange), var(--ei-red), var(--ei-crimson)) 0 0 / 200% 100%;
+  animation: ei-hd-strap 14s linear infinite;
+}
+
+.ei-pg-hero .ei-shell { position: relative; }
+
+.ei-pg-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+  font-size: .85rem;
+  color: rgba(255, 255, 255, .7);
+}
+.ei-pg-crumbs li + li::before { content: "/"; margin-right: .5rem; color: rgba(255, 255, 255, .35); }
+.ei-pg-crumbs a { color: var(--ei-white); }
+.ei-pg-crumbs a:hover,
+.ei-pg-crumbs [aria-current] { color: var(--ei-amber); }
+
+.ei-pg-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  margin: 0 0 1rem;
+  padding: .35rem .85rem;
+  border: 1px solid rgba(255, 255, 255, .22);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .08);
+  font-family: var(--ei-mono);
+  font-size: .72rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.ei-pg-eyebrow::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--ei-red), var(--ei-amber));
+}
+
+.ei-pg-title {
+  max-width: 22ch;
+  margin: 0 0 1rem;
+  font-size: clamp(2.2rem, 5vw, 3.75rem);
+  line-height: 1.04;
+  letter-spacing: -.035em;
+  color: var(--ei-white);
+}
+.ei-pg-title span {
+  background: linear-gradient(90deg, var(--ei-red-lift), var(--ei-amber));
+  -webkit-background-clip: text;
+          background-clip: text;
+  color: transparent;
+}
+
+/* rgba white .78 on --ei-ink is well past 7:1. */
+.ei-pg-lede {
+  max-width: 38rem;
+  margin: 0;
+  font-size: clamp(1.02rem, 1.4vw, 1.15rem);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, .78);
+}
+
+
+/* ==========================================================================
+   Reading column
+   ========================================================================== */
+
+.ei-pg-body { padding-block: var(--ei-band-y-sm) var(--ei-band-y); }
+
+.ei-pg-narrow { max-width: 50rem; }
+
+/* ---- Prose: numbered sections down a rule -------------------------------- */
+.ei-pg-prose {
+  counter-reset: ei-pg;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ei-pg-prose > li {
+  position: relative;
+  counter-increment: ei-pg;
+  padding: 0 0 2.25rem 4rem;
+  border-left: 2px solid var(--ei-line);
+  margin-left: 1.1rem;
+}
+.ei-pg-prose > li:last-child { padding-bottom: 0; border-left-color: transparent; }
+
+/* The numbered disc on the rule. */
+.ei-pg-prose > li::before {
+  content: counter(ei-pg, decimal-leading-zero);
+  position: absolute;
+  top: -.2rem;
+  left: -1.2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--ei-crimson), var(--ei-red) 55%, var(--ei-ember));
+  box-shadow: 0 0 0 5px var(--ei-white);
+  font-family: var(--ei-mono);
+  font-size: .75rem;
+  font-weight: 500;
+  color: var(--ei-white);
+}
+
+.ei-pg-prose h2 {
+  margin: 0 0 .6rem;
+  font-size: clamp(1.3rem, 2vw, 1.6rem);
+}
+
+.ei-pg-prose p { color: var(--ei-steel); }
+
+.ei-pg-prose a { color: var(--ei-crimson); font-weight: 600; }
+.ei-pg-prose a:hover { color: var(--ei-crimson-deep); text-decoration: underline; }
+
+/* The postal block at the foot of the privacy notice. */
+.ei-pg-address {
+  font-style: normal;
+  line-height: 1.7;
+  color: var(--ei-steel);
+}
+
+
+/* ==========================================================================
+   The notice card - holding pages and errors
+   ========================================================================== */
+
+.ei-pg-card {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  background: var(--ei-white);
+  border: 1px solid var(--ei-line);
+  border-radius: 18px;
+  box-shadow: 0 18px 44px -26px rgba(22, 25, 29, .35);
+}
+
+/* The gradient bar along its top edge. */
+.ei-pg-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(90deg, var(--ei-crimson), var(--ei-red), var(--ei-orange), var(--ei-amber));
+}
+
+.ei-pg-card-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.ei-pg-card-head h2 { margin: 0; font-size: clamp(1.35rem, 2.2vw, 1.75rem); }
+
+.ei-pg-card-icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--ei-crimson), var(--ei-red) 55%, var(--ei-ember));
+  box-shadow: 0 10px 20px -10px var(--ei-red);
+  color: var(--ei-white);
+}
+.ei-pg-card-icon svg { width: 26px; height: 26px; }
+
+.ei-pg-card > p { color: var(--ei-steel); max-width: 40rem; }
+
+/* ---- Contact tiles: three one-tap routes --------------------------------- */
+.ei-pg-routes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ei-pg-route {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  height: 100%;
+  min-height: 64px;
+  padding: .8rem 1rem;
+  border: 1px solid var(--ei-line);
+  border-radius: 12px;
+  background: var(--ei-shell);
+  color: var(--ei-graphite);
+  transition:
+    background var(--ei-dur-ui) var(--ei-ease-ui),
+    border-color var(--ei-dur-ui) var(--ei-ease-ui),
+    transform var(--ei-dur-ui) var(--ei-ease-ui);
+}
+a.ei-pg-route:hover {
+  background: var(--ei-blush);
+  border-color: var(--ei-blush-line);
+  color: var(--ei-graphite);
+  transform: translateY(-2px);
+}
+
+.ei-pg-route-icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--ei-white);
+  border: 1px solid var(--ei-blush-line);
+  color: var(--ei-crimson);
+}
+.ei-pg-route-icon svg { width: 18px; height: 18px; }
+
+.ei-pg-route-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
+.ei-pg-route-text small {
+  font-family: var(--ei-mono);
+  font-size: .66rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ei-steel);
+}
+.ei-pg-route-text strong {
+  font-size: .92rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.ei-pg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-top: 1.75rem;
+}
+.ei-pg-actions .ei-btn { min-height: 48px; border-radius: 10px; }
+
+/* The request reference on the error page. */
+.ei-pg-ref {
+  margin-top: 1.25rem;
+  font-family: var(--ei-mono);
+  font-size: .78rem;
+  color: var(--ei-steel);
+}
+
+
+/* ==========================================================================
+   Narrow
+   ========================================================================== */
+
+@media (max-width: 767.98px) {
+  .ei-pg-routes { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 479.98px) {
+  .ei-pg-prose > li { padding-left: 2.6rem; margin-left: .9rem; }
+  .ei-pg-prose > li::before { left: -1rem; width: 2rem; height: 2rem; font-size: .7rem; }
+  .ei-pg-actions .ei-btn { flex: 1 1 100%; }
+}
