@@ -23,6 +23,8 @@
        Products listing page links the same stylesheet. *@
     <link rel="stylesheet" href="~/css/product-card.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/products.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/why.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/industries.css" asp-append-version="true" />
 }
 
 <partial name="_Hero" />
@@ -34,3 +36,7 @@
 @* Handed ProductCatalog.Featured(6) by HomeController. The band renders
    whatever it is given and does not re-slice it. *@
 <partial name="_Products" model="Model" />
+
+<partial name="_Why" />
+
+<partial name="_Industries" />
