@@ -80,12 +80,12 @@ public static class ProductCatalog
                 new ProductPart { Name = "Gusseted" },
                 new ProductPart { Name = "Regular" }
             },
-            // The two air guns from the "Tools Used" section of eliteind.in's
-            // dunnage page, which names neither beyond "Air Gun".
+            // The two inflation tools, with the names and photos the client
+            // supplied on 2026-12-28.
             Tools = new[]
             {
-                new ProductTool { Name = "Air Gun", ImagePath = "/img/products/tools/dunnage-air-gun-1.jpg" },
-                new ProductTool { Name = "Air Gun", ImagePath = "/img/products/tools/dunnage-air-gun-2.jpg" }
+                new ProductTool { Name = "Pneumatic Air Inflator Tool", ImagePath = "/img/products/tools/pneumatic-air-inflator-tool.jpg" },
+                new ProductTool { Name = "Electric Blower With Attachment", ImagePath = "/img/products/tools/electric-blower-with-attachment.jpg" }
             },
             Applications = new[]
             {

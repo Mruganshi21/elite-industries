@@ -94,10 +94,11 @@ public static class CompanyProfile
     public const string DunnageBagWebsiteLabel = "dunnage-bag.com";
 
     // ---- Social ------------------------------------------------------------
-    public const string LinkedIn = "https://www.linkedin.com/company/example";
-    public const string Facebook = "https://www.facebook.com/example";
-    public const string Twitter = "https://twitter.com/example";
-    public const string YouTube = "https://www.youtube.com/@example";
+    // Full profile URLs. While one is empty its icon still shows, unlinked.
+    public const string LinkedIn = "";
+    public const string Facebook = "";
+    public const string Twitter = "";
+    public const string YouTube = "";
 
     // ---- Trust statistics (homepage counters) ------------------------------
 

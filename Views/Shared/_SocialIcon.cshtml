@@ -1,0 +1,11 @@
+@model (string Url, string Label, string Icon)
+@* One social icon. While the profile URL in CompanyProfile is empty the icon is
+   shown as plain decoration; fill the URL in and it becomes a link. *@
+@if (string.IsNullOrEmpty(Model.Url))
+{
+    <span aria-hidden="true"><svg><use href="#i-@Model.Icon" /></svg></span>
+}
+else
+{
+    <a href="@Model.Url" target="_blank" rel="noopener" aria-label="@CompanyProfile.Name on @Model.Label"><svg aria-hidden="true"><use href="#i-@Model.Icon" /></svg></a>
+}

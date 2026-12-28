@@ -172,7 +172,7 @@ request. `tools/export_static.py` does that work once and writes flat HTML to
 process to fall over.
 
 ```
-python tools/export_static.py --form-endpoint https://formspree.io/f/XXXXXXXX
+python tools/export_static.py --form-endpoint https://formsubmit.co/sales@eliteind.in
 ```
 
 It builds the app, starts it on port 5199, crawls every reachable page, copies
@@ -196,8 +196,10 @@ the deployed site still shows the old copy.
 
 A static host cannot accept a POST, so `--form-endpoint` repoints the form at a
 form service and strips the antiforgery field, which would otherwise arrive as a
-junk entry on every enquiry. Sign up at [formspree.io](https://formspree.io),
-create a form, and pass the endpoint it gives you.
+junk entry on every enquiry. The endpoint is
+[FormSubmit](https://formsubmit.co), which emails each enquiry to the address in
+the URL. There is no account: the first submission from the live domain sends an
+activation email to that inbox, and enquiries arrive once its link is clicked.
 
 This is the one place where the static build is *better* than the running app:
 `ContactController` never sent email in the first place - see Known gaps.

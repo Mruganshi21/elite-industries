@@ -36,7 +36,7 @@ dotnet build
 Static export (rebuild `dist/` after ANY content change, then commit `dist/`):
 
 ```
-python tools/export_static.py --form-endpoint https://formspree.io/f/XXXXXXXX
+python tools/export_static.py --form-endpoint https://formsubmit.co/sales@eliteind.in
 ```
 
 ---
@@ -271,7 +271,8 @@ starts it on :5199, crawls every page, copies `wwwroot` in at the root, writes
 change, or the deployed site keeps showing the old copy.
 
 The contact form: a static host cannot take a POST, so `--form-endpoint`
-repoints the form at Formspree and strips the antiforgery field. This is the one
+repoints the form at FormSubmit, which emails each enquiry to the address in
+the endpoint (activated once from that inbox), and strips the antiforgery field. This is the one
 place the static build beats the running app — `ContactController` never sent
 mail anyway.
 

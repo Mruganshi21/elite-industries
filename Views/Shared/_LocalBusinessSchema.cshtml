@@ -60,7 +60,7 @@
             CompanyProfile.Facebook,
             CompanyProfile.Twitter,
             CompanyProfile.YouTube
-        },
+        }.Where(url => url.Length > 0).ToArray(),
         ["hasOfferCatalog"] = new Dictionary<string, object?>
         {
             ["@type"] = "OfferCatalog",

@@ -12,7 +12,7 @@ running process to fall over.
 The one genuinely dynamic thing is the contact form's POST, which a static host
 cannot serve. `--form-endpoint` repoints it at a form service; see README.
 
-    python tools/export_static.py --form-endpoint https://formspree.io/f/XXXX
+    python tools/export_static.py --form-endpoint https://formsubmit.co/sales@eliteind.in
 
 It builds the app, starts it, crawls it, writes ./dist, and stops it again.
 """
@@ -185,6 +185,17 @@ def rewire_contact_form(dist, endpoint):
         text,
         flags=re.I,
     )
+    # FormSubmit reads its options from hidden fields. contact-page.js adds the
+    # two that depend on the visitor: the return address and the reply-to.
+    if urlsplit(endpoint).netloc == "formsubmit.co":
+        text = re.sub(
+            r'(<form[^>]*class="ei-ct-form"[^>]*>)',
+            r'\1<input type="hidden" name="_subject" value="New website enquiry">'
+            r'<input type="hidden" name="_template" value="table">'
+            r'<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">',
+            text,
+            count=1,
+        )
     page.write_text(text, encoding="utf-8")
     return text != before
 
@@ -196,8 +207,8 @@ def main():
     ap.add_argument(
         "--form-endpoint",
         default="",
-        help="Form-service POST URL for the contact form, e.g. a Formspree "
-             "https://formspree.io/f/XXXXXXXX. Omitting it leaves the form "
+        help="Form-service POST URL for the contact form, e.g. "
+             "https://formsubmit.co/sales@eliteind.in. Omitting it leaves the form "
              "posting to a route that will not exist on a static host.",
     )
     args = ap.parse_args()

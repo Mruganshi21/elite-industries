@@ -54,8 +54,8 @@
                     Trusted since @CompanyProfile.FoundedYear
                 </span>
                 <ul class="ei-hd-top-social">
-                    <li><a href="@CompanyProfile.LinkedIn" target="_blank" rel="noopener" aria-label="@CompanyProfile.Name on LinkedIn"><svg aria-hidden="true"><use href="#i-linkedin" /></svg></a></li>
-                    <li><a href="@CompanyProfile.Facebook" target="_blank" rel="noopener" aria-label="@CompanyProfile.Name on Facebook"><svg aria-hidden="true"><use href="#i-facebook" /></svg></a></li>
+                    <li><partial name="_SocialIcon" model="@((Url: CompanyProfile.LinkedIn, Label: "LinkedIn", Icon: "linkedin"))" /></li>
+                    <li><partial name="_SocialIcon" model="@((Url: CompanyProfile.Facebook, Label: "Facebook", Icon: "facebook"))" /></li>
                 </ul>
             </div>
         </div>

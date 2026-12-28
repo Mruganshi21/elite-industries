@@ -320,7 +320,8 @@ a.ei-hd-top-item:hover .ei-hd-chip {
 }
 
 .ei-hd-top-social { gap: .4rem; }
-.ei-hd-top-social a {
+.ei-hd-top-social a,
+.ei-hd-top-social span {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1267,7 +1268,8 @@ a.ei-hd-top-item:hover .ei-hd-chip {
   padding: 0;
   list-style: none;
 }
-.ei-ft-social a {
+.ei-ft-social a,
+.ei-ft-social span {
   display: inline-flex;
   align-items: center;
   justify-content: center;
