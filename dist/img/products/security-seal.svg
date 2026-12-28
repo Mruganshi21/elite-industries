@@ -1,15 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img">
   <title>Security Seal</title>
   <rect width="400" height="300" fill="#FEECEB"/>
-  <g stroke="#E4E1DC" stroke-width="1">
-    <path d="M0 232h400"/>
-  </g>
-  <g stroke="#E4181F" stroke-width="2" stroke-linecap="round" opacity=".55">
-    <path d="M18 18h20M18 18v20"/>
-    <path d="M382 18h-20M382 18v20"/>
-    <path d="M18 282h20M18 282v-20"/>
-    <path d="M382 282h-20M382 282v-20"/>
-  </g>
 
   <!-- container door edge -->
   <g fill="#FFFFFF" stroke="#22262B" stroke-width="2.4" stroke-linejoin="round">

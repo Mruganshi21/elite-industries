@@ -12,7 +12,7 @@ from and how to redo them.
 | `logo.png` | masthead (`Views/Shared/_Header.cshtml`) | white |
 | `logo-light.png` | footer (`Views/Shared/_Footer.cshtml`) | `--ei-ink` |
 
-Both are derived from `elite-logo.jpeg` in the repository root, which is the
+Both are derived from `product_images/elite-logo.jpeg`, which is the
 logo as the client supplied it: 308×139, RGB, on a flat `#F7F7F7` ground.
 
 ### What was done to it
@@ -54,7 +54,7 @@ difference is partly JPEG. Not worth chasing without the vector original.
 
 ### Redoing them
 
-The script is `tools/make_logo.py`. Drop a new source in as `elite-logo.jpeg`
+The script is `tools/make_logo.py`. Drop a new source in as `product_images/elite-logo.jpeg`
 and run:
 
 ```
@@ -63,3 +63,34 @@ python tools/make_logo.py
 
 Both PNGs are rewritten. If the new source has a different background colour,
 change `BG` at the top of that file.
+
+## `usecases-objects/`
+
+The Use Cases tiles show a realistic cut-out of each industry's goods on a
+white tile, named by industry slug. Sixteen are Adobe Stock free-collection
+photos licensed to the site owner's Adobe account (standard licence); one is
+public domain. Each was cut out of its white studio background with rembg
+(`isnet-general-use` model), trimmed to the object, and saved as WebP at most
+800px on the long side.
+
+A real photo at `img/usecases/<slug>.jpg` takes priority over the cut-out, so
+dropping a client photo there replaces it with no code change.
+
+| File | Source |
+| --- | --- |
+| `agriculture-and-gardening.webp` | Adobe Stock #541757750 (free collection, standard licence) |
+| `education-and-stationery.webp` | Adobe Stock #135752350 (free collection, standard licence) |
+| `ports.webp` | Adobe Stock #297725182 (free collection, standard licence) |
+| `textile-industries.webp` | Adobe Stock #1145811484 (free collection, standard licence) |
+| `chemical.webp` | Adobe Stock #296520878 (free collection, standard licence) |
+| `rubber-and-miscellaneous-plastic.webp` | Adobe Stock #327385389 (free collection, standard licence) |
+| `automobiles.webp` | Adobe Stock #384211044 (free collection, standard licence) |
+| `printing-and-advertising.webp` | Adobe Stock #302715348 (free collection, standard licence) |
+| `building-and-construction.webp` | Adobe Stock #565235698 (free collection, standard licence) |
+| `machinery-and-equipment.webp` | Adobe Stock #660878889 (free collection, standard licence) |
+| `solar-industries.webp` | Adobe Stock #452267655 (free collection, standard licence) |
+| `transport-and-logistics.webp` | Adobe Stock #313475107 (free collection, standard licence) |
+| `ceramic-and-marble.webp` | Adobe Stock #1156396871 (free collection, standard licence) |
+| `healthcare-and-pharmaceuticals.webp` | Adobe Stock #256518151 (free collection, standard licence) |
+| `hvac.webp` | Adobe Stock #466887673 (free collection, standard licence) |
+| `food-and-beverage.webp` | Flickr, CC0 — https://www.flickr.com/photos/198895458@N04/53097408479 |

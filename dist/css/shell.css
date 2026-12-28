@@ -307,10 +307,9 @@ a.ei-hd-top-item:hover .ei-hd-chip {
   border-radius: 999px;
   background: rgba(0, 0, 0, .14);
   font-family: var(--ei-mono);
-  font-size: .7rem;
+  font-size: .78rem;
   font-weight: 500;
-  letter-spacing: .08em;
-  text-transform: uppercase;
+  letter-spacing: .02em;
   white-space: nowrap;
 }
 .ei-hd-top-badge svg {
@@ -1027,10 +1026,9 @@ a.ei-hd-top-item:hover .ei-hd-chip {
 .ei-ft-cta-eyebrow {
   margin: 0 0 .35rem;
   font-family: var(--ei-mono);
-  font-size: .72rem;
+  font-size: .80rem;
   font-weight: 500;
-  letter-spacing: .18em;
-  text-transform: uppercase;
+  letter-spacing: .02em;
   color: var(--ei-white);
 }
 
@@ -1155,9 +1153,8 @@ a.ei-hd-top-item:hover .ei-hd-chip {
 .ei-ft-address-label {
   display: block;
   font-family: var(--ei-mono);
-  font-size: .68rem;
-  letter-spacing: .14em;
-  text-transform: uppercase;
+  font-size: .76rem;
+  letter-spacing: .02em;
   color: var(--ei-red-lift);
   margin-bottom: .1rem;
 }
@@ -1183,7 +1180,7 @@ a.ei-hd-top-item:hover .ei-hd-chip {
 
 .ei-ft-nav {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(1.75rem, 3vw, 2.5rem);
   align-content: start;
 }
@@ -1312,9 +1309,8 @@ a.ei-hd-top-item:hover .ei-hd-chip {
 
 .ei-ft-standards {
   font-family: var(--ei-mono);
-  font-size: .74rem;
-  letter-spacing: .1em;
-  text-transform: uppercase;
+  font-size: .82rem;
+  letter-spacing: .02em;
 }
 
 .ei-ft-totop {
@@ -1323,10 +1319,9 @@ a.ei-hd-top-item:hover .ei-hd-chip {
   gap: .6rem;
   margin-left: auto;
   font-family: var(--ei-mono);
-  font-size: .74rem;
+  font-size: .82rem;
   font-weight: 500;
-  letter-spacing: .12em;
-  text-transform: uppercase;
+  letter-spacing: .02em;
 }
 .ei-ft-totop-icon {
   display: inline-flex;

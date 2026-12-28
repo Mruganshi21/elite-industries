@@ -56,52 +56,20 @@
 }
 .ei-about-figure:hover .ei-about-img { transform: scale(1.04); }
 
-/* ---- The stamp -----------------------------------------------------------
-   A white disc with a dashed red ring, across the photo's top-left corner. */
-.ei-about-stamp {
-  position: absolute;
-  z-index: 2;
-  top: calc(var(--ei-about-off) * -1);
-  left: calc(var(--ei-about-off) * -1);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  width: clamp(84px, 9vw, 104px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--ei-white);
-  box-shadow: 0 14px 30px -12px rgba(22, 25, 29, .35);
-  color: var(--ei-graphite);
-  transform: rotate(-10deg);
-}
-.ei-about-stamp::before {
-  content: "";
-  position: absolute;
-  inset: 6px;
-  border: 1.5px dashed var(--ei-red);
-  border-radius: 50%;
-}
-.ei-about-stamp-small {
-  font-family: var(--ei-mono);
-  font-size: .62rem;
-  letter-spacing: .18em;
-  text-transform: uppercase;
-  color: var(--ei-crimson);
-}
-.ei-about-stamp-year {
-  font-family: var(--ei-display);
-  font-size: clamp(1.2rem, 1.8vw, 1.5rem);
-  font-weight: 800;
-  line-height: 1.1;
-}
-
-
 /* ==========================================================================
    Copy column
    ========================================================================== */
 
 .ei-about-copy { max-width: 34rem; }
+
+/* "Who we are" reads larger here, with no leading rule. */
+.ei-about-eyebrow {
+  font-size: clamp(1.4rem, 2.4vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: 1.4rem;
+}
+.ei-about-eyebrow::before { content: none; }
 
 .ei-about-lede { margin-bottom: 1.2rem; }
 

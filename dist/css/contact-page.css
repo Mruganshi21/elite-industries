@@ -65,9 +65,8 @@
   border-radius: 999px;
   background: rgba(255, 255, 255, .08);
   font-family: var(--ei-mono);
-  font-size: .72rem;
-  letter-spacing: .16em;
-  text-transform: uppercase;
+  font-size: .80rem;
+  letter-spacing: .02em;
 }
 .ei-ct-eyebrow::before {
   content: "";
@@ -178,6 +177,11 @@
   transition: transform var(--ei-dur-ui) var(--ei-ease-ui);
 }
 .ei-ct-quick-card:hover .ei-ct-quick-arrow { transform: translateX(4px); }
+
+/* The two-link cards: each line is its own link. */
+.ei-ct-quick-text a { color: inherit; }
+.ei-ct-quick-text a:hover { color: var(--ei-amber); }
+.ei-ct-quick-text strong + strong { margin-top: .15rem; }
 
 
 /* ==========================================================================
@@ -511,10 +515,9 @@
 .ei-ct-list h3 {
   margin: .1rem 0 .2rem;
   font-family: var(--ei-mono);
-  font-size: .7rem;
+  font-size: .78rem;
   font-weight: 500;
-  letter-spacing: .14em;
-  text-transform: uppercase;
+  letter-spacing: .02em;
   color: var(--ei-amber);
 }
 .ei-ct-list p {
@@ -615,9 +618,8 @@
 .ei-ct-map-eyebrow {
   margin: 0 0 .35rem;
   font-family: var(--ei-mono);
-  font-size: .7rem;
-  letter-spacing: .16em;
-  text-transform: uppercase;
+  font-size: .78rem;
+  letter-spacing: .02em;
   color: var(--ei-crimson);
 }
 .ei-ct-map-card h2 {
