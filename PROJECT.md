@@ -140,7 +140,7 @@ D:\elite-industries\
 │  ├─ video/ elite-industries-intro.mp4 (482 KB, UNUSED — was the hero background)
 │  │         hero.mp4 (20.5 MB, UNUSED — a screen recording of signode.com that
 │  │         came with the brief as a style reference, not footage)
-│  ├─ downloads/elite-industries-brochure.pdf   ⚠ generated placeholder
+│  ├─ downloads/elite-industries-brochure-2026.pdf
 │  ├─ lib/   jquery + jquery-validation only (bootstrap was removed)
 │  └─ favicon.ico
 │
@@ -160,7 +160,7 @@ D:\elite-industries\
 ├─ artifacts/static-publish/      dotnet publish output used by export_static.py (gitignored)
 ├─ bin/, obj/                     gitignored
 ├─ Dockerfile, render.yaml        the Render/container path
-├─ elite-logo.jpeg                client-supplied logo source
+├─ product_images/                all original photos, incl. elite-logo.jpeg (logo source)
 ├─ just a prompt.txt              the original brief
 └─ README.md                      ⚠ partly stale — see §8
 ```
@@ -293,8 +293,8 @@ a card, which is why static is what runs.
    (`PagesController`). Copy for those sections does not exist yet. As each is
    written, delete its row from the `Pages` dictionary and give it a real
    controller and view.
-4. **The brochure PDF is a generated placeholder** — correct details, not
-   designed artwork.
+4. ~~The brochure PDF is a generated placeholder~~ — done, replaced by the 2026
+   brochure.
 5. **All imagery is SVG illustration, not photography.** No photos were
    supplied. Real product shots would drop straight in at the same paths.
 6. **Social links are placeholders** (`.../company/example`) in

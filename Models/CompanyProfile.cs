@@ -45,6 +45,13 @@ public static class CompanyProfile
     public static string FullAddress =>
         $"{StreetAddress}, {City}, {Region} {PostalCode}, {Country}";
 
+    /// <summary>
+    /// What the Contact page's map and directions search for: the company name
+    /// and the full works address, so Google opens on the works itself rather
+    /// than the middle of town.
+    /// </summary>
+    public static string MapQuery => $"{Name}, {FullAddress}";
+
     // ---- Second address
     // ---------------------------------------------------- eliteind.in prints
     // this in the footer alongside the works, with no label saying what it
@@ -66,6 +73,12 @@ public static class CompanyProfile
     public const string PhoneSecondary = "+91 93280 14279";
     public const string Email = "sales@eliteind.in";
 
+    /// <summary>
+    /// A second address for the header strip. Empty until the client gives
+    /// one; while empty it is simply not shown.
+    /// </summary>
+    public const string EmailSecondary = "";
+
     /// <summary>E.164 form for tel: links — no spaces, no punctuation.</summary>
     public static string PhonePrimaryHref => "+919898014279";
     public static string PhoneSecondaryHref => "+919328014279";
@@ -75,6 +88,10 @@ public static class CompanyProfile
     // the works.
     public const string Latitude = "21.7051";
     public const string Longitude = "72.9959";
+
+    // ---- Websites ----------------------------------------------------------
+    public const string DunnageBagWebsite = "https://dunnage-bag.com";
+    public const string DunnageBagWebsiteLabel = "dunnage-bag.com";
 
     // ---- Social ------------------------------------------------------------
     public const string LinkedIn = "https://www.linkedin.com/company/example";
@@ -99,7 +116,7 @@ public static class CompanyProfile
     public const int HappyClients = 112;
 
     // ---- Assets ------------------------------------------------------------
-    public const string BrochurePath = "/downloads/elite-industries-brochure.pdf";
+    public const string BrochurePath = "/downloads/elite-industries-brochure-2026.pdf";
 
     public const string BusinessHours = "Mon–Sat, 09:00–18:00 IST";
     public const string PhoneLabel = "24/7 Phone Services";

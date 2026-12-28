@@ -1,7 +1,8 @@
-/* Elite Industries - homepage products band. */
+/* Elite Industries - homepage products band. A bento of photo tiles: the first
+   product large, five around it. The tile itself is product-tile.css. */
 
 
-/* The band. Plain white. */
+/* The band. Plain white, so the tinted tiles carry the colour. */
 
 .ei-feat {
   background: var(--ei-white);
@@ -63,49 +64,73 @@
 .ei-feat-all:hover .ei-feat-all-icon { transform: translateX(4px); }
 
 
-/* The grid. Three across. */
+/* ==========================================================================
+   The bento
+   ========================================================================== */
 
-.ei-feat-grid {
+/*  [ 1  1 ][ 2 ]
+    [ 1  1 ][ 3 ]
+    [ 4 ][ 5 ][ 6 ]  */
+.ei-bento {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-auto-rows: 1fr;
-  gap: clamp(1.25rem, 2.4vw, 1.9rem);
-
-  /* It is a <ul>. The list semantics are wanted; the bullets and the UA
-     indent are not. */
+  grid-auto-rows: clamp(250px, 24vw, 310px);
+  gap: clamp(1rem, 1.8vw, 1.4rem);
   list-style: none;
   margin: 0;
   padding: 0;
-
-  /* The card numbers its thumbnail from this counter (product-card.css). */
-  counter-reset: ei-pcard;
 }
 
-/* The cell exists to carry the entrance and to give the card something to
-   fill. It has no appearance of its own - display:flex so the card stretches
-   to the full height of the row. */
-.ei-feat-cell { display: flex; }
+.ei-bento-cell { display: flex; }
+.ei-bento-cell:first-child { grid-column: span 2; grid-row: span 2; }
 
-/* The caller picks each card's colour: red, orange, amber, round again. The
-   card reads --ei-pcard-a (the dark end, safe for text) and --ei-pcard-b. */
-.ei-feat-cell:nth-child(3n + 2) { --ei-pcard-a: var(--ei-ember); --ei-pcard-b: var(--ei-orange); }
-.ei-feat-cell:nth-child(3n + 3) { --ei-pcard-a: var(--ei-ember); --ei-pcard-b: var(--ei-amber); }
+/* A wide tile (Paper Edge Board): two cells across, one high. */
+.ei-bento-cell--wide { grid-column: span 2; }
+
+/* A last row one tile short: the last tile spans two, so the row closes. */
+.ei-bento--fill-last .ei-bento-cell:last-child { grid-column: span 2; }
+
+/* The large tile: a bigger arrow to match its size. Its name stays the same
+   size as every other tile's. */
+.ei-bento-cell:first-child .ei-tile { padding: clamp(1.25rem, 2.4vw, 2rem); }
+.ei-bento-cell:first-child .ei-tile-go { width: 48px; height: 48px; }
+.ei-bento-cell:first-child .ei-tile-go svg { width: 20px; height: 20px; }
 
 
-/* Two up. 1000px, the masthead's own breakpoint in shell.css. */
+/* Two across. 1000px, the masthead's own breakpoint in shell.css. The large
+   tile spans the full width, and the last tile too so the rows close evenly. */
 
 @media (max-width: 999.98px) {
-  .ei-feat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ei-feat-head { grid-template-columns: minmax(0, 1fr); align-items: start; }
+
+  .ei-bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: clamp(200px, 36vw, 260px);
+  }
+  .ei-bento-cell:last-child { grid-column: span 2; }
+  .ei-bento--odd .ei-bento-cell:last-child { grid-column: auto; }
+}
+
+@media (max-width: 479.98px) {
+  .ei-bento { grid-auto-rows: 235px; gap: .75rem; }
 }
 
 
-/* One up. Below 600px a two-column card is about 150px of illustration and a
-   where-used line broken over four lines, which is unreadable at any density. */
+/* ==========================================================================
+   Homepage only: a soft grey panel behind each product photo, so the product
+   stands out from the tile's tint. The photos are multiplied (product-tile.css),
+   so their white ground takes the panel's grey and the product sits on it.
+   ========================================================================== */
 
-@media (max-width: 599.98px) {
-  .ei-feat-grid {
-    grid-template-columns: minmax(0, 1fr);
-    grid-auto-rows: auto;
-  }
+.ei-feat .ei-tile-media {
+  border-radius: 16px;
+  background: radial-gradient(75% 75% at 50% 42%, #F3F4F6 0%, #E1E4E8 62%, #D3D7DC 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(22, 25, 29, .06),
+    0 10px 24px -18px rgba(22, 25, 29, .45);
+}
+.ei-feat .ei-tile-img {
+  inset: 7%;
+  width: 86%;
+  height: 86%;
 }

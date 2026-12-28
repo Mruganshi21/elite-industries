@@ -209,6 +209,10 @@ def main():
     dist.mkdir(parents=True)
 
     publish = ROOT / "artifacts" / "static-publish"
+    # `dotnet publish` adds and overwrites but never deletes, so a file removed
+    # from wwwroot would otherwise linger here and still be seen by the views.
+    if publish.exists():
+        shutil.rmtree(publish)
     print("building...", flush=True)
     subprocess.run(
         ["dotnet", "publish", "-c", "Release", "-o", str(publish)],

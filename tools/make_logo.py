@@ -5,14 +5,14 @@ Run from the repository root:
 
     python tools/make_logo.py
 
-Reads ./elite-logo.jpeg and writes wwwroot/img/logo.png (masthead, white
+Reads ./product_images/elite-logo.jpeg and writes wwwroot/img/logo.png (masthead, white
 ground) and wwwroot/img/logo-light.png (footer, --ei-ink ground, neutral ink
 knocked out to white). wwwroot/img/README.md explains every step and the two
 things to know about the source.
 """
 from PIL import Image
 
-SRC = 'elite-logo.jpeg'
+SRC = 'product_images/elite-logo.jpeg'
 BG = (247, 247, 247)          # the flat JPEG ground
 # JPEG ringing puts faint neutral noise all around the shapes. A single
 # threshold either keeps that noise (and the reversed variant lifts it to

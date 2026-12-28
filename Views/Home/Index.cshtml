@@ -1,4 +1,4 @@
-﻿@model IReadOnlyList<EliteIndustries.Models.Product>
+﻿@model IReadOnlyList<EliteIndustries.Models.HomeTile>
 @using EliteIndustries.Models
 @* Homepage. A running order and nothing else. *@
 @{
@@ -7,7 +7,7 @@
     ViewData["SeoTitle"] = $"Leading Provider of {CompanyProfile.ProductCategory} for Container Shipping | {CompanyProfile.Name}";
     // The product list here used to be VCI films, steel strapping, ISPM-15
     // crates, desiccants and lashing systems - not one of which is in
-    // ProductCatalog. These six are.
+    // ProductCatalog. These are.
     ViewData["Description"] = $"{CompanyProfile.Name} manufactures and wholesales export packaging and material handling products — dunnage air bags, PET and PP strapping, stretch wrapping film, corrugated sheet, paper edge boards and security seals — for container and cargo shipping. Established {CompanyProfile.FoundedYear} in {CompanyProfile.ShortAddress}.";
 }
 
@@ -19,9 +19,7 @@
     <link rel="stylesheet" href="~/css/about.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/stats.css" asp-append-version="true" />
 
-    @* product-card.css is the shared card component, not a homepage file - the
-       Products listing page links the same stylesheet. *@
-    <link rel="stylesheet" href="~/css/product-card.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/product-tile.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/products.css" asp-append-version="true" />
 }
 

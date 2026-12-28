@@ -157,14 +157,13 @@ a:hover { color: var(--ei-crimson); }
 strong, b { font-weight: 600; }
 
 /* ---- The mono utility register ------------------------------------------
-   Eyebrows, stat labels, counters, spec values. Uppercase, widely tracked,
-   small - it should read as a stencilled mark on a crate, not as a heading. */
+   Eyebrows, stat labels, counters, spec values. Small, in
+   normal case (no all-caps) - a label, not a heading. */
 .ei-eyebrow {
   font-family: var(--ei-mono);
-  font-size: .75rem;
+  font-size: .83rem;
   font-weight: 500;
-  letter-spacing: .18em;
-  text-transform: uppercase;
+  letter-spacing: .02em;
   color: var(--ei-red);
   margin: 0 0 1.1rem;
   display: flex;

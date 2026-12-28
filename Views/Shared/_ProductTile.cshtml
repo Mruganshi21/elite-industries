@@ -1,0 +1,22 @@
+@model EliteIndustries.Models.Product
+@inject Microsoft.AspNetCore.Mvc.ViewFeatures.IFileVersionProvider FileVersions
+@* Product tile - shared component, used by the homepage bento and the Products
+   listing. The product and its name, nothing more: the whole tile is the link
+   to the detail page. Its tint comes from its position in the list - see
+   product-tile.css. *@
+
+<a class="ei-tile" asp-controller="Products" asp-action="Detail" asp-route-slug="@Model.Slug">
+
+    @* alt="" - the product's name is the tile's own text. *@
+    <span class="ei-tile-media" aria-hidden="true">
+        <img class="ei-tile-img" src="@FileVersions.AddFileVersionToPath(Context.Request.PathBase, Url.Content("~" + Model.ImagePath))"
+             width="800" height="600" loading="lazy" decoding="async" alt="" />
+    </span>
+
+    <div class="ei-tile-foot">
+        <h3 class="ei-tile-name">@Model.Name</h3>
+        <span class="ei-tile-go" aria-hidden="true">
+            <svg focusable="false"><use href="#i-arrow-right" /></svg>
+        </span>
+    </div>
+</a>

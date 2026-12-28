@@ -57,13 +57,6 @@
                     </address>
                 </li>
                 <li>
-                    <span class="ei-ft-disc" aria-hidden="true"><svg><use href="#i-works" /></svg></span>
-                    <address class="ei-ft-address">
-                        <span class="ei-ft-address-label">@CompanyProfile.OfficeLabel</span>
-                        @CompanyProfile.OfficeStreetAddress, @CompanyProfile.OfficeCity, @CompanyProfile.OfficeRegion
-                    </address>
-                </li>
-                <li>
                     <span class="ei-ft-disc" aria-hidden="true"><svg><use href="#i-phone" /></svg></span>
                     @* Both numbers are dialable. On a phone that is the
                        difference between an enquiry and a copy-paste. *@
@@ -75,23 +68,19 @@
                 </li>
                 <li>
                     <span class="ei-ft-disc" aria-hidden="true"><svg><use href="#i-mail" /></svg></span>
-                    <p class="ei-ft-mail"><a href="mailto:@CompanyProfile.Email">@CompanyProfile.Email</a></p>
+                    <p class="ei-ft-mail">
+                        <a href="mailto:@CompanyProfile.Email">@CompanyProfile.Email</a>
+                        @if (!string.IsNullOrEmpty(CompanyProfile.EmailSecondary))
+                        {
+                            <span class="ei-ft-sep" aria-hidden="true">/</span>
+                            <a href="mailto:@CompanyProfile.EmailSecondary">@CompanyProfile.EmailSecondary</a>
+                        }
+                    </p>
                 </li>
             </ul>
         </div>
 
         <nav class="ei-ft-nav" aria-label="Footer">
-
-            <div class="ei-ft-col">
-                <h2 class="ei-ft-heading">Company</h2>
-                <ul class="ei-ft-list">
-                    <li><a asp-controller="About" asp-action="Index">About Us</a></li>
-                    <li><a asp-controller="UsedCases" asp-action="Index">Use Cases</a></li>
-                    <li><a asp-controller="Contact" asp-action="Index">Contact Us</a></li>
-                    <li><a asp-controller="Pages" asp-action="Stub" asp-route-slug="careers">Careers</a></li>
-                    <li><a asp-controller="Pages" asp-action="Stub" asp-route-slug="locations">Locations</a></li>
-                </ul>
-            </div>
 
             <div class="ei-ft-col">
                 <h2 class="ei-ft-heading">Products</h2>
@@ -104,16 +93,6 @@
                         <li><a asp-controller="Products" asp-action="Detail" asp-route-slug="@product.Slug">@product.Name</a></li>
                     }
                     <li><a asp-controller="Products" asp-action="Index">All products</a></li>
-                </ul>
-            </div>
-
-            <div class="ei-ft-col">
-                <h2 class="ei-ft-heading">Legal &amp; Privacy</h2>
-                <ul class="ei-ft-list">
-                    <li><a asp-controller="Pages" asp-action="Stub" asp-route-slug="accessibility">Accessibility</a></li>
-                    <li><a asp-controller="Pages" asp-action="Stub" asp-route-slug="cookies-policy">Cookies Policy</a></li>
-                    <li><a asp-controller="Home" asp-action="Privacy">Privacy</a></li>
-                    <li><a asp-controller="Pages" asp-action="Stub" asp-route-slug="terms-of-website-use">Terms of Website Use</a></li>
                 </ul>
             </div>
 

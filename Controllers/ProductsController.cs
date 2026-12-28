@@ -1,11 +1,13 @@
-﻿using EliteIndustries.Services;
+﻿using EliteIndustries.Models;
+using EliteIndustries.Services;
 using Microsoft.AspNetCore.Mvc;
 
 namespace EliteIndustries.Controllers;
 
 /// <summary>
 /// The product catalogue listing and the per-product detail pages.
-/// Routes: /Products and /Products/Detail/{slug} - the slug parameter name is
+/// Routes: /Products, /Products/Detail/{slug} and, for sub-products,
+/// /Products/Detail/{slug}/{partSlug} - the slug parameter name is
 /// fixed, the layout footer links to it with asp-route-slug.
 /// </summary>
 public class ProductsController : Controller
@@ -31,5 +33,22 @@ public class ProductsController : Controller
         }
 
         return View(product);
+    }
+
+    // A type's own page, e.g. /Products/Detail/self-adhesive-tapes/masking-tapes.
+    // Types with no text of their own have no page.
+    [Route("Products/Detail/{slug}/{partSlug}")]
+    public IActionResult Part(string slug, string partSlug)
+    {
+        var product = ProductCatalog.BySlug(slug);
+        var part = product?.Parts.FirstOrDefault(p =>
+            string.Equals(p.Slug, partSlug, StringComparison.OrdinalIgnoreCase));
+
+        if (product is null || part is null || !part.HasPage)
+        {
+            return NotFound();
+        }
+
+        return View(new ProductPartPage(product, part));
     }
 }

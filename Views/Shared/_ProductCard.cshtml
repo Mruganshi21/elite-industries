@@ -1,4 +1,5 @@
 @model EliteIndustries.Models.Product
+@inject Microsoft.AspNetCore.Mvc.ViewFeatures.IFileVersionProvider FileVersions
 @* Product card - shared component. Renders exactly one product. *@
 
 <article class="ei-pcard">
@@ -7,7 +8,7 @@
        product's name is the very next thing in the markup, inside the link. *@
     <div class="ei-pcard-thumb">
         <img class="ei-pcard-img"
-             src="@Url.Content("~" + Model.ImagePath)"
+             src="@FileVersions.AddFileVersionToPath(Context.Request.PathBase, Url.Content("~" + Model.ImagePath))"
              width="400" height="300"
              loading="lazy" decoding="async"
              alt="" />

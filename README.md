@@ -146,9 +146,8 @@ docs/homepage.md                the homepage: sections, generator, motion policy
 1. **The contact form does not send email.** It validates, logs the enquiry and
    shows a success message via post-redirect-get. Wire up SMTP or a mail API at
    the marked spot in `Controllers/ContactController.cs`.
-2. **The brochure PDF is a generated placeholder** - two pages, correct company
-   details and product list, but not designed artwork. Replace
-   `wwwroot/downloads/elite-industries-brochure.pdf`.
+2. ~~The brochure PDF is a generated placeholder~~ - done: the 2026 brochure is
+   `wwwroot/downloads/elite-industries-brochure-2026.pdf`.
 3. **All imagery is SVG illustration, not photography.** There were no photos
    available. The homepage is built around that constraint rather than fighting
    it - the illustrations are a deliberate isometric system, not placeholders.

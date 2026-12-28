@@ -1,0 +1,163 @@
+/* Elite Industries - product tile (shared component). The tile rendered by
+   Views/Shared/_ProductTile.cshtml, on the homepage and the Products listing.
+   The tile fills whatever box its grid cell gives it; the page sets the size. */
+
+
+/* Each tile takes a tint from the warm range by its place in the list: blush,
+   peach, butter, round again. --ei-tile-a is the dark end, safe for text;
+   --ei-tile-b the bright end. */
+.ei-tile {
+  --ei-tile-bg: #FFF1F0;
+  --ei-tile-a: var(--ei-crimson);
+  --ei-tile-b: var(--ei-red);
+}
+:nth-child(3n + 2) > .ei-tile {
+  --ei-tile-bg: #FFF3EA;
+  --ei-tile-a: var(--ei-ember);
+  --ei-tile-b: var(--ei-orange);
+}
+:nth-child(3n + 3) > .ei-tile {
+  --ei-tile-bg: #FFF8E8;
+  --ei-tile-a: var(--ei-ember);
+  --ei-tile-b: var(--ei-amber);
+}
+
+
+.ei-tile {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  width: 100%;
+  padding: clamp(1rem, 1.6vw, 1.35rem);
+  border-radius: 22px;
+  background: var(--ei-tile-bg);
+  color: var(--ei-graphite);
+  transition:
+    transform .4s var(--ei-ease-rise),
+    box-shadow .4s var(--ei-ease-rise);
+}
+
+/* A soft light behind the product. */
+.ei-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(55% 50% at 50% 50%, rgba(255, 255, 255, .9), transparent 75%);
+}
+
+.ei-tile:hover,
+.ei-tile:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 40px -26px var(--ei-tile-a);
+  color: var(--ei-graphite);
+}
+.ei-tile:focus-visible { outline: 2px solid var(--ei-tile-a); outline-offset: 3px; }
+
+/* The product. The photos are shot on white, so they are multiplied onto the
+   tint and their white takes the tile's colour. Pinned to the media row, so a
+   photo never grows the row into the name. */
+.ei-tile-media {
+  position: relative;
+  min-height: 0;
+  margin: 0 0 .6rem;
+}
+.ei-tile-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  transition: transform .6s var(--ei-ease-rise);
+}
+.ei-tile:hover .ei-tile-img,
+.ei-tile:focus-visible .ei-tile-img { transform: scale(1.06); }
+
+.ei-tile-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+}
+
+.ei-tile-name {
+  margin: 0;
+  font-size: clamp(1.02rem, 1.4vw, 1.2rem);
+  line-height: 1.2;
+}
+
+.ei-tile-go {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--ei-white);
+  color: var(--ei-tile-a);
+  transition:
+    background var(--ei-dur-ui) var(--ei-ease-ui),
+    color var(--ei-dur-ui) var(--ei-ease-ui),
+    transform .35s var(--ei-ease-rise);
+}
+.ei-tile-go svg { width: 17px; height: 17px; }
+.ei-tile:hover .ei-tile-go,
+.ei-tile:focus-visible .ei-tile-go {
+  background: linear-gradient(135deg, var(--ei-tile-a), var(--ei-tile-b));
+  color: var(--ei-white);
+  transform: rotate(-45deg);
+}
+
+
+/* A tile shared by two products (_ProductTileDuo). Not itself a link: its
+   halves are, one per product, laid over the whole tile. It lifts like a
+   single tile when either half is hovered or focused. */
+.ei-tile--duo:hover,
+.ei-tile--duo:focus-within {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 40px -26px var(--ei-tile-a);
+}
+.ei-tile--duo:hover .ei-tile-img,
+.ei-tile--duo:focus-within .ei-tile-img { transform: scale(1.06); }
+.ei-tile--duo:hover .ei-tile-go,
+.ei-tile--duo:focus-within .ei-tile-go {
+  background: linear-gradient(135deg, var(--ei-tile-a), var(--ei-tile-b));
+  color: var(--ei-white);
+  transform: rotate(-45deg);
+}
+
+.ei-tile-halves {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr));
+}
+.ei-tile-half { display: block; border-radius: 22px; }
+.ei-tile-half:focus-visible { outline: 2px solid var(--ei-tile-a); outline-offset: -4px; }
+
+
+@media (max-width: 479.98px) {
+  .ei-tile { padding: .85rem; border-radius: 18px; }
+  .ei-tile-name { font-size: .95rem; }
+  .ei-tile-go { width: 32px; height: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ei-tile:hover,
+  .ei-tile:focus-visible,
+  .ei-tile:hover .ei-tile-img,
+  .ei-tile:focus-visible .ei-tile-img,
+  .ei-tile:hover .ei-tile-go,
+  .ei-tile:focus-visible .ei-tile-go,
+  .ei-tile--duo:hover,
+  .ei-tile--duo:focus-within,
+  .ei-tile--duo:hover .ei-tile-img,
+  .ei-tile--duo:focus-within .ei-tile-img,
+  .ei-tile--duo:hover .ei-tile-go,
+  .ei-tile--duo:focus-within .ei-tile-go { transform: none; }
+}

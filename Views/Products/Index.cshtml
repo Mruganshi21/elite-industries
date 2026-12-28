@@ -9,70 +9,46 @@
 
     var query = ViewData["Query"] as string;
     var searching = !string.IsNullOrWhiteSpace(query);
-
-    // Categories in catalogue order, counted over what is actually listed.
-    var categories = Model
-        .GroupBy(p => p.Category)
-        .Select(g => (Name: g.Key, Count: g.Count()))
-        .ToList();
-
-    string Key(string category) =>
-        new string(category.ToLowerInvariant().Select(ch => char.IsLetterOrDigit(ch) ? ch : '-').ToArray());
-
-    var heroArt = ProductCatalog.All.Take(3).ToList();
 }
 
 @section Head {
-    <link rel="stylesheet" href="~/css/product-card.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/product-tile.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/products-page.css" asp-append-version="true" />
 }
 
 @* ================================ Hero ================================ *@
-<section class="ei-pl-hero" aria-labelledby="ei-pl-title">
+@* Short and centred: where you are, what this is, and the search. *@
+<section class="ei-pl-hero ei-pl-hero--list" aria-labelledby="ei-pl-title">
     <div class="ei-shell ei-pl-hero-inner">
 
-        <div class="ei-pl-hero-copy">
-            <ol class="ei-pl-crumbs">
-                <li><a asp-controller="Home" asp-action="Index">Home</a></li>
-                <li aria-current="page">Products</li>
-            </ol>
+        <ol class="ei-pl-crumbs">
+            <li><a asp-controller="Home" asp-action="Index">Home</a></li>
+            <li aria-current="page">Products</li>
+        </ol>
 
-            <p class="ei-pl-hero-eyebrow">Our range</p>
-            <h1 class="ei-pl-hero-title" id="ei-pl-title">
-                Everything that goes in the container <span>before the doors close.</span>
-            </h1>
-            <p class="ei-pl-hero-lede">
-                @ProductCatalog.All.Count product lines — strapping, void fill, protective packaging
-                and security — manufactured and supplied from @CompanyProfile.City, in any quantity.
-            </p>
+        <h1 class="ei-pl-hero-title" id="ei-pl-title">Our products</h1>
+        <p class="ei-pl-hero-lede">
+            @ProductCatalog.All.Count lines of export packaging, made in @CompanyProfile.City.
+        </p>
 
-            @* A real GET form: ProductsController.Index(q) filters server-side,
-               so search works with the script blocked. *@
-            <form class="ei-pl-search" method="get" asp-controller="Products" asp-action="Index" role="search">
-                <label class="ei-sr" for="ei-pl-q">Search products</label>
-                <svg class="ei-pl-search-icon" aria-hidden="true"><use href="#i-crate" /></svg>
-                <input class="ei-pl-search-input" id="ei-pl-q" name="q" type="search"
-                       value="@query" placeholder="Search strap, film, seal…" autocomplete="off" />
-                <button class="ei-pl-search-btn" type="submit">
-                    Search
-                    <svg aria-hidden="true"><use href="#i-arrow-right" /></svg>
-                </button>
-            </form>
-        </div>
-
-        @* Decorative: three product illustrations fanned out as cards. *@
-        <div class="ei-pl-hero-art" aria-hidden="true">
-            @{ var a = 0; }
-            @foreach (var product in heroArt)
-            {
-                <div class="ei-pl-hero-card ei-pl-hero-card--@(a + 1)">
-                    <img src="@Url.Content("~" + product.ImagePath)" width="400" height="300" alt="" />
-                    <span>@product.Name</span>
-                </div>
-                a++;
-            }
-        </div>
+        @* A real GET form: ProductsController.Index(q) filters server-side,
+           so search works with the script blocked. *@
+        <form class="ei-pl-search" method="get" asp-controller="Products" asp-action="Index" role="search">
+            <label class="ei-sr" for="ei-pl-q">Search products</label>
+            <svg class="ei-pl-search-icon" aria-hidden="true"><use href="#i-crate" /></svg>
+            <input class="ei-pl-search-input" id="ei-pl-q" name="q" type="search"
+                   value="@query" placeholder="Search strap, film, seal…" autocomplete="off" />
+            <button class="ei-pl-search-btn" type="submit">
+                Search
+                <svg aria-hidden="true"><use href="#i-arrow-right" /></svg>
+            </button>
+        </form>
     </div>
+
+    @* The curved lower edge, in the ground of the listing band below. *@
+    <svg class="ei-pl-hero-curve" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path d="M0 60V30C240 0 480 0 720 22s480 38 720 8v30Z" />
+    </svg>
 </section>
 
 @* ============================ Listing band ============================ *@
@@ -91,7 +67,7 @@
                         <text>All products</text>
                     }
                 </h2>
-                <p class="ei-pl-count" aria-live="polite" data-pl-count>
+                <p class="ei-pl-count">
                     Showing @Model.Count of @ProductCatalog.All.Count
                     @if (searching)
                     {
@@ -99,22 +75,6 @@
                     }
                 </p>
             </div>
-
-            @if (categories.Count > 1)
-            {
-                @* hidden until products-page.js wires it up. *@
-                <div class="ei-pl-filters" role="group" aria-label="Filter by category" data-pl-filters hidden>
-                    <button class="ei-pl-filter" type="button" aria-pressed="true" data-pl-filter="all">
-                        All <span>@Model.Count</span>
-                    </button>
-                    @foreach (var (name, count) in categories)
-                    {
-                        <button class="ei-pl-filter" type="button" aria-pressed="false" data-pl-filter="@Key(name)">
-                            @name <span>@count</span>
-                        </button>
-                    }
-                </div>
-            }
         </div>
 
         @if (searching && Model.Count == 0)
@@ -138,27 +98,22 @@
         }
         else
         {
-            <ul class="ei-pl-grid" data-pl-grid>
+            <ul class="ei-pl-grid">
                 @{ var step = 0; }
                 @foreach (var product in Model)
                 {
-                    <li class="ei-pl-cell ei-reveal" style="--d:@(Math.Min(step, 6) * 60)ms" data-pl-category="@Key(product.Category)">
-                        <partial name="_ProductCard" model="product" />
+                    <li class="ei-pl-cell ei-reveal" style="--d:@(Math.Min(step, 6) * 60)ms">
+                        <partial name="_ProductTile" model="product" />
                     </li>
                     step++;
                 }
 
-                @* The help tile: always last, never filtered out. *@
+                @* The help tile: always last, two tiles wide. *@
                 <li class="ei-pl-cell ei-pl-cell--help ei-reveal" style="--d:@(Math.Min(step, 6) * 60)ms">
                     <div class="ei-pl-help">
-                        <span class="ei-pl-help-icon" aria-hidden="true"><svg><use href="#i-users" /></svg></span>
                         <h3>Not sure which one you need?</h3>
-                        <p>
-                            Tell us what is being shipped, how much of it and when it has to leave.
-                            We will pick the material and size for the job and quote against it.
-                        </p>
                         <div class="ei-pl-help-actions">
-                            <a class="ei-pl-help-btn" asp-controller="Contact" asp-action="Index">
+                            <a class="ei-pl-help-btn" asp-controller="Contact" asp-action="Index" asp-fragment="enquiry">
                                 Request a quote
                                 <svg aria-hidden="true"><use href="#i-arrow-right" /></svg>
                             </a>
@@ -199,7 +154,3 @@
         </ul>
     </div>
 </section>
-
-@section Scripts {
-    <script src="~/js/products-page.js" asp-append-version="true" defer></script>
-}

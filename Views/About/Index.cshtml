@@ -1,6 +1,9 @@
 @using EliteIndustries.Services
-@using System.Globalization
-@* About page - Overview, Ideology, Achievements. *@
+@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment Env
+@inject Microsoft.AspNetCore.Mvc.ViewFeatures.IFileVersionProvider FileVersions
+@* About page - one scroll: who we are and the ideology on a red
+   band. The footer's call-to-action strip closes the page. The header's
+   About dropdown links to #overview and #ideology. *@
 @{
     ViewData["Title"] = "About Us";
     ViewData["ActiveNav"] = "about";
@@ -9,43 +12,33 @@
     // nothing the client does not.
     ViewData["Description"] = $"{CompanyProfile.Name} has manufactured and wholesaled export packaging material for container and cargo since {CompanyProfile.FoundedYear}, from {CompanyProfile.ShortAddress}. Any quantity, on time, backed by a 100% satisfaction guarantee.";
 
-    var inr = CultureInfo.GetCultureInfo("en-IN");
-
-    var figures = new[]
-    {
-        ("i-award",     CompanyProfile.YearsOfExperience, "Years of experience", ""),
-        ("i-container", CompanyProfile.ProjectsCompleted, "Projects completed",  "+"),
-        ("i-globe",     CompanyProfile.HappyClients,      "Happy clients",       "+"),
-        ("i-users",     CompanyProfile.Employees,         "Works employed",      "+")
-    };
-
-    var overviewPoints = new[]
-    {
-        ("i-container", "What we do",
-         "As a manufacturer and wholesaler of Export Packaging Material for Container and Cargo, we are determined to fulfil every urgent and large quantity requirement of customers for a variety of quality products in the packaging, material handling and insulation domain. Export Packaging is our key USP."),
-        ("i-works", "How we make it",
-         "Our products are precisely manufactured by following high quality standards for best performance matching international standards. We understand that our success is dependent upon yours."),
-        ("i-pallet", "What it costs",
-         "We offer top quality packaging materials at competitive prices. Being a large-scale manufacturer and distributor enables us to pass on bulk discounts directly to the customer. This allows our customers the opportunity to purchase supplies in smaller quantities at the lowest possible prices."),
-        ("i-shield", "What we stand behind",
-         $"In a bid to help our customers order in confidence, we always stand behind our products and back every order with a 100% satisfaction guarantee. While we look forward to building continuing relations with our customers, we always strive to stand above the competition. Unarguably, {CompanyProfile.Name} is your one-stop source for all of your packaging, material handling and shipping supply requirements.")
-    };
-
-    // The client's four-word ideology. The headings are quoted; the sentence
-    // under each says what the word means rather than adding a claim to it.
+    // The client's four-word ideology, from eliteind.in/ideology.aspx.
     var pillars = new[]
     {
-        ("i-container", "Quantity", "Any quantity, urgent or large. A requirement is sized to what the consignment actually needs, not to what is convenient to sell."),
-        ("i-shield",    "Quality",  "Precisely manufactured against high quality standards, for best performance matching international standards."),
-        ("i-award",     "Price",    "Bulk discounts passed directly to the customer, so supplies can be bought in smaller quantities at the lowest possible price."),
-        ("i-clock",     "Time",     "On time delivery, held to the date the exporter gives us rather than the one that suits the line.")
+        ("i-container", "Quantity", "Any quantity, urgent or large, sized to what the consignment needs."),
+        ("i-shield",    "Quality",  "Precisely manufactured to standards that match international performance."),
+        ("i-award",     "Price",    "Bulk discounts passed straight to you, even on smaller orders."),
+        ("i-clock",     "Time",     "On time delivery, held to the date your shipment needs.")
     };
 
+    // The dunnage bag website's icon, if the file has been added.
+    string? siteIcon = null;
+    foreach (var ext in new[] { ".svg", ".png", ".webp", ".jpg", ".jpeg" })
+    {
+        var relative = $"img/dunnage-bag-site-icon{ext}";
+        if (System.IO.File.Exists(System.IO.Path.Combine(Env.WebRootPath, relative)))
+        {
+            siteIcon = FileVersions.AddFileVersionToPath(Context.Request.PathBase, "/" + relative);
+            break;
+        }
+    }
+
+    // The client's three strengths, from the same page.
     var strengths = new[]
     {
-        ("i-globe", "India’s premier packaging material supplier", "Export packaging is our key USP, and it is the requirement the whole operation is built around."),
-        ("i-works", "In-house innovation and R&D centre", "Product development runs on our own floor, so a specification can be changed for a customer rather than only sourced."),
-        ("i-truck", "Any quantity, on time", "High quality packaging material in any quantity, with on time delivery. We constantly believe in creating value additions for all our customers.")
+        "India’s premier packaging material supplier",
+        "In-house innovation and R&D centre",
+        "Any quantity, delivered on time"
     };
 }
 
@@ -53,313 +46,105 @@
     <link rel="stylesheet" href="~/css/about-page.css" asp-append-version="true" />
 }
 
-@* ============================== Page hero ============================== *@
-<section class="ei-ab-hero" aria-labelledby="ei-ab-title">
-    <img class="ei-ab-hero-bg" src="~/img/about-facility.jpeg" asp-append-version="true"
-         width="1600" height="1200" alt="" fetchpriority="high" />
+@* ============================ Who we are ============================= *@
+<section class="ei-band ei-ab-section ei-ab-who" id="overview" aria-labelledby="ei-ab-who-title">
+    <div class="ei-shell ei-ab-intro">
 
-    <div class="ei-shell ei-ab-hero-inner">
-        <ol class="ei-ab-crumbs">
-            <li><a asp-controller="Home" asp-action="Index">Home</a></li>
-            <li aria-current="page">About Us</li>
-        </ol>
+        <figure class="ei-ab-photo ei-reveal ei-reveal--left">
+            <img src="~/img/about-facility.jpeg" asp-append-version="true"
+                 width="1448" height="1086" fetchpriority="high" decoding="async"
+                 alt="The @CompanyProfile.Name works: red-and-white steel warehouse sheds with covered loading bays." />
+            <figcaption class="ei-ab-badge">
+                <strong>@CompanyProfile.YearsOfExperience+</strong>
+                <span>years in export packaging</span>
+            </figcaption>
+        </figure>
 
-        <p class="ei-ab-hero-eyebrow">About @CompanyProfile.Name</p>
-        <h1 class="ei-ab-hero-title" id="ei-ab-title">
-            Export packaging, made in <span>@CompanyProfile.City</span> since @CompanyProfile.FoundedYear.
-        </h1>
-        <p class="ei-ab-hero-lede">
-            Manufacturer and wholesaler of export packaging and material handling products for
-            container and cargo shipping — any quantity, on time.
-        </p>
+        <div class="ei-ab-intro-copy ei-reveal ei-reveal--right" style="--d:120ms">
+            <ol class="ei-ab-crumbs">
+                <li><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li aria-current="page">About Us</li>
+            </ol>
+            <h1 id="ei-ab-who-title">Export packaging is our key USP</h1>
+            <p class="ei-lede">
+                Established in @CompanyProfile.FoundedYear at @CompanyProfile.ShortAddress,
+                @CompanyProfile.Name is one of the most professional, progressive and punctual
+                enterprises in the Indian packaging and material handling industry.
+            </p>
 
-        <ul class="ei-ab-hero-stats">
-            @foreach (var (icon, value, label, suffix) in figures)
-            {
-                <li>
-                    <span class="ei-ab-hero-stat-icon" aria-hidden="true"><svg><use href="#@icon" /></svg></span>
-                    <span class="ei-ab-hero-stat-text">
-                        <strong>@value.ToString("N0", inr)@suffix</strong>
-                        <small>@label</small>
+            <ul class="ei-ab-checks">
+                @foreach (var strength in strengths)
+                {
+                    <li>
+                        <span class="ei-ab-check" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                        </span>
+                        @strength
+                    </li>
+                }
+            </ul>
+
+            <div class="ei-ab-actions">
+                <a class="ei-btn ei-btn--primary" asp-controller="Products" asp-action="Index">
+                    Explore our products
+                    <svg aria-hidden="true" focusable="false"><use href="#i-arrow-right" /></svg>
+                </a>
+                <a class="ei-ab-call" href="tel:@CompanyProfile.PhonePrimaryHref">
+                    <span class="ei-ab-call-icon" aria-hidden="true"><svg><use href="#i-phone" /></svg></span>
+                    <span>
+                        <small>Call us</small>
+                        @CompanyProfile.PhonePrimary
                     </span>
-                </li>
-            }
-        </ul>
+                </a>
+            </div>
+
+            @* Link to the dunnage bag website. Shows the site's own icon from
+               wwwroot/img/dunnage-bag-site-icon.* once that file is added,
+               and a globe until then. *@
+            <a class="ei-ab-site" href="@CompanyProfile.DunnageBagWebsite" target="_blank" rel="noopener">
+                <span class="ei-ab-site-icon@(siteIcon is not null ? " has-img" : "")" aria-hidden="true">
+                    @if (siteIcon is not null)
+                    {
+                        <img src="@siteIcon" alt="" width="64" height="64" decoding="async" />
+                    }
+                    else
+                    {
+                        <svg><use href="#i-globe" /></svg>
+                    }
+                </span>
+                <span class="ei-ab-site-text">
+                    <small>Visit our dunnage bag website</small>
+                    @CompanyProfile.DunnageBagWebsiteLabel
+                </span>
+                <svg class="ei-ab-site-arrow" aria-hidden="true" focusable="false"><use href="#i-arrow-right" /></svg>
+            </a>
+        </div>
     </div>
 </section>
 
-@* ================================ Tabs ================================= *@
-<div class="ei-ab-tabbar" data-ab-tabbar>
+@* ============================= Our ideology ========================== *@
+<section class="ei-ab-ideology ei-ab-section" id="ideology" aria-labelledby="ei-ab-values-title">
     <div class="ei-shell">
-        <div class="ei-ab-tabs" role="tablist" aria-label="About @CompanyProfile.Name" data-ab-tabs>
-            <button class="ei-ab-tab" type="button" role="tab" id="tab-overview"
-                    aria-controls="overview" aria-selected="true">
-                <svg aria-hidden="true"><use href="#i-works" /></svg>
-                Overview
-            </button>
-            <button class="ei-ab-tab" type="button" role="tab" id="tab-ideology"
-                    aria-controls="ideology" aria-selected="false" tabindex="-1">
-                <svg aria-hidden="true"><use href="#i-shield" /></svg>
-                Ideology
-            </button>
-            <button class="ei-ab-tab" type="button" role="tab" id="tab-achievements"
-                    aria-controls="achievements" aria-selected="false" tabindex="-1">
-                <svg aria-hidden="true"><use href="#i-award" /></svg>
-                Achievements
-            </button>
+        <div class="ei-ab-ideology-head ei-reveal">
+            <p class="ei-ab-ideology-eyebrow">Our ideology</p>
+            <h2 id="ei-ab-values-title">Buy with confidence in quality and service</h2>
+            <p>
+                Our aim is to give you a wide range of high quality packing materials at the most
+                reasonable prices, and to be the one place you go for all your packing needs.
+            </p>
         </div>
+
+        <ol class="ei-ab-pillars">
+            @{ var q = 0; }
+            @foreach (var (icon, word, text) in pillars)
+            {
+                <li class="ei-ab-pillar ei-reveal" style="--d:@(q * 80)ms">
+                    <span class="ei-ab-pillar-icon" aria-hidden="true"><svg><use href="#@icon" /></svg></span>
+                    <h3><small>Your</small> @word</h3>
+                    <p>@text</p>
+                </li>
+                q++;
+            }
+        </ol>
     </div>
-</div>
-
-@* ============================== Overview ============================== *@
-<div class="ei-ab-panel" id="overview" role="tabpanel" aria-labelledby="tab-overview" tabindex="-1">
-
-    <section class="ei-band ei-ab-intro">
-        <div class="ei-shell ei-ab-split">
-            <div class="ei-ab-intro-copy ei-reveal ei-reveal--left">
-                <p class="ei-eyebrow">Company overview</p>
-                <h2>Your one-stop source for packaging, material handling and shipping supplies</h2>
-                <p class="ei-lede">
-                    Established in the year @CompanyProfile.FoundedYear at @CompanyProfile.ShortAddress,
-                    @CompanyProfile.Name is one of the most professional, progressive and punctual
-                    enterprises in the Indian packaging and material handling industry.
-                </p>
-
-                <ul class="ei-ab-badges">
-                    <li><svg aria-hidden="true"><use href="#i-shield" /></svg> 100% satisfaction guarantee</li>
-                    <li><svg aria-hidden="true"><use href="#i-truck" /></svg> Any quantity, on time</li>
-                    <li><svg aria-hidden="true"><use href="#i-globe" /></svg> Export packaging specialists</li>
-                </ul>
-            </div>
-
-            <figure class="ei-ab-photo ei-reveal ei-reveal--right" style="--d:120ms">
-                <div class="ei-ab-photo-frame">
-                    <img src="~/img/about-facility.jpeg" asp-append-version="true"
-                         width="1600" height="1200" loading="lazy" decoding="async"
-                         alt="The @CompanyProfile.Name works: red-and-white steel warehouse sheds with covered loading bays." />
-                </div>
-                <figcaption class="ei-ab-photo-tag">
-                    <strong>@CompanyProfile.YearsOfExperience+</strong>
-                    <span>years in export packaging</span>
-                </figcaption>
-            </figure>
-        </div>
-    </section>
-
-    @*  CLIENT COPY - the full "Who We Are?" text. The homepage band
-        (Views/Home/_About.cshtml) carries a two-sentence cut of it and links
-        here; if the client sends new copy, edit both.  *@
-    <section class="ei-band ei-band--shell ei-ab-points">
-        <div class="ei-shell">
-            <div class="ei-band-head ei-reveal">
-                <p class="ei-eyebrow">Who we are</p>
-                <h2>Built around the consignment, not the catalogue</h2>
-            </div>
-
-            <ol class="ei-ab-point-grid">
-                @{ var p = 0; }
-                @foreach (var (icon, title, text) in overviewPoints)
-                {
-                    <li class="ei-ab-point ei-reveal" style="--d:@(p * 90)ms">
-                        <span class="ei-ab-point-num" aria-hidden="true">@((p + 1).ToString("00"))</span>
-                        <span class="ei-ab-disc" aria-hidden="true"><svg><use href="#@icon" /></svg></span>
-                        <h3>@title</h3>
-                        <p>@text</p>
-                    </li>
-                    p++;
-                }
-            </ol>
-        </div>
-    </section>
-
-    <section class="ei-band ei-ab-range">
-        <div class="ei-shell ei-ab-range-grid">
-
-            @*  Read out of ProductCatalog, so this list cannot fall out of step
-                with the catalogue the Products page and homepage render.  *@
-            <div class="ei-ab-range-products ei-reveal ei-reveal--left">
-                <p class="ei-eyebrow">What we make</p>
-                <h2>@ProductCatalog.ForNav.Count product lines, one supplier</h2>
-                <ul class="ei-ab-chips">
-                    @foreach (var product in ProductCatalog.ForNav)
-                    {
-                        <li>
-                            <a class="ei-ab-chip" asp-controller="Products" asp-action="Detail" asp-route-slug="@product.Slug">
-                                @product.Name
-                                <svg aria-hidden="true"><use href="#i-arrow-right" /></svg>
-                            </a>
-                        </li>
-                    }
-                </ul>
-            </div>
-
-            @* Every row is a CompanyProfile value or a catalogue count, so this card
-               cannot state a figure the rest of the site contradicts. *@
-            <aside class="ei-ab-glance ei-reveal ei-reveal--right" style="--d:120ms" aria-labelledby="ei-ab-glance-title">
-                <h2 class="ei-ab-glance-title" id="ei-ab-glance-title">Company at a glance</h2>
-                <dl class="ei-ab-glance-list">
-                    <div>
-                        <dt><svg aria-hidden="true"><use href="#i-award" /></svg> Established</dt>
-                        <dd>@CompanyProfile.FoundedYear at @CompanyProfile.ShortAddress</dd>
-                    </div>
-                    <div>
-                        <dt><svg aria-hidden="true"><use href="#i-container" /></svg> Business</dt>
-                        <dd>Manufacturer and wholesaler of @CompanyProfile.ProductCategory for container and cargo</dd>
-                    </div>
-                    <div>
-                        <dt><svg aria-hidden="true"><use href="#i-pin" /></svg> Works</dt>
-                        <dd>@CompanyProfile.StreetAddress, @CompanyProfile.ShortAddress @CompanyProfile.PostalCode</dd>
-                    </div>
-                    <div>
-                        <dt><svg aria-hidden="true"><use href="#i-users" /></svg> Team</dt>
-                        <dd>@CompanyProfile.Employees+ employed</dd>
-                    </div>
-                    <div>
-                        <dt><svg aria-hidden="true"><use href="#i-phone" /></svg> Enquiries</dt>
-                        <dd>
-                            <a href="tel:@CompanyProfile.PhonePrimaryHref">@CompanyProfile.PhonePrimary</a><br />
-                            <a href="mailto:@CompanyProfile.Email">@CompanyProfile.Email</a>
-                        </dd>
-                    </div>
-                </dl>
-            </aside>
-        </div>
-    </section>
-</div>
-
-@* ============================== Ideology ============================== *@
-@*  CLIENT COPY, from eliteind.in/ideology.aspx. The four pillars and the three
-    strengths are quoted; only the sentence under each pillar is ours.  *@
-<div class="ei-ab-panel" id="ideology" role="tabpanel" aria-labelledby="tab-ideology" tabindex="-1">
-
-    <section class="ei-band ei-ab-ideology">
-        <div class="ei-shell">
-            <div class="ei-band-head is-centred ei-reveal">
-                <p class="ei-eyebrow is-centred">Our ideology</p>
-                <h2>When you buy from us, feel rest assured about the quality and service</h2>
-                <p class="ei-lede">
-                    Since you are buying from the best in the industry. Our aim is to provide you with a
-                    diverse category of high quality packing materials at the most reasonable prices —
-                    and to be a one stop destination for all your packing needs.
-                </p>
-            </div>
-
-            <ul class="ei-ab-pillars">
-                @{ var q = 0; }
-                @foreach (var (icon, word, text) in pillars)
-                {
-                    <li class="ei-ab-pillar ei-reveal" style="--d:@(q * 90)ms">
-                        <span class="ei-ab-disc" aria-hidden="true"><svg><use href="#@icon" /></svg></span>
-                        <h3><small>Your</small> @word</h3>
-                        <p>@text</p>
-                    </li>
-                    q++;
-                }
-            </ul>
-        </div>
-    </section>
-
-    <section class="ei-ab-strengths">
-        <div class="ei-shell">
-            <div class="ei-ab-strengths-head ei-reveal">
-                <p class="ei-ab-dark-eyebrow">Our strengths</p>
-                <h2>What that rests on</h2>
-            </div>
-
-            <ul class="ei-ab-strength-grid">
-                @{ var r = 0; }
-                @foreach (var (icon, title, text) in strengths)
-                {
-                    <li class="ei-ab-strength ei-reveal" style="--d:@(r * 110)ms">
-                        <span class="ei-ab-strength-num" aria-hidden="true">@((r + 1).ToString("00"))</span>
-                        <span class="ei-ab-disc" aria-hidden="true"><svg><use href="#@icon" /></svg></span>
-                        <h3>@title</h3>
-                        <p>@text</p>
-                    </li>
-                    r++;
-                }
-            </ul>
-        </div>
-    </section>
-</div>
-
-@* ============================ Achievements ============================ *@
-@* The client's four counters, the catalogue counts, and nothing else. No
-   timeline and no certification claims: none are published by the client. *@
-<div class="ei-ab-panel" id="achievements" role="tabpanel" aria-labelledby="tab-achievements" tabindex="-1">
-
-    <section class="ei-band ei-ab-achieve">
-        <div class="ei-shell">
-            <div class="ei-band-head is-centred ei-reveal">
-                <p class="ei-eyebrow is-centred">Achievements</p>
-                <h2>Where @CompanyProfile.YearsOfExperience years has got us</h2>
-                <p class="ei-lede">
-                    @CompanyProfile.Name has supplied export packaging out of @CompanyProfile.City
-                    since @CompanyProfile.FoundedYear. These are the figures behind that.
-                </p>
-            </div>
-
-            @*  Same values as the homepage counters, from the same constants.
-                data-count-to is the bare integer and the text is the final
-                figure, as reveal.js requires (see Views/Home/_Stats.cshtml). *@
-            <ul class="ei-ab-counters">
-                @{ var c = 0; }
-                @foreach (var (icon, value, label, suffix) in figures)
-                {
-                    <li class="ei-ab-counter ei-reveal" style="--d:@(c * 90)ms">
-                        <span class="ei-ab-disc" aria-hidden="true"><svg><use href="#@icon" /></svg></span>
-                        <p class="ei-ab-counter-value">
-                            <span class="ei-ab-counter-figure" data-count-to="@value">@value.ToString("N0", inr)</span><span class="ei-ab-counter-suffix">@suffix</span>
-                        </p>
-                        <p class="ei-ab-counter-label">@label</p>
-                    </li>
-                    c++;
-                }
-            </ul>
-        </div>
-    </section>
-
-    <section class="ei-band ei-band--shell ei-ab-reach">
-        <div class="ei-shell ei-ab-reach-grid">
-            <div class="ei-reveal ei-reveal--left">
-                <p class="ei-eyebrow">Industries served</p>
-                <h2>@IndustryCatalog.All.Count sectors buy from us</h2>
-                <p class="ei-ab-reach-text">
-                    From farms and ports to textiles and stationery — each one packed with the
-                    @ProductCatalog.ForNav.Count product lines we manufacture.
-                </p>
-                <ul class="ei-ab-chips ei-ab-chips--soft">
-                    @foreach (var industry in IndustryCatalog.All)
-                    {
-                        <li>
-                            <a class="ei-ab-chip" asp-controller="UsedCases" asp-action="Index" asp-fragment="@industry.Slug">@industry.Name</a>
-                        </li>
-                    }
-                </ul>
-            </div>
-
-            <aside class="ei-ab-awards ei-reveal ei-reveal--right" style="--d:120ms" aria-labelledby="ei-ab-awards-title">
-                <span class="ei-ab-awards-icon" aria-hidden="true"><svg><use href="#i-award" /></svg></span>
-                <h2 id="ei-ab-awards-title">Awards and certificates</h2>
-                <p>
-                    The originals are held at the works. If you need a copy of a certificate for a
-                    tender or a vendor registration, ask and we will send it across.
-                </p>
-                <div class="ei-ab-awards-actions">
-                    <a class="ei-ab-awards-btn" href="tel:@CompanyProfile.PhonePrimaryHref">
-                        <svg aria-hidden="true"><use href="#i-phone" /></svg>
-                        @CompanyProfile.PhonePrimary
-                    </a>
-                    <a class="ei-ab-awards-btn ei-ab-awards-btn--ghost" href="mailto:@CompanyProfile.Email">
-                        <svg aria-hidden="true"><use href="#i-mail" /></svg>
-                        Email us
-                    </a>
-                </div>
-            </aside>
-        </div>
-    </section>
-</div>
-
-@section Scripts {
-    <script src="~/js/about-page.js" asp-append-version="true" defer></script>
-}
+</section>

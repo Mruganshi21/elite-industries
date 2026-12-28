@@ -1,0 +1,189 @@
+@using EliteIndustries.Services
+@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment Env
+@* Certificates - a gallery of whatever scans are in wwwroot/img/certificates
+   (see the README there). Nothing is listed that is not on disk, so the page
+   can never claim a certificate the client has not supplied. *@
+@{
+    ViewData["Title"] = "Certificates";
+    ViewData["ActiveNav"] = "about";
+    ViewData["SeoTitle"] = $"Certificates and Awards | {CompanyProfile.Name}";
+    ViewData["Description"] = $"Certificates and awards held by {CompanyProfile.Name}, manufacturer and wholesaler of export packaging material in {CompanyProfile.City}. Copies available on request.";
+
+    var imageExts = new[] { ".jpg", ".jpeg", ".png", ".webp" };
+    var folder = System.IO.Path.Combine(Env.WebRootPath, "img", "certificates");
+    var files = System.IO.Directory.Exists(folder)
+        ? System.IO.Directory.GetFiles(folder).Select(System.IO.Path.GetFileName).OrderBy(f => f, StringComparer.OrdinalIgnoreCase).ToList()
+        : new List<string?>();
+
+    // Short words read as acronyms on a certificate, so they stay upper case.
+    var acronyms = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        { "iso", "gst", "msme", "ispm", "iec", "bis", "nsic", "zed", "sgs", "ce", "fssai", "udyam", "iaf", "nabcb", "pvt", "ltd" };
+
+    string Caption(string stem)
+    {
+        var words = System.Text.RegularExpressions.Regex.Replace(stem, @"^\d+[-_ ]*", "")
+            .Split(new[] { '-', '_', ' ' }, StringSplitOptions.RemoveEmptyEntries)
+            .Select(w => acronyms.Contains(w) ? w.ToUpperInvariant() : char.ToUpperInvariant(w[0]) + w[1..]);
+        return string.Join(" ", words);
+    }
+
+    // What each scan is, keyed by file name without extension. A file not listed
+    // here still shows, with its name as the title and an award icon. The logos
+    // in img/certificate-marks are cut from the scans themselves.
+    var details = new Dictionary<string, (string Title, string Subtitle, string Logo)>(StringComparer.OrdinalIgnoreCase)
+    {
+        ["01"] = ("GST Registration", "Government of India - Form GST REG-06", "gst.svg"),
+        ["02"] = ("ISO 9001:2015", "Quality Management System Certification", "iso-9001.png"),
+        ["03"] = ("Udyog Aadhaar Memorandum", "Ministry of Micro, Small & Medium Enterprises", "msme.png"),
+        ["04"] = ("Udyog Aadhaar Certificate", "MSME Registration - UAM No. GJ06A0011748", "msme.png"),
+        ["05"] = ("RoHS Compliance", "Certificate of Compliance - RoHS Directive 2002/95/EC", "rohs.png"),
+    };
+
+    // One entry per stem: a PDF takes a same-named image as its preview.
+    var certificates = files
+        .Where(f => f is not null && (imageExts.Contains(System.IO.Path.GetExtension(f).ToLowerInvariant()) || f.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase)))
+        .GroupBy(f => System.IO.Path.GetFileNameWithoutExtension(f!), StringComparer.OrdinalIgnoreCase)
+        .Select(g =>
+        {
+            var pdf = g.FirstOrDefault(f => f!.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase));
+            var image = g.FirstOrDefault(f => imageExts.Contains(System.IO.Path.GetExtension(f!).ToLowerInvariant()));
+            var known = details.TryGetValue(g.Key, out var d);
+            var caption = known ? d.Title : Caption(g.Key);
+            if (string.IsNullOrEmpty(caption)) { caption = "Certificate"; }
+            return (Caption: caption,
+                    Subtitle: known ? d.Subtitle : null,
+                    Logo: known ? "/img/certificate-marks/" + d.Logo : null,
+                    Image: image is null ? null : "/img/certificates/" + image,
+                    Pdf: pdf is null ? null : "/img/certificates/" + pdf);
+        })
+        .ToList();
+}
+
+@functions {
+    // The inside of a certificate card: a round badge, the name, a line on
+    // what it is and the call to action.
+    void CardBody(string title, string? subtitle, string? logo, string action)
+    {
+        <span class="ei-ct-badge" aria-hidden="true">
+            @if (logo is not null)
+            {
+                <img src="@Url.Content("~" + logo)" alt="" loading="lazy" decoding="async" />
+            }
+            else
+            {
+                <svg><use href="#i-award" /></svg>
+            }
+        </span>
+        <span class="ei-ct-name">@title</span>
+        @if (subtitle is not null) { <span class="ei-ct-sub">@subtitle</span> }
+        <span class="ei-ct-action">@action <span aria-hidden="true">&rarr;</span></span>
+    }
+}
+
+@section Head {
+    <link rel="stylesheet" href="~/css/certificates-page.css" asp-append-version="true" />
+}
+
+@* =============================== Header =============================== *@
+<section class="ei-ct-head" aria-labelledby="ei-ct-title">
+    <div class="ei-shell ei-ct-head-inner">
+        <div>
+            <ol class="ei-ct-crumbs">
+                <li><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li><a asp-controller="About" asp-action="Index">About Us</a></li>
+                <li aria-current="page">Certificates</li>
+            </ol>
+            <p class="ei-eyebrow">Quality you can verify</p>
+            <h1 class="ei-ct-title" id="ei-ct-title">Certificates <span>&amp; awards</span></h1>
+            <p class="ei-ct-lede">
+                The registrations and recognitions behind @CompanyProfile.Name. Need a copy for a
+                tender or vendor registration? Ask and we will send it across.
+            </p>
+        </div>
+
+        <span class="ei-ct-seal" aria-hidden="true">
+            <svg><use href="#i-award" /></svg>
+        </span>
+    </div>
+</section>
+
+@* =============================== Gallery ============================== *@
+<section class="ei-band ei-band--shell ei-ct-wall" aria-label="Certificates">
+    <div class="ei-shell">
+        @if (certificates.Count > 0)
+        {
+            <ul class="ei-ct-grid">
+                @{ var i = 0; }
+                @foreach (var cert in certificates)
+                {
+                    <li class="ei-reveal" style="--d:@(Math.Min(i, 8) * 70)ms">
+                        @if (cert.Image is not null && cert.Pdf is null)
+                        {
+                            <button class="ei-ct-card" type="button" data-ct-open
+                                    data-ct-src="@Url.Content("~" + cert.Image)" data-ct-name="@cert.Caption">
+                                @{ CardBody(cert.Caption, cert.Subtitle, cert.Logo, "Click to view"); }
+                            </button>
+                        }
+                        else
+                        {
+                            <a class="ei-ct-card" href="@Url.Content("~" + cert.Pdf)" target="_blank" rel="noopener">
+                                @{ CardBody(cert.Caption, cert.Subtitle, cert.Logo, "Open PDF"); }
+                            </a>
+                        }
+                    </li>
+                    i++;
+                }
+            </ul>
+        }
+        else
+        {
+            <div class="ei-ct-empty ei-reveal">
+                <span class="ei-ct-empty-icon" aria-hidden="true"><svg><use href="#i-award" /></svg></span>
+                <h2>Certificates are being added</h2>
+                <p>
+                    Scans of our certificates and awards will appear here shortly. In the meantime,
+                    the originals are held at the works and we are happy to send you a copy.
+                </p>
+            </div>
+        }
+    </div>
+</section>
+
+@* ============================ Request a copy ========================== *@
+<section class="ei-band ei-band--tight ei-ct-request" aria-labelledby="ei-ct-request-title">
+    <div class="ei-shell">
+        <div class="ei-ct-request-card ei-reveal">
+            <div>
+                <h2 id="ei-ct-request-title">Need a certified copy?</h2>
+                <p>For a tender, an audit or a vendor registration, call or email and we will send one across.</p>
+            </div>
+            <div class="ei-ct-request-actions">
+                <a class="ei-ct-request-btn" href="tel:@CompanyProfile.PhonePrimaryHref">
+                    <svg aria-hidden="true"><use href="#i-phone" /></svg>
+                    @CompanyProfile.PhonePrimary
+                </a>
+                <a class="ei-ct-request-btn ei-ct-request-btn--ghost" href="mailto:@CompanyProfile.Email?subject=Certificate%20copy%20request">
+                    <svg aria-hidden="true"><use href="#i-mail" /></svg>
+                    Email us
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+@* Viewer. A native <dialog>: Esc closes it and focus returns to the card. *@
+<dialog class="ei-ct-viewer" data-ct-viewer aria-labelledby="ei-ct-viewer-name">
+    <figure>
+        <img data-ct-viewer-img alt="" />
+        <figcaption id="ei-ct-viewer-name" data-ct-viewer-name></figcaption>
+    </figure>
+    <form method="dialog">
+        <button class="ei-ct-viewer-close" type="submit" aria-label="Close certificate">
+            <svg aria-hidden="true"><use href="#i-close" /></svg>
+        </button>
+    </form>
+</dialog>
+
+@section Scripts {
+    <script src="~/js/certificates-page.js" asp-append-version="true" defer></script>
+}

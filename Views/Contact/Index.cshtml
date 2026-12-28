@@ -7,9 +7,11 @@
     ViewData["SeoTitle"] = $"Contact {CompanyProfile.Name} | Leading Provider of {CompanyProfile.ProductCategory} in {CompanyProfile.ShortAddress}";
     ViewData["Description"] = $"Contact {CompanyProfile.Name} — {CompanyProfile.StreetAddress}, {CompanyProfile.City}. Call {CompanyProfile.PhonePrimary} or send an enquiry for export packaging and material handling supply. {CompanyProfile.BusinessHours}.";
 
-    // Keyless Google Maps embed and a directions link, both from CompanyProfile.
-    var mapSrc = $"https://maps.google.com/maps?q={CompanyProfile.Latitude},{CompanyProfile.Longitude}&z=15&output=embed";
-    var directions = $"https://www.google.com/maps/dir/?api=1&destination={CompanyProfile.Latitude},{CompanyProfile.Longitude}";
+    // Keyless Google Maps embed and a directions link, both searching for the
+    // works address (CompanyProfile.MapQuery) rather than town coordinates.
+    var mapQuery = Uri.EscapeDataString(CompanyProfile.MapQuery);
+    var mapSrc = $"https://maps.google.com/maps?q={mapQuery}&z=16&output=embed";
+    var directions = $"https://www.google.com/maps/dir/?api=1&destination={mapQuery}";
 
     var successMessage = TempData["ContactSuccess"] as string;
 }
@@ -33,28 +35,32 @@
             urgent or large.
         </p>
 
-        @* Three quick routes. Each is a real link, so they work on a phone
-           as a one-tap call, a mail draft and a map. *@
+        @* Three quick routes: one-tap calls, mail drafts and the map. *@
         <ul class="ei-ct-quick">
+            @* Phone and email hold two links each, so those cards are not
+               links themselves: every number and address is its own link. *@
             <li>
-                <a class="ei-ct-quick-card" href="tel:@CompanyProfile.PhonePrimaryHref">
+                <div class="ei-ct-quick-card">
                     <span class="ei-ct-quick-icon" aria-hidden="true"><svg><use href="#i-phone" /></svg></span>
                     <span class="ei-ct-quick-text">
                         <small>@CompanyProfile.PhoneLabel</small>
-                        <strong>@CompanyProfile.PhonePrimary</strong>
+                        <strong><a href="tel:@CompanyProfile.PhonePrimaryHref">@CompanyProfile.PhonePrimary</a></strong>
+                        <strong><a href="tel:@CompanyProfile.PhoneSecondaryHref">@CompanyProfile.PhoneSecondary</a></strong>
                     </span>
-                    <svg class="ei-ct-quick-arrow" aria-hidden="true"><use href="#i-arrow-right" /></svg>
-                </a>
+                </div>
             </li>
             <li>
-                <a class="ei-ct-quick-card" href="mailto:@CompanyProfile.Email">
+                <div class="ei-ct-quick-card">
                     <span class="ei-ct-quick-icon" aria-hidden="true"><svg><use href="#i-mail" /></svg></span>
                     <span class="ei-ct-quick-text">
                         <small>Email the sales desk</small>
-                        <strong>@CompanyProfile.Email</strong>
+                        <strong><a href="mailto:@CompanyProfile.Email">@CompanyProfile.Email</a></strong>
+                        @if (!string.IsNullOrEmpty(CompanyProfile.EmailSecondary))
+                        {
+                            <strong><a href="mailto:@CompanyProfile.EmailSecondary">@CompanyProfile.EmailSecondary</a></strong>
+                        }
                     </span>
-                    <svg class="ei-ct-quick-arrow" aria-hidden="true"><use href="#i-arrow-right" /></svg>
-                </a>
+                </div>
             </li>
             <li>
                 <a class="ei-ct-quick-card" href="#find-us">
@@ -183,16 +189,6 @@
                     </div>
                 </li>
                 <li>
-                    <span class="ei-ct-disc" aria-hidden="true"><svg><use href="#i-works" /></svg></span>
-                    <div>
-                        <h3>@CompanyProfile.OfficeLabel</h3>
-                        <p>
-                            @CompanyProfile.OfficeStreetAddress<br />
-                            @CompanyProfile.OfficeCity, @CompanyProfile.OfficeRegion
-                        </p>
-                    </div>
-                </li>
-                <li>
                     <span class="ei-ct-disc" aria-hidden="true"><svg><use href="#i-phone" /></svg></span>
                     <div>
                         <h3>Telephone</h3>
@@ -206,7 +202,13 @@
                     <span class="ei-ct-disc" aria-hidden="true"><svg><use href="#i-mail" /></svg></span>
                     <div>
                         <h3>Email</h3>
-                        <p><a href="mailto:@CompanyProfile.Email">@CompanyProfile.Email</a></p>
+                        <p>
+                            <a href="mailto:@CompanyProfile.Email">@CompanyProfile.Email</a>
+                            @if (!string.IsNullOrEmpty(CompanyProfile.EmailSecondary))
+                            {
+                                <br /><a href="mailto:@CompanyProfile.EmailSecondary">@CompanyProfile.EmailSecondary</a>
+                            }
+                        </p>
                     </div>
                 </li>
                 <li>

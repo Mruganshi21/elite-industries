@@ -267,10 +267,9 @@
 
 .ei-hero-slot-label {
   font-family: var(--ei-mono);
-  font-size: .68rem;
+  font-size: .76rem;
   font-weight: 500;
-  letter-spacing: .14em;
-  text-transform: uppercase;
+  letter-spacing: .02em;
   color: var(--ei-white);
 }
 

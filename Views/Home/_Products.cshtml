@@ -1,7 +1,17 @@
-@model IReadOnlyList<EliteIndustries.Models.Product>
+@model IReadOnlyList<EliteIndustries.Models.HomeTile>
 @using EliteIndustries.Models
 @using EliteIndustries.Services
-@* Homepage products overview band. A curated grid, not the catalogue. *@
+@* Homepage products band. A bento of photo tiles: the first product large,
+   the rest around it. Each tile is the product and its name, nothing more -
+   the detail page is one tap away. The tile is the shared _ProductTile, the
+   same one the Products listing uses; a tile shared by two products is
+   _ProductTileDuo. The tiles and their order are ProductCatalog.HomeTiles. *@
+@{
+    var productCount = Model.Sum(t => t.Products.Length);
+
+    // Cells after the large first tile, a wide tile counting as two.
+    var restCells = Model.Skip(1).Sum(t => t.Wide ? 2 : 1);
+}
 
 <section class="ei-band ei-feat" aria-labelledby="ei-feat-title">
     <div class="ei-shell">
@@ -16,9 +26,9 @@
 
             <div class="ei-feat-head-side">
                 <p class="ei-lede">
-                    @Model.Count of the @ProductCatalog.All.Count lines we manufacture and hold in
-                    @CompanyProfile.City. Each one is specified against the leg it has to survive —
-                    the hold, the stack, and the handling at the far end.
+                    @(productCount == ProductCatalog.All.Count ? $"All {productCount}" : $"{productCount} of the {ProductCatalog.All.Count}")
+                    lines we manufacture and hold in @CompanyProfile.City, specified for the
+                    journey they have to survive.
                 </p>
 
                 <a class="ei-feat-all" asp-controller="Products" asp-action="Index">
@@ -30,15 +40,23 @@
             </div>
         </div>
 
-        @*  A list, because that is what it is: a set of products of equal
-            standing, in a deliberate order. The <li> carries the entrance and
-            the card fills it.  *@
-        <ul class="ei-feat-grid">
+        @* The large first tile takes four cells, a wide tile two, the rest one
+           each. Three to a row, the last tile spans two when the last row would
+           be one short. Two to a row (narrow screens), it spans two only when
+           that closes the row - otherwise it would leave a gap. *@
+        <ul class="ei-bento@((4 + restCells) % 3 == 2 ? " ei-bento--fill-last" : "")@(restCells % 2 == 0 ? " ei-bento--odd" : "")">
             @{ var step = 0; }
-            @foreach (var product in Model)
+            @foreach (var tile in Model)
             {
-                <li class="ei-feat-cell ei-reveal" style="--d:@(step * 70)ms">
-                    <partial name="_ProductCard" model="product" />
+                <li class="ei-bento-cell@(tile.Wide ? " ei-bento-cell--wide" : "") ei-reveal" style="--d:@(step * 70)ms">
+                    @if (tile.Products.Length == 1)
+                    {
+                        <partial name="_ProductTile" model="tile.Products[0]" />
+                    }
+                    else
+                    {
+                        <partial name="_ProductTileDuo" model="tile" />
+                    }
                 </li>
 
                 step++;

@@ -14,10 +14,10 @@ public class HomeController : Controller
         _logger = logger;
     }
 
-    // Six, not eight: the homepage grid is three across, so six fills two
-    // clean rows. Seven products carry IsFeatured and the seventh would sit
-    // alone on a third row.
-    public IActionResult Index() => View(ProductCatalog.Featured(6).ToList());
+    // The homepage bento, tile by tile (ProductCatalog.HomeTiles). It widens
+    // its last tile when a row would otherwise be left short
+    // (Views/Home/_Products.cshtml).
+    public IActionResult Index() => View(ProductCatalog.HomeTiles);
 
     public IActionResult Privacy() => View();
 

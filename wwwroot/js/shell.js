@@ -95,8 +95,16 @@
     return trigger.getAttribute('aria-expanded') === 'true';
   }
 
-  function setPanel(trigger, open) {
+  /* A panel opened by a click is pinned: it stays open when the pointer
+     leaves and only closes on another click (the trigger again, or anywhere
+     outside the header) or Escape. Hover-opened panels are not pinned. */
+  function isPinned(trigger) {
+    return trigger.hasAttribute('data-hd-pinned');
+  }
+
+  function setPanel(trigger, open, pinned) {
     var panel = panelFor(trigger);
+    trigger.toggleAttribute('data-hd-pinned', !!(open && pinned));
     trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
     if (panel) { panel.classList.toggle('is-open', open); }
   }
@@ -110,9 +118,9 @@
     });
   }
 
-  function openPanel(trigger) {
+  function openPanel(trigger, pinned) {
     closeAllPanels(trigger);
-    setPanel(trigger, true);
+    setPanel(trigger, true, pinned);
   }
 
   triggers.forEach(function (trigger) {
@@ -120,18 +128,27 @@
 
     /* A <button> already fires click on Enter and Space, so there is no
        separate key handler here: adding one would double-toggle the panel. */
-    trigger.addEventListener('click', function () {
-      if (isOpen(trigger)) { setPanel(trigger, false); } else { openPanel(trigger); }
+    trigger.addEventListener('click', function (event) {
+      /* A trigger that is a link (About Us, Products) goes to its page on desktop; the
+         dropdown is reached by hover there. In the mobile menu the tap opens
+         the accordion instead, which holds a link to the page. */
+      if (trigger.tagName === 'A' && !mobileQuery.matches) { return; }
+      if (trigger.tagName === 'A') { event.preventDefault(); }
+
+      /* Clicking a panel that hover opened pins it rather than closing it. */
+      if (isOpen(trigger) && isPinned(trigger)) { setPanel(trigger, false); } else { openPanel(trigger, true); }
     });
 
     if (!tab) { return; }
 
     tab.addEventListener('mouseenter', function () {
-      if (pointerQuery.matches && !mobileQuery.matches) { openPanel(trigger); }
+      /* A pinned panel stays put while the pointer wanders over other tabs. */
+      if (triggers.some(isPinned)) { return; }
+      if (pointerQuery.matches && !mobileQuery.matches && !isOpen(trigger)) { openPanel(trigger, false); }
     });
 
     tab.addEventListener('mouseleave', function () {
-      if (pointerQuery.matches && !mobileQuery.matches) { setPanel(trigger, false); }
+      if (pointerQuery.matches && !mobileQuery.matches && !isPinned(trigger)) { setPanel(trigger, false); }
     });
 
     /* Tabbing off the last link in a panel should close it. Checking the
@@ -139,7 +156,10 @@
        elsewhere in the panel does not trip it. */
     tab.addEventListener('focusout', function (event) {
       if (mobileQuery.matches) { return; }
-      if (!event.relatedTarget || !tab.contains(event.relatedTarget)) {
+      /* No related target means focus left the page (another window) or a
+         click landed on nothing focusable; the document click handler
+         covers the latter, and the former should not close a pinned panel. */
+      if (event.relatedTarget && !tab.contains(event.relatedTarget)) {
         setPanel(trigger, false);
       }
     });

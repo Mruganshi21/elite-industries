@@ -9,7 +9,6 @@
 .ei-pcard {
   /* The anchor for the stretched link's ::after. */
   position: relative;
-  counter-increment: ei-pcard;
 
   display: flex;
   flex-direction: column;
@@ -72,29 +71,6 @@
   background: var(--ei-blush);
 }
 
-/* The number tag, top-left of the well. */
-.ei-pcard-thumb::before {
-  content: counter(ei-pcard, decimal-leading-zero);
-  position: absolute;
-  top: .65rem;
-  left: .65rem;
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 2.3rem;
-  padding: .28rem .55rem;
-  border-radius: 999px;
-  background: linear-gradient(135deg,
-      var(--ei-pcard-a, var(--ei-crimson)), var(--ei-pcard-b, var(--ei-red)));
-  box-shadow: 0 6px 14px -6px var(--ei-pcard-a, var(--ei-crimson));
-  font-family: var(--ei-mono);
-  font-size: .72rem;
-  font-weight: 500;
-  letter-spacing: .06em;
-  color: var(--ei-white);
-}
-
 .ei-pcard-img {
   display: block;
   width: 100%;
@@ -129,10 +105,9 @@
   border-radius: 999px;
   background: var(--ei-blush);
   font-family: var(--ei-mono);
-  font-size: .64rem;
+  font-size: .72rem;
   font-weight: 500;
-  letter-spacing: .12em;
-  text-transform: uppercase;
+  letter-spacing: .02em;
   line-height: 1.4;
   color: var(--ei-pcard-a, var(--ei-crimson));
 }

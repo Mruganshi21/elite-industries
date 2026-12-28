@@ -1,0 +1,28 @@
+@model EliteIndustries.Models.HomeTile
+@inject Microsoft.AspNetCore.Mvc.ViewFeatures.IFileVersionProvider FileVersions
+@* A homepage tile shared by two products (Security Seal & Cable Ties): the
+   same size and look as _ProductTile, with one merged photo, the products
+   side by side. Each half of the tile links to its own product's page, so
+   the left half of the photo opens the left product. *@
+<div class="ei-tile ei-tile--duo">
+
+    <span class="ei-tile-media" aria-hidden="true">
+        <img class="ei-tile-img" src="@FileVersions.AddFileVersionToPath(Context.Request.PathBase, Url.Content("~" + Model.ImagePath))"
+             width="800" height="600" loading="lazy" decoding="async" alt="" />
+    </span>
+
+    <div class="ei-tile-foot">
+        <h3 class="ei-tile-name">@Model.Name</h3>
+        <span class="ei-tile-go" aria-hidden="true">
+            <svg focusable="false"><use href="#i-arrow-right" /></svg>
+        </span>
+    </div>
+
+    <span class="ei-tile-halves" style="--n:@Model.Products.Length">
+        @foreach (var product in Model.Products)
+        {
+            <a class="ei-tile-half" asp-controller="Products" asp-action="Detail" asp-route-slug="@product.Slug"
+               aria-label="@product.Name" title="@product.Name"></a>
+        }
+    </span>
+</div>

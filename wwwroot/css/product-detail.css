@@ -40,9 +40,8 @@
 }
 .ei-pd-facts small {
   font-family: var(--ei-mono);
-  font-size: .64rem;
-  letter-spacing: .14em;
-  text-transform: uppercase;
+  font-size: .72rem;
+  letter-spacing: .02em;
   color: var(--ei-amber);
 }
 .ei-pd-facts strong {
@@ -99,51 +98,100 @@
   padding: 1.5rem;
 }
 
-/* A warm glow and a rotated gradient block behind the card. */
-.ei-pd-visual::before {
-  content: "";
-  position: absolute;
-  inset: 8% 4% 0 14%;
-  border-radius: 28px;
-  background: linear-gradient(135deg, var(--ei-red), var(--ei-orange) 60%, var(--ei-amber));
-  transform: rotate(6deg);
-  opacity: .9;
-}
+/* Two cards stacked like a hand of cards: the white one in front shows the
+   photo, the orange one tilted behind it already holds the next photo under
+   its orange face.
 
-.ei-pd-visual-card {
+   Change of image (product-detail.js adds .is-swap to both for .45s): the
+   back card slides out to the right and comes up over the top, its orange
+   face fading to reveal the photo, while the front card sinks back behind
+   it and turns orange. Then the classes swap and the next change runs the
+   same way again. */
+.ei-pd-deck {
+  display: grid;
+}
+.ei-pd-deck[data-ei-deck-live] { cursor: pointer; }
+
+.ei-pd-card {
+  grid-area: 1 / 1;
   position: relative;
   padding: .75rem;
   border-radius: 22px;
   background: var(--ei-white);
-  box-shadow: 0 40px 70px -30px rgba(0, 0, 0, .75);
-  transform: rotate(-2deg);
   transition: transform .6s var(--ei-ease-rise);
 }
-.ei-pd-visual:hover .ei-pd-visual-card { transform: rotate(0deg) translateY(-6px); }
-
-.ei-pd-visual-card img {
+.ei-pd-card img {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
   border-radius: 15px;
 }
-
-.ei-pd-visual-num {
+/* The orange face, shown while the card is at the back. */
+.ei-pd-card::after {
+  content: "";
   position: absolute;
-  top: 1.4rem;
-  left: 1.4rem;
-  padding: .35rem .7rem;
-  border-radius: 999px;
-  background: linear-gradient(135deg, var(--ei-crimson), var(--ei-red));
-  font-family: var(--ei-mono);
-  font-size: .75rem;
-  letter-spacing: .08em;
-  color: var(--ei-white);
-  box-shadow: 0 8px 16px -8px var(--ei-crimson);
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, var(--ei-red), var(--ei-orange) 60%, var(--ei-amber));
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ei-pd-card.is-front {
+  z-index: 2;
+  box-shadow: 0 40px 70px -30px rgba(0, 0, 0, .75);
+  transform: rotate(-2deg);
+}
+.ei-pd-visual:hover .ei-pd-card.is-front { transform: rotate(0deg) translateY(-6px); }
+
+.ei-pd-card.is-back {
+  z-index: 1;
+  transform: translate(6%, 5%) rotate(6deg) scale(.96);
+}
+.ei-pd-card.is-back::after { opacity: .95; }
+
+.ei-pd-card.is-back.is-swap        { animation: ei-pd-rise .45s cubic-bezier(.45, 0, .55, 1) both; }
+.ei-pd-card.is-back.is-swap::after { animation: ei-pd-unveil .45s linear both; }
+.ei-pd-card.is-front.is-swap        { animation: ei-pd-fall .45s cubic-bezier(.45, 0, .55, 1) both; }
+.ei-pd-card.is-front.is-swap::after { animation: ei-pd-veil .45s linear both; }
+
+/* The cards change order at the halfway point, under a light orange tint
+   (40%) on both that softens the switch. The tint only lasts the middle
+   fifth of the swap; either side of it the photos are clear. */
+@keyframes ei-pd-rise {
+  0%   { z-index: 1; transform: translate(6%, 5%) rotate(6deg) scale(.96); }
+  49%  { z-index: 1; }
+  50%  { transform: translate(9%, 1%) rotate(3deg) scale(.98); }
+  51%  { z-index: 3; }
+  100% { z-index: 3; transform: rotate(-2deg); }
+}
+@keyframes ei-pd-fall {
+  0%   { z-index: 2; }
+  50%  { transform: translate(1%, 3%) rotate(1deg) scale(.97); }
+  100% { z-index: 2; transform: translate(6%, 5%) rotate(6deg) scale(.96); }
+}
+@keyframes ei-pd-unveil {
+  0%        { opacity: .95; }
+  50%       { opacity: .4; }
+  60%, 100% { opacity: 0; }
+}
+@keyframes ei-pd-veil {
+  0%, 40%   { opacity: 0; }
+  50%       { opacity: .4; }
+  100%      { opacity: .95; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ei-pd-card { transition: none; }
+  .ei-pd-card.is-swap,
+  .ei-pd-card.is-swap::after { animation: none; }
 }
 
 .ei-pd-visual-cat {
   position: absolute;
+  z-index: 50;
   right: -.25rem;
   bottom: 2.25rem;
   display: inline-flex;
@@ -214,14 +262,336 @@
 .ei-pd-usecase small {
   display: block;
   font-family: var(--ei-mono);
-  font-size: .68rem;
-  letter-spacing: .14em;
-  text-transform: uppercase;
+  font-size: .76rem;
+  letter-spacing: .02em;
   color: var(--ei-crimson);
 }
 .ei-pd-usecase strong { font-size: 1.02rem; color: var(--ei-graphite); }
 
-/* ---- Specification card --------------------------------------------------- */
+/* Features lists, set like the paragraphs above. */
+.ei-pd-list {
+  margin: 0 0 1.1rem;
+  padding-left: 1.2rem;
+  line-height: 1.75;
+  color: var(--ei-steel);
+}
+.ei-pd-list li + li { margin-top: .2rem; }
+.ei-pd-list li::marker { color: var(--ei-red); }
+.ei-pd-copy h3.ei-eyebrow,
+.ei-pd-copy h4.ei-eyebrow { margin: 1.5rem 0 .75rem; }
+
+/* A long features list in two columns. */
+.ei-pd-list--cols {
+  columns: 2;
+  column-gap: clamp(1.5rem, 3vw, 2.75rem);
+}
+.ei-pd-list--cols li {
+  break-inside: avoid;
+  margin-top: 0;
+  padding-bottom: .2rem;
+}
+
+/* "Clips & Strapping Tools Are Available" and the like. */
+.ei-pd-copy .ei-pd-note {
+  font-weight: 600;
+  color: var(--ei-graphite);
+}
+
+/* No types: the copy takes the full width, paragraphs kept to a readable
+   measure while the features list spreads across it. */
+.ei-pd-overview-grid--solo { grid-template-columns: minmax(0, 1fr); }
+.ei-pd-overview-grid--solo .ei-pd-copy p { max-width: 75ch; }
+.ei-pd-overview-grid--solo .ei-pd-usecase { display: inline-flex; }
+
+/* ==========================================================================
+   Sub-product categories: heading on the left, an index of rows on the
+   right, each row opening that category's own page. Rows rather than cards,
+   because most categories have a name and no sentence to show, and an empty
+   card reads as missing content where a short row reads as a list entry.
+   ========================================================================== */
+
+/* The types column beside the copy, pinned while the copy scrolls. */
+.ei-pd-types-side {
+  position: sticky;
+  top: calc(var(--ei-header-h) - var(--ei-hd-cut) + var(--ei-hd-rule) + 1.5rem);
+}
+.ei-pd-types-side h2 {
+  margin: 0 0 .4rem;
+  font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+  line-height: 1.2;
+  letter-spacing: -.02em;
+}
+.ei-pd-types-side > p {
+  margin: 0 0 1.1rem;
+  font-size: .95rem;
+  line-height: 1.6;
+  color: var(--ei-steel);
+}
+
+.ei-pd-types-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--ei-white);
+  border: 1px solid var(--ei-line);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px -20px rgba(22, 25, 29, .3);
+  overflow: hidden;
+}
+.ei-pd-types-list > li + li { border-top: 1px solid var(--ei-line); }
+
+.ei-pd-type {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(1.1rem, 2vw, 1.6rem);
+  min-height: clamp(7rem, 10vw, 8.5rem);
+  padding: clamp(1.4rem, 2.6vw, 2rem) clamp(1.15rem, 2.4vw, 1.9rem);
+  color: var(--ei-graphite);
+  text-decoration: none;
+  transition: background var(--ei-dur-ui) var(--ei-ease-ui);
+}
+
+/* The brand bar down the left edge, grown on hover or focus. */
+.ei-pd-type::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--ei-crimson), var(--ei-red));
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform .35s var(--ei-ease-rise);
+}
+
+/* The brochure's photo of the type, a small square on white. */
+.ei-pd-type-photo {
+  flex: none;
+  width: clamp(72px, 8vw, 100px);
+  height: clamp(72px, 8vw, 100px);
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--ei-line);
+  background: var(--ei-white);
+  transition: transform .35s var(--ei-ease-rise);
+}
+.ei-pd-type:hover .ei-pd-type-photo,
+.ei-pd-type:focus-visible .ei-pd-type-photo { transform: scale(1.04); }
+
+.ei-pd-type-text {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.ei-pd-type-text strong {
+  font-family: var(--ei-display);
+  font-size: clamp(1.05rem, 1.6vw, 1.22rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -.01em;
+  transition: color var(--ei-dur-ui) var(--ei-ease-ui);
+}
+/* The category's first sentence. Long ones are cut at two lines; the
+   category's own page carries the full text. */
+.ei-pd-type-excerpt {
+  font-size: .94rem;
+  line-height: 1.55;
+  color: var(--ei-steel);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+.ei-pd-type-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--ei-blush);
+  color: var(--ei-crimson);
+  transition:
+    background var(--ei-dur-ui) var(--ei-ease-ui),
+    color var(--ei-dur-ui) var(--ei-ease-ui),
+    transform .35s var(--ei-ease-rise);
+}
+.ei-pd-type-arrow svg { width: 16px; height: 16px; }
+
+.ei-pd-type:hover,
+.ei-pd-type:focus-visible { background: #FFF8F7; }
+.ei-pd-type:hover::before,
+.ei-pd-type:focus-visible::before { transform: scaleY(1); }
+.ei-pd-type:hover strong,
+.ei-pd-type:focus-visible strong { color: var(--ei-crimson); }
+.ei-pd-type:hover .ei-pd-type-arrow,
+.ei-pd-type:focus-visible .ei-pd-type-arrow {
+  background: linear-gradient(135deg, var(--ei-crimson), var(--ei-red));
+  color: var(--ei-white);
+  transform: translateX(4px);
+}
+.ei-pd-type:focus-visible { outline-offset: -3px; }
+
+/* A type with no page of its own: a plain row, its photo shown larger
+   since the photo is what tells the types apart. */
+.ei-pd-type.is-static { min-height: 0; }
+.ei-pd-type.is-static::before { content: none; }
+.ei-pd-type.is-static .ei-pd-type-photo {
+  width: clamp(88px, 10vw, 120px);
+  height: clamp(88px, 10vw, 120px);
+  object-fit: contain;
+}
+
+@media (max-width: 860px) {
+  .ei-pd-types-side { position: static; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ei-pd-type:hover .ei-pd-type-arrow,
+  .ei-pd-type:focus-visible .ei-pd-type-arrow,
+  .ei-pd-type:hover .ei-pd-type-photo,
+  .ei-pd-type:focus-visible .ei-pd-type-photo { transform: none; }
+}
+
+/* ---- Tools used --------------------------------------------------------------
+   Full width under the overview, a card per tool sharing the row equally. The
+   head is the specification table's dark bar. */
+
+.ei-pd-tools {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+.ei-pd-tools-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
+  gap: .75rem;
+  margin: 0;
+  padding: clamp(.75rem, 1.6vw, 1.25rem);
+  list-style: none;
+  border: 1px solid var(--ei-line);
+  border-top: 0;
+  border-radius: 0 0 20px 20px;
+  background: var(--ei-white);
+}
+.ei-pd-tool {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .75rem;
+  padding: clamp(.75rem, 1.6vw, 1.25rem);
+  border: 1px solid var(--ei-line);
+  border-radius: 16px;
+  background: var(--ei-white);
+}
+.ei-pd-tool img {
+  width: 100%;
+  max-width: 130px;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+.ei-pd-tool strong {
+  font-family: var(--ei-display);
+  font-size: .92rem;
+  color: var(--ei-ink);
+}
+
+/* Full width, ending level with the types column, but kept low: a slim
+   heading and small photos. */
+.ei-pd-tools .ei-pd-table-head { padding: .7rem 1.1rem; }
+.ei-pd-tools .ei-pd-table-head h2 { font-size: .98rem; }
+
+/* ---- Specification table ---------------------------------------------------
+   Full width under the overview, as the brochure prints it. */
+
+.ei-pd-table-wrap {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+.ei-pd-table-head {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: 1.1rem 1.4rem;
+  border-radius: 20px 20px 0 0;
+  background: var(--ei-ink);
+  color: var(--ei-white);
+  border-bottom: 4px solid transparent;
+  border-image: linear-gradient(90deg, var(--ei-red), var(--ei-orange), var(--ei-amber)) 1;
+}
+.ei-pd-table-head svg { width: 20px; height: 20px; color: var(--ei-amber); }
+.ei-pd-table-head h2 { margin: 0; font-size: 1.1rem; color: var(--ei-white); }
+
+.ei-pd-table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--ei-line);
+  border-top: 0;
+  background: var(--ei-white);
+}
+.ei-pd-table {
+  width: 100%;
+  min-width: 34rem;
+  border-collapse: collapse;
+  font-size: .98rem;
+}
+.ei-pd-table th,
+.ei-pd-table td {
+  padding: .9rem 1.4rem;
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.5;
+}
+.ei-pd-table thead th {
+  font-family: var(--ei-mono);
+  font-size: .82rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+  color: var(--ei-crimson);
+  background: var(--ei-blush);
+  border-bottom: 1px solid var(--ei-line);
+}
+.ei-pd-table tbody tr + tr { border-top: 1px dashed var(--ei-line); }
+.ei-pd-table tbody tr:nth-child(even) { background: var(--ei-shell); }
+.ei-pd-table tbody tr:hover { background: var(--ei-blush); }
+.ei-pd-table tbody th {
+  font-weight: 700;
+  color: var(--ei-graphite);
+  white-space: nowrap;
+}
+.ei-pd-table td { color: var(--ei-steel); font-weight: 500; }
+
+/* A dimension drawing in the table's place, with no heading bar. */
+.ei-pd-spec-drawing {
+  padding: clamp(1rem, 3vw, 2.5rem);
+  border: 1px solid var(--ei-line);
+  border-radius: 20px;
+  background: var(--ei-white);
+}
+.ei-pd-spec-drawing img {
+  display: block;
+  width: 100%;
+  max-width: 960px;
+  height: auto;
+  margin-inline: auto;
+}
+
+/* Label / value pairs: the label column kept narrow. */
+.ei-pd-table--pairs { min-width: 0; }
+.ei-pd-table--pairs tbody th { width: 14rem; }
+
+.ei-pd-table-wrap .ei-pd-specs-foot {
+  margin: 0;
+  border: 1px solid var(--ei-line);
+  border-top: 0;
+  border-radius: 0 0 20px 20px;
+}
+
+/* ---- Specification card (a type's own page) -------------------------------- */
 
 .ei-pd-specs {
   position: sticky;
@@ -261,9 +631,8 @@
   align-items: center;
   gap: .5rem;
   font-family: var(--ei-mono);
-  font-size: .72rem;
-  letter-spacing: .1em;
-  text-transform: uppercase;
+  font-size: .80rem;
+  letter-spacing: .02em;
   color: var(--ei-steel);
 }
 .ei-pd-specs-list dt::before {
@@ -296,162 +665,6 @@
 
 
 /* ==========================================================================
-   Applications
-   ========================================================================== */
-
-.ei-pd-apps-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(1rem, 2vw, 1.4rem);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: ei-pd-app;
-}
-
-.ei-pd-app {
-  --pd-a: var(--ei-crimson);
-  --pd-b: var(--ei-red);
-  position: relative;
-  overflow: hidden;
-  padding: 1.4rem 1.3rem 1.5rem;
-  border: 1px solid var(--ei-line);
-  border-radius: 18px;
-  background: var(--ei-white);
-  box-shadow: 0 10px 30px -22px rgba(22, 25, 29, .35);
-  counter-increment: ei-pd-app;
-}
-.ei-pd-app:nth-child(4n + 2) { --pd-a: var(--ei-ember);   --pd-b: var(--ei-orange); }
-.ei-pd-app:nth-child(4n + 3) { --pd-a: var(--ei-ember);   --pd-b: var(--ei-amber); }
-.ei-pd-app:nth-child(4n + 4) { --pd-a: var(--ei-crimson); --pd-b: var(--ei-ember); }
-
-.ei-pd-app::before {
-  content: counter(ei-pd-app, decimal-leading-zero);
-  position: absolute;
-  top: .8rem;
-  right: 1rem;
-  font-family: var(--ei-display);
-  font-size: 2.4rem;
-  font-weight: 800;
-  line-height: 1;
-  color: var(--ei-blush);
-}
-.ei-pd-app::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 4px;
-  background: linear-gradient(90deg, var(--pd-a), var(--pd-b));
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform .45s var(--ei-ease-rise);
-}
-.ei-pd-app:hover::after { transform: scaleX(1); }
-.ei-pd-app.ei-reveal.is-in:hover {
-  transform: translateY(-5px);
-  transition: transform .35s var(--ei-ease-rise);
-}
-
-.ei-pd-app-icon {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, var(--pd-a), var(--pd-b));
-  color: var(--ei-white);
-  box-shadow: 0 10px 20px -12px var(--pd-b);
-}
-.ei-pd-app-icon svg { width: 22px; height: 22px; }
-
-.ei-pd-app h3 {
-  position: relative;
-  margin: 1rem 0 0;
-  font-size: 1.02rem;
-  line-height: 1.35;
-}
-
-
-/* ==========================================================================
-   Industries
-   ========================================================================== */
-
-.ei-pd-industries {
-  display: grid;
-  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
-  gap: clamp(1.5rem, 4vw, 3.5rem);
-  align-items: center;
-  padding: clamp(1.5rem, 3.5vw, 2.5rem);
-  border-radius: 22px;
-  background:
-    radial-gradient(60% 80% at 100% 0%, rgba(242, 107, 29, .22), transparent 70%),
-    var(--ei-ink);
-  color: rgba(255, 255, 255, .78);
-  margin-top: clamp(2rem, 4vw, 3rem);
-  --ei-focus: var(--ei-red-lift);
-}
-.ei-pd-industries h2 {
-  margin: 0 0 .5rem;
-  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
-  color: var(--ei-white);
-}
-.ei-pd-industries p { margin: 0; line-height: 1.6; }
-.ei-pd-industries-eyebrow {
-  margin: 0 0 .7rem !important;
-  font-family: var(--ei-mono);
-  font-size: .72rem;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  color: var(--ei-amber);
-}
-
-.ei-pd-ind-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .55rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.ei-pd-ind {
-  display: inline-flex;
-  align-items: center;
-  gap: .5rem;
-  padding: .6rem 1rem;
-  border: 1px solid var(--ei-ink-line);
-  border-radius: 999px;
-  background: var(--ei-ink-2);
-  font-size: .9rem;
-  font-weight: 600;
-  color: var(--ei-white);
-  transition:
-    background var(--ei-dur-ui) var(--ei-ease-ui),
-    border-color var(--ei-dur-ui) var(--ei-ease-ui),
-    transform var(--ei-dur-ui) var(--ei-ease-ui);
-}
-.ei-pd-ind::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--ei-red-lift);
-}
-.ei-pd-ind-list > li:nth-child(3n + 2) .ei-pd-ind::before { background: var(--ei-orange); }
-.ei-pd-ind-list > li:nth-child(3n + 3) .ei-pd-ind::before { background: var(--ei-amber); }
-.ei-pd-industries .ei-pd-ind:hover {
-  border-color: transparent;
-  background: linear-gradient(115deg, var(--ei-crimson), var(--ei-red) 55%, var(--ei-ember));
-  color: var(--ei-white);
-  transform: translateY(-2px);
-}
-.ei-pd-ind:hover::before { background: var(--ei-white); }
-
-
-/* ==========================================================================
    Previous / next
    ========================================================================== */
 
@@ -459,7 +672,6 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
-  margin-top: clamp(2rem, 4vw, 3rem);
 }
 
 .ei-pd-pager a {
@@ -494,9 +706,8 @@
 .ei-pd-pager small {
   display: block;
   font-family: var(--ei-mono);
-  font-size: .68rem;
-  letter-spacing: .14em;
-  text-transform: uppercase;
+  font-size: .76rem;
+  letter-spacing: .02em;
   color: var(--ei-crimson);
 }
 .ei-pd-pager strong { font-family: var(--ei-display); font-size: 1rem; }
@@ -521,49 +732,27 @@
 }
 
 
-/* ==========================================================================
-   Related products grid
-   ========================================================================== */
-
-.ei-pd-related-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1rem 2rem;
-  margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+/* Desktop: the hero plus the masthead above it fit in one screen. Padding
+   follows the viewport height, and the photo card is capped so its height
+   never exceeds the space left. */
+@media (min-width: 1000px) {
+  .ei-pd-hero {
+    --ei-pd-room: calc(100svh - var(--ei-hd-top-h) - var(--ei-header-h) - var(--ei-hd-rule));
+    padding-block: clamp(1.5rem, 6vh, 5.5rem) clamp(1.5rem, 5vh, 4.5rem);
+  }
+  .ei-pd-visual {
+    justify-self: center;
+    width: min(100%, calc((var(--ei-pd-room) - clamp(1.5rem, 6vh, 5.5rem) - clamp(1.5rem, 5vh, 4.5rem) - 4.5rem) * 4 / 3 + 4.5rem));
+  }
 }
-.ei-pd-related-head h2 { margin: 0; }
-.ei-pd-related-head p { margin: .5rem 0 0; max-width: 34rem; color: var(--ei-steel); }
 
-.ei-pd-related-all {
-  display: inline-flex;
-  align-items: center;
-  gap: .5rem;
-  padding: .6rem 1.1rem;
-  border: 1.5px solid var(--ei-red);
-  border-radius: 999px;
-  font-family: var(--ei-display);
-  font-weight: 700;
-  color: var(--ei-crimson);
-  transition: background var(--ei-dur-ui) var(--ei-ease-ui);
+@media (min-width: 1000px) and (max-height: 820px) {
+  .ei-pd-hero .ei-pl-crumbs { margin-bottom: 1rem; }
+  .ei-pd-hero .ei-pl-hero-eyebrow { margin-bottom: .75rem; }
+  .ei-pd-hero .ei-pl-hero-title { margin-bottom: .75rem; font-size: clamp(2rem, 6.5vh, 3.5rem); }
+  .ei-pd-hero-lede { margin-bottom: 1.25rem; font-size: 1rem; }
+  .ei-pd-facts { margin-bottom: 1.25rem; }
 }
-.ei-pd-related-all svg { width: 16px; height: 16px; transition: transform var(--ei-dur-ui) var(--ei-ease-ui); }
-.ei-pd-related-all:hover { background: var(--ei-blush); color: var(--ei-crimson); }
-.ei-pd-related-all:hover svg { transform: translateX(3px); }
-
-.ei-pd-related-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1.1rem, 2.2vw, 1.6rem);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: ei-pcard;
-}
-.ei-pd-related-grid > li { display: flex; }
-.ei-pd-related-grid > li:nth-child(3n + 2) { --ei-pcard-a: var(--ei-ember); --ei-pcard-b: var(--ei-orange); }
-.ei-pd-related-grid > li:nth-child(3n + 3) { --ei-pcard-a: var(--ei-ember); --ei-pcard-b: var(--ei-amber); }
 
 
 /* ==========================================================================
@@ -572,13 +761,10 @@
 
 @media (max-width: 999.98px) {
   .ei-pd-hero-inner,
-  .ei-pd-overview-grid,
-  .ei-pd-industries { grid-template-columns: minmax(0, 1fr); }
+  .ei-pd-overview-grid { grid-template-columns: minmax(0, 1fr); }
 
   .ei-pd-visual { max-width: 520px; width: 100%; margin-inline: auto; }
   .ei-pd-specs { position: static; }
-  .ei-pd-apps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ei-pd-related-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 599.98px) {
@@ -586,8 +772,10 @@
   .ei-pd-visual-cat { right: .5rem; bottom: 1.5rem; }
   .ei-pd-actions .ei-pd-btn { flex: 1 1 100%; justify-content: center; }
   .ei-pd-specs-list > div { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
-  .ei-pd-apps-grid,
-  .ei-pd-pager,
-  .ei-pd-related-grid { grid-template-columns: minmax(0, 1fr); }
+  .ei-pd-list--cols { columns: 1; }
+  .ei-pd-table th,
+  .ei-pd-table td { padding: .8rem 1rem; }
+  .ei-pd-table--pairs tbody th { width: auto; white-space: normal; }
+  .ei-pd-pager { grid-template-columns: minmax(0, 1fr); }
   .ei-pd-pager-next { justify-content: space-between; }
 }

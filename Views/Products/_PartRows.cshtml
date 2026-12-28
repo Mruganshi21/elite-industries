@@ -1,0 +1,46 @@
+@model EliteIndustries.Models.Product
+@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment Env
+@inject Microsoft.AspNetCore.Mvc.ViewFeatures.IFileVersionProvider FileVersions
+@* The product's types, one row each with the brochure's photo. A type with
+   text of its own opens its own page (Part.cshtml); one that is only a name
+   and a photo is a plain row. A row without a photo on disk simply has none. *@
+<ul class="ei-pd-types-list">
+    @foreach (var part in Model.Parts)
+    {
+        var hasPhoto = Env.WebRootFileProvider.GetFileInfo(part.ImagePath).Exists;
+        <li>
+            @if (part.HasPage)
+            {
+                <a class="ei-pd-type" asp-controller="Products" asp-action="Part"
+                   asp-route-slug="@Model.Slug" asp-route-partSlug="@part.Slug">
+                    @if (hasPhoto)
+                    {
+                        <img class="ei-pd-type-photo" src="@FileVersions.AddFileVersionToPath(Context.Request.PathBase, Url.Content("~" + part.ImagePath))"
+                             width="400" height="400" alt="" loading="lazy" />
+                    }
+                    <span class="ei-pd-type-text">
+                        <strong>@part.Name</strong>
+                        @if (part.Excerpt.Length > 0)
+                        {
+                            <span class="ei-pd-type-excerpt">@part.Excerpt</span>
+                        }
+                    </span>
+                    <span class="ei-pd-type-arrow" aria-hidden="true"><svg focusable="false"><use href="#i-arrow-right" /></svg></span>
+                </a>
+            }
+            else
+            {
+                <div class="ei-pd-type is-static">
+                    @if (hasPhoto)
+                    {
+                        <img class="ei-pd-type-photo" src="@FileVersions.AddFileVersionToPath(Context.Request.PathBase, Url.Content("~" + part.ImagePath))"
+                             width="400" height="400" alt="@part.Name" loading="lazy" />
+                    }
+                    <span class="ei-pd-type-text">
+                        <strong>@part.Name</strong>
+                    </span>
+                </div>
+            }
+        </li>
+    }
+</ul>

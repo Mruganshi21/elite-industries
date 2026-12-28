@@ -1,5 +1,6 @@
 @using EliteIndustries.Services
 @model EliteIndustries.Models.Product
+@inject Microsoft.AspNetCore.Mvc.ViewFeatures.IFileVersionProvider FileVersions
 @* Product detail page. *@
 @{
     ViewData["Title"] = Model.Name;
@@ -12,25 +13,28 @@
     var prev = all[(index - 1 + all.Count) % all.Count];
     var next = all[(index + 1) % all.Count];
 
-    // Same category first, then the rest of the catalogue in order.
-    var related = all
-        .Where(p => p.Slug != Model.Slug)
-        .OrderBy(p => p.Category == Model.Category ? 0 : 1)
-        .Take(3)
-        .ToList();
+    // Slider images. Until real photos are set on Product.Gallery, show the
+    // product's own image followed by the next two products' images as placeholders.
+    var gallery = Model.Gallery.Length > 0
+        ? Model.Gallery
+        : new[] { Model.ImagePath, next.ImagePath, all[(index + 2) % all.Count].ImagePath };
 
-    var industries = IndustryCatalog.All
-        .Where(i => i.ProductSlugs.Contains(Model.Slug))
-        .ToList();
+    // Laid out like the Dunnage Air Bags page: the copy on the left, the
+    // product's types in a column beside it. A product without types gives
+    // its copy the full width. The specification table runs full width
+    // underneath both.
+    var hasParts = Model.Parts.Length > 0;
+    var hasTable = Model.SpecColumns.Length > 0 && Model.SpecRows.Length > 0;
+    var hasSpecs = hasTable || Model.Specifications.Length > 0;
 
-    var appIcons = new[] { "i-container", "i-pallet", "i-crate", "i-truck" };
+    // A long features list is set in two columns.
+    var featureCols = Model.Features.Length > 4;
 
     // JSON-safe (and correctly escaped) string literal, quotes included.
     string JsonString(string value) => System.Text.Json.JsonSerializer.Serialize(value);
 }
 
 @section Head {
-    <link rel="stylesheet" href="~/css/product-card.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/products-page.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/product-detail.css" asp-append-version="true" />
 
@@ -55,7 +59,7 @@
 }
 
 @* ================================ Hero ================================ *@
-<section class="ei-pl-hero" aria-labelledby="ei-pd-title">
+<section class="ei-pl-hero ei-pd-hero" aria-labelledby="ei-pd-title">
     <div class="ei-shell ei-pd-hero-inner">
 
         <div>
@@ -93,11 +97,20 @@
         </div>
 
         <figure class="ei-pd-visual">
-            <div class="ei-pd-visual-card">
-                <img src="@Url.Content("~" + Model.ImagePath)" width="400" height="300"
-                     alt="@(Model.HasPhoto ? "Photo" : "Illustration") of @Model.Name" fetchpriority="high" />
+            @* Two cards: the white one in front shows the photo, the orange one
+               behind holds the next photo. product-detail.js swaps them. *@
+            <div class="ei-pd-deck" data-ei-deck
+                 data-images="@string.Join("|", gallery.Select(g => FileVersions.AddFileVersionToPath(Context.Request.PathBase, Url.Content("~" + g))))"
+                 data-name="@Model.Name">
+                <div class="ei-pd-card is-front">
+                    <img src="@FileVersions.AddFileVersionToPath(Context.Request.PathBase, Url.Content("~" + gallery[0]))" width="400" height="300"
+                         alt="@Model.Name, image 1 of @gallery.Length" fetchpriority="high" />
+                </div>
+                <div class="ei-pd-card is-back" aria-hidden="true">
+                    <img src="@FileVersions.AddFileVersionToPath(Context.Request.PathBase, Url.Content("~" + gallery[gallery.Length > 1 ? 1 : 0]))" width="400" height="300"
+                         alt="@Model.Name, image @(gallery.Length > 1 ? 2 : 1) of @gallery.Length" loading="lazy" />
+                </div>
             </div>
-            <span class="ei-pd-visual-num" aria-hidden="true">@((index + 1).ToString("00")) / @all.Count.ToString("00")</span>
             <figcaption class="ei-pd-visual-cat">
                 <svg aria-hidden="true"><use href="#i-crate" /></svg>
                 For @Model.UseCase
@@ -106,9 +119,9 @@
     </div>
 </section>
 
-@* ===================== Description + specifications ===================== *@
+@* ================== Overview, types and specifications ================== *@
 <section class="ei-band ei-pd-overview" aria-labelledby="ei-pd-about-title">
-    <div class="ei-shell ei-pd-overview-grid">
+    <div class="ei-shell ei-pd-overview-grid@(hasParts ? "" : " ei-pd-overview-grid--solo")">
 
         <div class="ei-pd-copy ei-reveal ei-reveal--left">
             <p class="ei-eyebrow">Product overview</p>
@@ -117,6 +130,22 @@
             @foreach (var paragraph in Model.Description)
             {
                 <p>@paragraph</p>
+            }
+
+            @if (Model.Features.Length > 0)
+            {
+                <h3 class="ei-eyebrow">@Model.FeaturesTitle</h3>
+                <ul class="ei-pd-list@(featureCols ? " ei-pd-list--cols" : "")">
+                    @foreach (var feature in Model.Features)
+                    {
+                        <li>@feature</li>
+                    }
+                </ul>
+            }
+
+            @foreach (var note in Model.Notes)
+            {
+                <p class="ei-pd-note">@note</p>
             }
 
             <div class="ei-pd-usecase">
@@ -128,113 +157,120 @@
             </div>
         </div>
 
-        @if (Model.Specifications.Length > 0)
+        @if (hasParts)
         {
-            <aside class="ei-pd-specs ei-reveal ei-reveal--right" style="--d:120ms" aria-labelledby="ei-pd-specs-title">
-                <div class="ei-pd-specs-head">
-                    <svg aria-hidden="true"><use href="#i-shield" /></svg>
-                    <h2 id="ei-pd-specs-title">Specifications</h2>
-                </div>
-                <dl class="ei-pd-specs-list">
-                    @foreach (var spec in Model.Specifications)
-                    {
-                        <div>
-                            <dt>@spec.Label</dt>
-                            <dd>@spec.Value</dd>
-                        </div>
-                    }
-                </dl>
-                <p class="ei-pd-specs-foot">
-                    Working to a specification we have not listed?
-                    <a asp-controller="Contact" asp-action="Index">Send us the details</a>
-                    and we will quote against them.
-                </p>
+            <aside class="ei-pd-types-side ei-reveal ei-reveal--right" style="--d:120ms" aria-labelledby="ei-pd-types-title">
+                <h2 id="ei-pd-types-title">Types of @Model.Name</h2>
+                <p>@Model.Parts.Length types available.</p>
+                @await Html.PartialAsync("_PartRows", Model)
             </aside>
         }
     </div>
-</section>
 
-@* ============================ Applications ============================ *@
-@if (Model.Applications.Length > 0)
-{
-    <section class="ei-band ei-band--shell ei-pd-apps" aria-labelledby="ei-pd-apps-title">
-        <div class="ei-shell">
-            <div class="ei-band-head ei-reveal">
-                <p class="ei-eyebrow">Applications</p>
-                <h2 id="ei-pd-apps-title">Where it gets used</h2>
+    @* The tools used with the product, full width under the overview: one
+       card each, the row always spanning the whole width. *@
+    @if (Model.Tools.Length > 0)
+    {
+        <div class="ei-shell ei-pd-tools ei-reveal">
+            <div class="ei-pd-table-head">
+                <svg aria-hidden="true"><use href="#i-crate" /></svg>
+                <h2 id="ei-pd-tools-title">Tools used</h2>
             </div>
-
-            <ul class="ei-pd-apps-grid">
-                @for (var i = 0; i < Model.Applications.Length; i++)
+            <ul class="ei-pd-tools-grid" style="--n:@Model.Tools.Length">
+                @foreach (var tool in Model.Tools)
                 {
-                    <li class="ei-pd-app ei-reveal" style="--d:@(i * 80)ms">
-                        <span class="ei-pd-app-icon" aria-hidden="true"><svg><use href="#@appIcons[i % appIcons.Length]" /></svg></span>
-                        <h3>@Model.Applications[i]</h3>
+                    <li class="ei-pd-tool">
+                        <img src="@FileVersions.AddFileVersionToPath(Context.Request.PathBase, Url.Content("~" + tool.ImagePath))"
+                             width="600" height="600" alt="@tool.Name" loading="lazy" />
+                        <strong>@tool.Name</strong>
                     </li>
                 }
             </ul>
-
-            @if (industries.Count > 0)
-            {
-                <div class="ei-pd-industries ei-reveal" style="--d:120ms">
-                    <div>
-                        <p class="ei-pd-industries-eyebrow">Industries</p>
-                        <h2>Bought by @industries.Count @(industries.Count == 1 ? "sector" : "sectors")</h2>
-                        <p>Each links to how that industry uses it.</p>
-                    </div>
-                    <ul class="ei-pd-ind-list">
-                        @foreach (var industry in industries)
-                        {
-                            <li>
-                                <a class="ei-pd-ind" asp-controller="UsedCases" asp-action="Index" asp-fragment="@industry.Slug">@industry.Name</a>
-                            </li>
-                        }
-                    </ul>
-                </div>
-            }
-
         </div>
-    </section>
-}
+    }
 
-@* ============================== Related ============================== *@
-<section class="ei-band ei-pd-related" aria-labelledby="ei-pd-related-title">
-    <div class="ei-shell">
-        <div class="ei-pd-related-head ei-reveal">
-            <div>
-                <p class="ei-eyebrow">Related products</p>
-                <h2 id="ei-pd-related-title">Often packed alongside</h2>
-                <p>
-                    Most consignments use two or three of these together — protection inside the
-                    wrap, securing outside it.
-                </p>
+    @if (Model.SpecImagePath is not null)
+    {
+        <div class="ei-shell ei-pd-table-wrap ei-reveal">
+            <div class="ei-pd-spec-drawing">
+                <img src="@FileVersions.AddFileVersionToPath(Context.Request.PathBase, Url.Content("~" + Model.SpecImagePath))"
+                     alt="@Model.SpecImageAlt" loading="lazy" />
             </div>
-            <a class="ei-pd-related-all" asp-controller="Products" asp-action="Index">
-                All products
-                <svg aria-hidden="true"><use href="#i-arrow-right" /></svg>
-            </a>
         </div>
+    }
+    else if (hasSpecs)
+    {
+        <div class="ei-shell ei-pd-table-wrap ei-reveal">
+            <div class="ei-pd-table-head">
+                <svg aria-hidden="true"><use href="#i-shield" /></svg>
+                <h2 id="ei-pd-specs-title">Specification</h2>
+            </div>
+            <div class="ei-pd-table-scroll" tabindex="0" role="region" aria-labelledby="ei-pd-specs-title">
+                <table class="ei-pd-table@(hasTable ? "" : " ei-pd-table--pairs")">
+                    @if (hasTable)
+                    {
+                        <thead>
+                            <tr>
+                                @foreach (var column in Model.SpecColumns)
+                                {
+                                    <th scope="col">@column</th>
+                                }
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var row in Model.SpecRows)
+                            {
+                                <tr>
+                                    <th scope="row">@row[0]</th>
+                                    @foreach (var cell in row.Skip(1))
+                                    {
+                                        <td>@cell</td>
+                                    }
+                                </tr>
+                            }
+                        </tbody>
+                    }
+                    else
+                    {
+                        <tbody>
+                            @foreach (var spec in Model.Specifications)
+                            {
+                                <tr>
+                                    <th scope="row">@spec.Label</th>
+                                    <td>@spec.Value</td>
+                                </tr>
+                            }
+                        </tbody>
+                    }
+                </table>
+            </div>
+            <p class="ei-pd-specs-foot">
+                Working to a specification we have not listed?
+                <a asp-controller="Contact" asp-action="Index" asp-route-product="@Model.Slug" asp-fragment="enquiry">Send us the details</a>
+                and we will quote against them.
+            </p>
+        </div>
+    }
+</section>
 
-        <ul class="ei-pd-related-grid">
-            @for (var i = 0; i < related.Count; i++)
-            {
-                <li class="ei-reveal" style="--d:@(i * 80)ms">
-                    <partial name="_ProductCard" model="related[i]" />
-                </li>
-            }
-        </ul>
-
+@* ============================ Prev / next ============================ *@
+<section class="ei-band ei-band--tight ei-pd-more">
+    <div class="ei-shell">
         <nav class="ei-pd-pager" aria-label="More products">
             <a class="ei-pd-pager-prev" asp-controller="Products" asp-action="Detail" asp-route-slug="@prev.Slug">
                 <span class="ei-pd-pager-arrow" aria-hidden="true"><svg><use href="#i-arrow-right" /></svg></span>
-                <img src="@Url.Content("~" + prev.ImagePath)" width="400" height="300" alt="" loading="lazy" />
+                <img src="@FileVersions.AddFileVersionToPath(Context.Request.PathBase, Url.Content("~" + prev.ImagePath))" width="400" height="300" alt="" loading="lazy" />
                 <span><small>Previous</small><strong>@prev.Name</strong></span>
             </a>
             <a class="ei-pd-pager-next" asp-controller="Products" asp-action="Detail" asp-route-slug="@next.Slug">
                 <span><small>Next</small><strong>@next.Name</strong></span>
-                <img src="@Url.Content("~" + next.ImagePath)" width="400" height="300" alt="" loading="lazy" />
+                <img src="@FileVersions.AddFileVersionToPath(Context.Request.PathBase, Url.Content("~" + next.ImagePath))" width="400" height="300" alt="" loading="lazy" />
                 <span class="ei-pd-pager-arrow" aria-hidden="true"><svg><use href="#i-arrow-right" /></svg></span>
             </a>
         </nav>
     </div>
 </section>
+
+@section Scripts {
+    <script src="~/js/product-detail.js" asp-append-version="true" defer></script>
+}

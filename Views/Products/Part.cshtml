@@ -1,0 +1,206 @@
+@using EliteIndustries.Services
+@model EliteIndustries.Models.ProductPartPage
+@inject Microsoft.AspNetCore.Mvc.ViewFeatures.IFileVersionProvider FileVersions
+@* Sub-product page: one of a product's Parts, laid out like Detail.cshtml. *@
+@{
+    var product = Model.Product;
+    var part = Model.Part;
+
+    ViewData["Title"] = part.Name;
+    ViewData["ActiveNav"] = "products";
+    ViewData["SeoTitle"] = $"{part.Name} | {CompanyProfile.Name}";
+    ViewData["Description"] = part.Excerpt.Length > 0 ? part.Excerpt : product.Summary;
+
+    // The parent product's slider, built the same way as on its own page.
+    var all = ProductCatalog.All;
+    var index = all.ToList().FindIndex(p => p.Slug == product.Slug);
+    var gallery = product.Gallery.Length > 0
+        ? product.Gallery
+        : new[] { product.ImagePath, all[(index + 1) % all.Count].ImagePath, all[(index + 2) % all.Count].ImagePath };
+
+    // The next sub-product of the same product, round the end.
+    // Only types with a page of their own take part.
+    var pages = product.Parts.Where(p => p.HasPage).ToArray();
+    var partIndex = Array.IndexOf(pages, part);
+    var nextPart = pages[(partIndex + 1) % pages.Length];
+
+    var hasSpecs = part.Specifications.Length > 0;
+
+    // JSON-safe (and correctly escaped) string literal, quotes included.
+    string JsonString(string value) => System.Text.Json.JsonSerializer.Serialize(value);
+}
+
+@section Head {
+    <link rel="stylesheet" href="~/css/products-page.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/product-detail.css" asp-append-version="true" />
+
+    <script type="application/ld+json">
+    {
+      "@@context": "https://schema.org",
+      "@@type": "Product",
+      "name": @Html.Raw(JsonString(part.Name)),
+      @if (part.Excerpt.Length > 0)
+      {
+      @:"description": @Html.Raw(JsonString(part.Excerpt)),
+      }
+      "category": @Html.Raw(JsonString(product.Category)),
+      "image": @Html.Raw(JsonString(product.ImagePath)),
+      "brand": {
+        "@@type": "Brand",
+        "name": @Html.Raw(JsonString(CompanyProfile.Name))
+      },
+      "manufacturer": {
+        "@@type": "Organization",
+        "name": @Html.Raw(JsonString(CompanyProfile.LegalName))
+      }
+    }
+    </script>
+}
+
+@* ================================ Hero ================================ *@
+<section class="ei-pl-hero ei-pd-hero" aria-labelledby="ei-pd-title">
+    <div class="ei-shell ei-pd-hero-inner">
+
+        <div>
+            <ol class="ei-pl-crumbs">
+                <li><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li><a asp-controller="Products" asp-action="Index">Products</a></li>
+                <li><a asp-controller="Products" asp-action="Detail" asp-route-slug="@product.Slug">@product.Name</a></li>
+                <li aria-current="page">@part.Name</li>
+            </ol>
+
+            <p class="ei-pl-hero-eyebrow">@product.Category</p>
+            <h1 class="ei-pl-hero-title" id="ei-pd-title">@part.Name</h1>
+
+            @if (part.Specifications.Length > 0)
+            {
+                <ul class="ei-pd-facts">
+                    @foreach (var spec in part.Specifications.Take(3))
+                    {
+                        <li><small>@spec.Label</small><strong>@spec.Value</strong></li>
+                    }
+                </ul>
+            }
+
+            @* The enquiry form lists products, not sub-products, so the quote
+               pre-selects the parent product. *@
+            <div class="ei-pd-actions">
+                <a class="ei-pd-btn ei-pd-btn--solid" asp-controller="Contact" asp-action="Index"
+                   asp-route-product="@product.Slug" asp-fragment="enquiry">
+                    Request a quote
+                    <svg aria-hidden="true"><use href="#i-arrow-right" /></svg>
+                </a>
+                <a class="ei-pd-btn" href="@CompanyProfile.BrochurePath" download>
+                    <svg aria-hidden="true"><use href="#i-download" /></svg>
+                    Download brochure
+                </a>
+            </div>
+        </div>
+
+        <figure class="ei-pd-visual">
+            <div class="ei-pd-deck" data-ei-deck
+                 data-images="@string.Join("|", gallery.Select(g => FileVersions.AddFileVersionToPath(Context.Request.PathBase, Url.Content("~" + g))))"
+                 data-name="@product.Name">
+                <div class="ei-pd-card is-front">
+                    <img src="@FileVersions.AddFileVersionToPath(Context.Request.PathBase, Url.Content("~" + gallery[0]))" width="400" height="300"
+                         alt="@product.Name, image 1 of @gallery.Length" fetchpriority="high" />
+                </div>
+                <div class="ei-pd-card is-back" aria-hidden="true">
+                    <img src="@FileVersions.AddFileVersionToPath(Context.Request.PathBase, Url.Content("~" + gallery[gallery.Length > 1 ? 1 : 0]))" width="400" height="300"
+                         alt="@product.Name, image @(gallery.Length > 1 ? 2 : 1) of @gallery.Length" loading="lazy" />
+                </div>
+            </div>
+            <figcaption class="ei-pd-visual-cat">
+                <svg aria-hidden="true"><use href="#i-crate" /></svg>
+                For @product.UseCase
+            </figcaption>
+        </figure>
+    </div>
+</section>
+
+@* ===================== Description + specifications ===================== *@
+<section class="ei-band ei-pd-overview" aria-labelledby="ei-pd-about-title">
+    <div class="ei-shell ei-pd-overview-grid@(hasSpecs ? "" : " ei-pd-overview-grid--solo")">
+
+        <div class="ei-pd-copy ei-reveal ei-reveal--left">
+            <p class="ei-eyebrow">Product overview</p>
+            <h2 id="ei-pd-about-title">What it is and how it works</h2>
+
+            @foreach (var paragraph in part.Description)
+            {
+                <p>@paragraph</p>
+            }
+
+            @if (part.Features.Length > 0)
+            {
+                <h3 class="ei-eyebrow">@part.FeaturesTitle</h3>
+                <ul class="ei-pd-list">
+                    @foreach (var feature in part.Features)
+                    {
+                        <li>@feature</li>
+                    }
+                </ul>
+            }
+
+            @foreach (var note in part.Notes)
+            {
+                <p>@note</p>
+            }
+
+            <div class="ei-pd-usecase">
+                <span class="ei-pd-usecase-icon" aria-hidden="true"><svg><use href="#i-container" /></svg></span>
+                <div>
+                    <small>Typically specified for</small>
+                    <strong>@product.UseCase</strong>
+                </div>
+            </div>
+        </div>
+
+        @if (hasSpecs)
+        {
+            <aside class="ei-pd-specs ei-reveal ei-reveal--right" style="--d:120ms" aria-labelledby="ei-pd-specs-title">
+                <div class="ei-pd-specs-head">
+                    <svg aria-hidden="true"><use href="#i-shield" /></svg>
+                    <h2 id="ei-pd-specs-title">Specifications</h2>
+                </div>
+                <dl class="ei-pd-specs-list">
+                    @foreach (var spec in part.Specifications)
+                    {
+                        <div>
+                            <dt>@spec.Label</dt>
+                            <dd>@spec.Value</dd>
+                        </div>
+                    }
+                </dl>
+                <p class="ei-pd-specs-foot">
+                    Working to a specification we have not listed?
+                    <a asp-controller="Contact" asp-action="Index">Send us the details</a>
+                    and we will quote against them.
+                </p>
+            </aside>
+        }
+    </div>
+</section>
+
+@* ============================ Back / next ============================ *@
+<section class="ei-band ei-band--tight ei-pd-more">
+    <div class="ei-shell">
+        <nav class="ei-pd-pager" aria-label="More from @product.Name">
+            <a class="ei-pd-pager-prev" asp-controller="Products" asp-action="Detail" asp-route-slug="@product.Slug">
+                <span class="ei-pd-pager-arrow" aria-hidden="true"><svg><use href="#i-arrow-right" /></svg></span>
+                <img src="@FileVersions.AddFileVersionToPath(Context.Request.PathBase, Url.Content("~" + product.ImagePath))" width="400" height="300" alt="" loading="lazy" />
+                <span><small>Back to</small><strong>@product.Name</strong></span>
+            </a>
+            <a class="ei-pd-pager-next" asp-controller="Products" asp-action="Part"
+               asp-route-slug="@product.Slug" asp-route-partSlug="@nextPart.Slug">
+                <span><small>Next</small><strong>@nextPart.Name</strong></span>
+                <img src="@FileVersions.AddFileVersionToPath(Context.Request.PathBase, Url.Content("~" + product.ImagePath))" width="400" height="300" alt="" loading="lazy" />
+                <span class="ei-pd-pager-arrow" aria-hidden="true"><svg><use href="#i-arrow-right" /></svg></span>
+            </a>
+        </nav>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/js/product-detail.js" asp-append-version="true" defer></script>
+}

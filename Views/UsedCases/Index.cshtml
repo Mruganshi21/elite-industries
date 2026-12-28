@@ -2,13 +2,14 @@
 @using EliteIndustries.Models
 @using EliteIndustries.Services
 @inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment Env
+@inject Microsoft.AspNetCore.Mvc.ViewFeatures.IFileVersionProvider FileVersions
 @* Use Cases - a photo wall, one tile per industry. The client asked for
    photographs only: no description, no product lists. *@
 @{
     ViewData["Title"] = "Use Cases";
     ViewData["ActiveNav"] = "usedcases";
     ViewData["SeoTitle"] = $"Export Packaging by Industry | {CompanyProfile.Name}";
-    ViewData["Description"] = $"The {Model.Count} industries {CompanyProfile.Name} supplies with export packaging and material handling products — from agriculture, ports and textiles to solar, healthcare and HVAC.";
+    ViewData["Description"] = $"The {Model.Count} industries {CompanyProfile.Name} supplies with export packaging and material handling products — from agrochemicals, glass and pharma to solar, logistics and textiles.";
 
     string? PhotoFor(string slug)
     {
@@ -17,11 +18,26 @@
             var relative = $"img/usecases/{slug}{ext}";
             if (System.IO.File.Exists(System.IO.Path.Combine(Env.WebRootPath, relative)))
             {
-                return "/" + relative;
+                return Versioned("/" + relative);
             }
         }
         return null;
     }
+
+    // A realistic cut-out of the industry's typical goods, standing on a
+    // white tile, shown until there is a real photo for the industry.
+    string? ObjectFor(string slug)
+    {
+        var relative = $"img/usecases-objects/{slug}.webp";
+        return System.IO.File.Exists(System.IO.Path.Combine(Env.WebRootPath, relative))
+            ? Versioned("/" + relative)
+            : null;
+    }
+
+    // Same ?v= content hash asp-append-version adds, so replacing a photo
+    // under the same file name is not hidden by a browser's cached copy.
+    string Versioned(string path) =>
+        FileVersions.AddFileVersionToPath(Context.Request.PathBase, path);
 
     string Initials(string name) =>
         string.Concat(name.Split(' ', StringSplitOptions.RemoveEmptyEntries)
@@ -51,6 +67,10 @@
             {
                 var industry = Model[i];
                 var photo = PhotoFor(industry.Slug);
+                var wide = PhotoFor(industry.Slug + "-wide");
+                // The first tile is wide on every screen, the others not on tablets.
+                var wideOn = i == 0 ? "all" : "(min-width: 1000px), (max-width: 599.98px)";
+                var cutout = photo is null ? ObjectFor(industry.Slug) : null;
                 var label = industry.Expansion is null ? industry.Name : $"{industry.Name} ({industry.Expansion})";
 
                 <li class="ei-uc-cell ei-reveal" id="@industry.Slug" style="--d:@(Math.Min(i, 8) * 60)ms">
@@ -60,11 +80,30 @@
                                 data-uc-src="@Url.Content("~" + photo)" data-uc-name="@label"
                                 aria-label="View photo: @label">
                             <span class="ei-uc-media">
-                                <img src="@Url.Content("~" + photo)" alt="" loading="lazy" decoding="async" />
+                                @* A wide copy for the wide tiles; where a
+                                   tile is narrower it shows the fuller photo. *@
+                                <picture>
+                                    @if (wide is not null)
+                                    {
+                                        <source media="@wideOn" srcset="@Url.Content("~" + wide)" />
+                                    }
+                                    <img src="@Url.Content("~" + photo)" alt="" loading="lazy" decoding="async" />
+                                </picture>
                             </span>
                             <span class="ei-uc-glare" aria-hidden="true"></span>
                             <span class="ei-uc-name">@industry.Name</span>
                         </button>
+                    }
+                    else if (cutout is not null)
+                    {
+                        <div class="ei-uc-tile ei-uc-tile--object" data-uc-tilt>
+                            <span class="ei-uc-media" aria-hidden="true">
+                                <img class="ei-uc-object" src="@Url.Content("~" + cutout)" alt=""
+                                     loading="lazy" decoding="async" />
+                            </span>
+                            <span class="ei-uc-glare" aria-hidden="true"></span>
+                            <span class="ei-uc-name">@industry.Name</span>
+                        </div>
                     }
                     else
                     {

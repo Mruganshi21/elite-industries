@@ -74,9 +74,8 @@
   border-radius: 999px;
   background: rgba(255, 255, 255, .08);
   font-family: var(--ei-mono);
-  font-size: .72rem;
-  letter-spacing: .16em;
-  text-transform: uppercase;
+  font-size: .80rem;
+  letter-spacing: .02em;
 }
 .ei-pl-hero-eyebrow::before {
   content: "";
@@ -108,6 +107,74 @@
   color: rgba(255, 255, 255, .8);
 }
 
+/* ---- The listing's own hero ------------------------------------------------
+   The Products listing is red, short and centred - crumbs, title, one line
+   and the search - with the homepage's packaging line art and curved edge.
+   Everything above is the shared dark hero the detail pages still use. */
+
+.ei-pl-hero--list {
+  isolation: isolate;
+  padding-block: clamp(2.75rem, 6vw, 4.5rem) clamp(4rem, 8vw, 6rem);
+  background:
+    radial-gradient(75% 60% at 50% -8%, rgba(255, 150, 140, .2), transparent 72%),
+    radial-gradient(55% 60% at 0% 100%, rgba(170, 12, 18, .14), transparent 72%),
+    linear-gradient(158deg, var(--ei-red) 0%, #E8262A 50%, #EE3D35 100%);
+  text-align: center;
+  --ei-focus: var(--ei-white);
+}
+.ei-pl-hero--list::before {
+  z-index: -1;
+  background: url("../img/hero-pattern.svg") 0 0 / clamp(230px, 22vw, 320px) auto repeat;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.ei-pl-hero--list::after { content: none; }
+
+.ei-pl-hero--list .ei-pl-hero-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.ei-pl-hero--list .ei-pl-crumbs {
+  justify-content: center;
+  margin-bottom: 1rem;
+  color: rgba(255, 255, 255, .85);
+}
+.ei-pl-hero--list .ei-pl-crumbs li + li::before { color: rgba(255, 255, 255, .5); }
+.ei-pl-hero--list .ei-pl-crumbs a {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  text-decoration-color: rgba(255, 255, 255, .45);
+}
+.ei-pl-hero--list .ei-pl-crumbs a:hover,
+.ei-pl-hero--list .ei-pl-crumbs [aria-current] { color: var(--ei-white); }
+
+.ei-pl-hero--list .ei-pl-hero-title {
+  margin-bottom: .6rem;
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  line-height: 1.02;
+  letter-spacing: -.035em;
+}
+
+.ei-pl-hero--list .ei-pl-hero-lede {
+  max-width: none;
+  margin-bottom: 1.9rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, .88);
+}
+
+.ei-pl-hero-curve {
+  position: absolute;
+  inset: auto 0 -1px;
+  display: block;
+  width: 100%;
+  height: clamp(24px, 4vw, 60px);
+  fill: var(--ei-shell);
+  pointer-events: none;
+}
+
 /* ---- Search -------------------------------------------------------------- */
 
 .ei-pl-search {
@@ -122,6 +189,8 @@
   --ei-focus: var(--ei-red);
 }
 .ei-pl-search:focus-within { box-shadow: 0 0 0 3px var(--ei-amber), 0 20px 40px -20px rgba(0, 0, 0, .6); }
+.ei-pl-hero--list .ei-pl-search { width: 100%; max-width: 36rem; text-align: left; }
+.ei-pl-hero--list .ei-pl-search:focus-within { box-shadow: 0 0 0 3px rgba(255, 255, 255, .55), 0 20px 40px -20px rgba(120, 0, 0, .55); }
 
 .ei-pl-search-icon {
   width: 20px;
@@ -162,67 +231,13 @@
 .ei-pl-search-btn:hover svg { transform: translateX(3px); }
 .ei-pl-search-btn:focus-visible { outline: 3px solid var(--ei-red); outline-offset: 2px; }
 
-/* ---- Fanned product cards ------------------------------------------------ */
-
-.ei-pl-hero-art {
-  position: relative;
-  height: clamp(280px, 30vw, 380px);
-}
-
-.ei-pl-hero-card {
-  position: absolute;
-  width: 58%;
-  padding: .6rem .6rem .75rem;
-  border-radius: 16px;
-  background: var(--ei-white);
-  box-shadow: 0 30px 60px -25px rgba(0, 0, 0, .7);
-  transition: transform .6s var(--ei-ease-rise);
-}
-.ei-pl-hero-card img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 11px;
-}
-.ei-pl-hero-card span {
-  display: block;
-  margin-top: .55rem;
-  padding-inline: .2rem;
-  font-family: var(--ei-display);
-  font-size: .9rem;
-  font-weight: 700;
-  color: var(--ei-graphite);
-}
-.ei-pl-hero-card::after {
-  content: "";
-  position: absolute;
-  right: .9rem;
-  bottom: .95rem;
-  width: 10px;
-  height: 10px;
-  border-radius: 3px;
-  background: var(--ei-red);
-}
-
-.ei-pl-hero-card--1 { left: 0;   top: 14%; transform: rotate(-9deg); z-index: 1; }
-.ei-pl-hero-card--2 { left: 22%; top: 0;   transform: rotate(2deg);  z-index: 3; }
-.ei-pl-hero-card--3 { right: 0;  top: 24%; transform: rotate(10deg); z-index: 2; }
-.ei-pl-hero-card--2::after { background: var(--ei-orange); }
-.ei-pl-hero-card--3::after { background: var(--ei-amber); }
-
-.ei-pl-hero-art:hover .ei-pl-hero-card--1 { transform: rotate(-13deg) translate(-10px, 4px); }
-.ei-pl-hero-art:hover .ei-pl-hero-card--2 { transform: rotate(0deg) translateY(-8px); }
-.ei-pl-hero-art:hover .ei-pl-hero-card--3 { transform: rotate(14deg) translate(10px, 4px); }
-
-
 /* ==========================================================================
    Listing band
    ========================================================================== */
 
 .ei-pl-list {
-  background:
-    radial-gradient(40% 40% at 100% 0%, rgba(242, 107, 29, .07), transparent 70%),
-    var(--ei-shell);
+  background: var(--ei-shell);
+  padding-top: clamp(2.5rem, 5vw, 4rem);
 }
 
 .ei-pl-toolbar {
@@ -248,158 +263,78 @@
 }
 .ei-pl-count a { color: var(--ei-crimson); }
 
-.ei-pl-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .5rem;
-}
-
-.ei-pl-filter {
-  --pl-dot: var(--ei-red);
-  display: inline-flex;
-  align-items: center;
-  gap: .5rem;
-  padding: .5rem .6rem .5rem .95rem;
-  border: 1px solid var(--ei-line);
-  border-radius: 999px;
-  background: var(--ei-white);
-  font-family: var(--ei-body);
-  font-size: .88rem;
-  font-weight: 600;
-  color: var(--ei-graphite);
-  cursor: pointer;
-  transition:
-    background var(--ei-dur-ui) var(--ei-ease-ui),
-    border-color var(--ei-dur-ui) var(--ei-ease-ui),
-    color var(--ei-dur-ui) var(--ei-ease-ui),
-    box-shadow var(--ei-dur-ui) var(--ei-ease-ui);
-}
-.ei-pl-filter::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 2px;
-  background: var(--pl-dot);
-}
-.ei-pl-filter:nth-child(3n + 2) { --pl-dot: var(--ei-orange); }
-.ei-pl-filter:nth-child(3n + 3) { --pl-dot: var(--ei-amber); }
-.ei-pl-filter:first-child::before { background: linear-gradient(135deg, var(--ei-red), var(--ei-amber)); }
-
-.ei-pl-filter span {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 1.6rem;
-  height: 1.6rem;
-  padding-inline: .35rem;
-  border-radius: 999px;
-  background: var(--ei-shell);
-  font-family: var(--ei-mono);
-  font-size: .72rem;
-  color: var(--ei-steel);
-}
-
-.ei-pl-filter:hover { border-color: var(--ei-red); color: var(--ei-crimson); }
-.ei-pl-filter:focus-visible { outline: 3px solid var(--ei-red); outline-offset: 2px; }
-
-.ei-pl-filter[aria-pressed="true"] {
-  border-color: transparent;
-  background: linear-gradient(115deg, var(--ei-crimson), var(--ei-red) 55%, var(--ei-ember));
-  color: var(--ei-white);
-  box-shadow: 0 10px 20px -12px rgba(228, 24, 31, .8);
-}
-.ei-pl-filter[aria-pressed="true"]::before { background: var(--ei-white); }
-.ei-pl-filter[aria-pressed="true"] span {
-  background: rgba(255, 255, 255, .22);
-  color: var(--ei-white);
-}
-
-/* ---- Grid ---------------------------------------------------------------- */
+/* ---- Grid ----------------------------------------------------------------
+   Four across. Ten products and the two-wide help tile close on three full
+   rows; at three across and two across they close evenly too. */
 
 .ei-pl-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr));
-  gap: clamp(1.1rem, 2.2vw, 1.6rem);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: clamp(250px, 22vw, 290px);
+  gap: clamp(1rem, 1.8vw, 1.4rem);
   margin: 0;
   padding: 0;
   list-style: none;
-  counter-reset: ei-pcard;
 }
 
 .ei-pl-cell { display: flex; }
 .ei-pl-cell[hidden] { display: none; }
-
-.ei-pl-cell:nth-child(3n + 2) { --ei-pcard-a: var(--ei-ember); --ei-pcard-b: var(--ei-orange); }
-.ei-pl-cell:nth-child(3n + 3) { --ei-pcard-a: var(--ei-ember); --ei-pcard-b: var(--ei-amber); }
+.ei-pl-cell--help { grid-column: span 2; }
 
 /* ---- Help tile ----------------------------------------------------------- */
 
 .ei-pl-help {
   position: relative;
   overflow: hidden;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
   width: 100%;
-  padding: clamp(1.5rem, 2.6vw, 2rem);
-  border-radius: 16px;
+  padding: clamp(1.4rem, 2.6vw, 2.1rem);
+  border-radius: 22px;
   background: linear-gradient(150deg, var(--ei-crimson-deep), var(--ei-red) 55%, var(--ei-ember));
   color: var(--ei-white);
-  box-shadow: 0 24px 44px -22px rgba(228, 24, 31, .55);
   --ei-focus: var(--ei-white);
 }
+
+/* Two rings off the corners, the same as the masthead's brochure strip. */
 .ei-pl-help::before,
 .ei-pl-help::after {
   content: "";
   position: absolute;
+  z-index: -1;
   border-radius: 50%;
   border: 2px solid rgba(255, 255, 255, .16);
   pointer-events: none;
 }
-.ei-pl-help::before { width: 220px; height: 220px; right: -90px; top: -90px; }
-.ei-pl-help::after  { width: 130px; height: 130px; left: -50px; bottom: -60px; border-color: rgba(249, 168, 38, .4); }
-
-.ei-pl-help-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, .16);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .3);
-}
-.ei-pl-help-icon svg { width: 24px; height: 24px; }
+.ei-pl-help::before { width: 280px; height: 280px; right: -90px; top: -120px; }
+.ei-pl-help::after  { width: 160px; height: 160px; right: 120px; bottom: -110px; border-color: rgba(249, 168, 38, .4); }
 
 .ei-pl-help h3 {
-  position: relative;
-  margin: 1.1rem 0 .6rem;
-  font-size: 1.35rem;
-  line-height: 1.2;
-  color: var(--ei-white);
-}
-.ei-pl-help p {
-  position: relative;
-  margin: 0 0 1.5rem;
-  line-height: 1.6;
+  max-width: 14ch;
+  margin: 0;
+  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  line-height: 1.1;
   color: var(--ei-white);
 }
 
 .ei-pl-help-actions {
-  position: relative;
-  display: grid;
-  gap: .85rem;
-  justify-items: start;
-  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .9rem 1.4rem;
 }
 .ei-pl-help-btn {
   display: inline-flex;
   align-items: center;
   gap: .5rem;
-  padding: .7rem 1.15rem;
+  padding: .8rem 1.25rem;
   border-radius: 999px;
   background: var(--ei-white);
   font-family: var(--ei-display);
-  font-size: .92rem;
+  font-size: .95rem;
   font-weight: 700;
   color: var(--ei-crimson);
   transition: background var(--ei-dur-ui) var(--ei-ease-ui), color var(--ei-dur-ui) var(--ei-ease-ui);
@@ -510,18 +445,23 @@
    Narrow
    ========================================================================== */
 
+@media (max-width: 1199.98px) {
+  .ei-pl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
 @media (max-width: 999.98px) {
-  .ei-pl-hero-inner { grid-template-columns: minmax(0, 1fr); }
-  .ei-pl-hero-art { max-width: 520px; width: 100%; margin-inline: auto; height: clamp(240px, 52vw, 340px); }
+  .ei-pl-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: clamp(220px, 40vw, 270px);
+  }
   .ei-pl-why-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 599.98px) {
-  .ei-pl-hero-art { display: none; }
   .ei-pl-search { padding-left: .8rem; }
   .ei-pl-search-btn { padding: .65rem .85rem; }
   .ei-pl-search-btn svg { display: none; }
-  .ei-pl-filters { gap: .4rem; }
-  .ei-pl-filter { font-size: .82rem; }
+  .ei-pl-grid { grid-auto-rows: 235px; gap: .75rem; }
+  .ei-pl-cell--help { grid-row: span 1; }
   .ei-pl-why-grid { grid-template-columns: minmax(0, 1fr); }
 }

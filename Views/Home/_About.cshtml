@@ -18,21 +18,13 @@
                          alt="The @CompanyProfile.Name works at Bholav, Bharuch: a red-and-white steel shed with its loading bay open onto stacked cartons, and the Elite Industries sign by the entrance." />
                 </picture>
             </div>
-
-            @* Decorative - the year is in the copy beside it. *@
-            <span class="ei-about-stamp" aria-hidden="true">
-                <span class="ei-about-stamp-small">Since</span>
-                <span class="ei-about-stamp-year">@CompanyProfile.FoundedYear</span>
-            </span>
         </figure>
 
         @* 120ms behind the photo, so the two read as one movement. *@
         <div class="ei-about-copy ei-reveal ei-reveal--right" style="--d:120ms">
 
-            <p class="ei-eyebrow">Who we are</p>
-
-            @* The client's own claim. *@
-            <h2 class="ei-about-title" id="ei-about-title">Export packaging is our key USP</h2>
+            @* The band's heading, styled as a large eyebrow. *@
+            <h2 class="ei-eyebrow ei-about-eyebrow" id="ei-about-title">Who we are</h2>
 
             @* The client's text, cut to its first two points. The rest is on
                the About page, behind "Our story". *@
