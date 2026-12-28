@@ -507,6 +507,13 @@
 .ei-pd-tools .ei-pd-table-head { padding: .7rem 1.1rem; }
 .ei-pd-tools .ei-pd-table-head h2 { font-size: .98rem; }
 
+/* On a phone the cards stack, photo beside the name. */
+@media (max-width: 600px) {
+  .ei-pd-tools-grid { grid-template-columns: minmax(0, 1fr); }
+  .ei-pd-tool { flex-direction: row; gap: 1rem; }
+  .ei-pd-tool img { flex: none; width: 84px; }
+}
+
 /* ---- Specification table ---------------------------------------------------
    Full width under the overview, as the brochure prints it. */
 
